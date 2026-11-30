@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 210">
+  <defs>
+    <path id="spade" d="M0-9C-2-5-8-2-8 2a4.5 4.5 0 0 0 7.4 3.4C-1 8-2 9-3.2 10h6.4C2 9 1 8 .6 5.4A4.5 4.5 0 0 0 8 2C8-2 2-5 0-9Z"/>
+    <g id="ace-index" fill="#252423">
+      <path fill-rule="evenodd" d="M-5.8 7v-1.2l1.4-.4L-.5-7h2L5.2 5.4l1.4.4V7H1V5.8l1.7-.4-.9-3.3h-4l-1 3.3 1.7.4V7Zm4.1-6.4h3.1L-.1-4.8Z"/>
+      <use href="#spade" transform="translate(0 14.5) scale(.55)"/>
+    </g>
+    <clipPath id="face-edge"><rect x="78" y="18" width="108" height="154" rx="7" transform="translate(2 -5) rotate(13 132 95)"/></clipPath>
+    <pattern id="lattice" width="12" height="16" patternUnits="userSpaceOnUse">
+      <path d="m0 0 12 16m0-16L0 16" stroke="#77736c" stroke-width=".7"/>
+      <circle cx="6" cy="8" r="1.25" fill="#343332"/>
+    </pattern>
+    <ellipse id="petal" cx="0" cy="-10" rx="4.2" ry="11.5"/>
+    <g id="rosette" stroke="#353330" fill="none" stroke-width="1">
+      <use href="#petal"/><use href="#petal" transform="rotate(30)"/>
+      <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/>
+      <use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(270)"/>
+      <use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/>
+      <circle r="5" fill="#f7f7f7"/><circle r="2" fill="#353330"/>
+    </g>
+  </defs>
+  <g transform="translate(2 -5) rotate(13 132 95)">
+    <rect x="78" y="18" width="108" height="154" rx="7" fill="#fcfbf8" stroke="#353330" stroke-width="1.65"/>
+    <use href="#ace-index" transform="translate(89 32)"/>
+    <use href="#ace-index" transform="translate(175 158) rotate(180)"/>
+    <g transform="translate(132 95)">
+      <use href="#spade" transform="scale(2.62)" fill="#302e2c"/>
+      <path d="M-16 10c-5-9 7-15 13-24m6 5c4 5 11 10 12 16" fill="none" stroke="#faf9f6" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g clip-path="url(#face-edge)">
+    <rect x="23" y="46" width="111" height="156" rx="7" transform="rotate(-10 77 120)" fill="#332e29" opacity=".13"/>
+  </g>
+  <g transform="translate(-7 9) rotate(-10 84 110)">
+    <rect x="29" y="35" width="108" height="154" rx="7" fill="#fbfaf8" stroke="#302f2e" stroke-width="1.9"/>
+    <rect x="35" y="41" width="96" height="142" rx="4" fill="none" stroke="#403e3b"/>
+    <rect x="38" y="44" width="90" height="136" rx="3" fill="url(#lattice)" stroke="#403e3b" stroke-width="1.2"/>
+    <path d="M83 47C74 59 57 62 52 79c-4 15 7 26 23 33-16 7-27 18-23 33 5 17 22 20 31 32 9-12 26-15 31-32 4-15-7-26-23-33 16-7 27-18 23-33-5-17-22-20-31-32Z" fill="#fbfaf8" stroke="#403e3b" stroke-width="1.4"/>
+    <use href="#rosette" transform="translate(83 83)"/>
+    <use href="#rosette" transform="translate(83 141)"/>
+    <path d="m83 104 5 8-5 8-5-8Z" fill="#343332"/>
+  </g>
+</svg>

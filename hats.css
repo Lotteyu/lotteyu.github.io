@@ -1,0 +1,14 @@
+#face #dressedPortrait{display:none;pointer-events:none}
+#face.dressed #dressedPortrait{display:block}
+#face.dressed #faceCanvas,#face.dressed #startled{opacity:0;transition:none}
+.hat-controls{position:absolute;left:11vw;top:7.2vw;display:grid;justify-items:start;gap:5px;color:var(--muted);font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
+.hat-buttons{display:flex;align-items:center;gap:4px}
+.hat-buttons button{display:grid;place-items:center;min-width:29px;height:29px;padding:0 5px;border:1px solid #c7c8c2;border-radius:50%;background:var(--paper);color:var(--ink);font:21px/1 Georgia}
+.hat-buttons button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.hat-detail{display:flex;align-items:baseline;gap:.5em;padding-left:2px;white-space:nowrap}
+.hat-detail button{font:inherit;color:inherit;border:0;background:transparent;padding:0 2px;text-decoration:underline;text-underline-offset:.18em}
+.hat-detail button:hover{color:var(--blue)}
+.hat-detail button:disabled{display:none}
+.hat-detail:has(button:disabled){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:701px) and (max-width:900px){.hat-controls{left:10.5vw;top:5.4vw}.hat-buttons{gap:2px}.hat-buttons button{min-width:25px;height:25px}}
+@media(max-width:700px){.hat-controls{left:111px;top:35px}.hat-buttons button{min-width:35px;height:35px}.hat-buttons{gap:6px}}

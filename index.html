@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f7"><title>Lotte Yu</title>
+  <meta name="description" content="Lotte Yu’s personal page. Mathematics at Tsinghua, a little card magic, and notes on doing maths with AI.">
+  <link rel="icon" href="assets/portrait.png"><link rel="preload" href="assets/caslon.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hats.css">
+  <script defer src="portrait-source.js"></script><script defer src="interactions.js"></script>
+  <script defer src="hats.js"></script><script defer src="paint.js"></script><script defer src="rolling.js"></script>
+</head>
+<body id="top">
+  <aside class="profile" aria-label="Profile">
+    <button id="face" aria-label="Pinch my cheek, or double-click or press Enter to startle me" title="Pinch a cheek or double-click to startle me"><img id="original" alt="An ink portrait of Lotte wearing glasses" draggable="false"><canvas id="faceCanvas" aria-hidden="true"></canvas><img id="startled" src="assets/startled.png" alt="" aria-hidden="true" draggable="false"><canvas id="dressedPortrait" width="480" height="480" aria-hidden="true"></canvas></button>
+    <h1>Lotte Yu</h1>
+    <p class="role">Mathematics student<br>Qiuzhen College, Tsinghua University</p>
+    <div class="hat-controls" role="group" aria-label="Choose a hat">
+      <div class="hat-buttons"><button id="prevHat" type="button" aria-label="Previous hat" title="Previous hat">‹</button><button id="nextHat" type="button" aria-label="Next hat" title="Next hat">›</button></div>
+      <div class="hat-detail"><span id="hatName" role="status" aria-live="polite">No hat</span><button id="removeHat" type="button" aria-label="Remove hat" disabled>Remove</button></div>
+    </div>
+    <nav class="footlinks" aria-label="Page index"><a href="#work">Research</a><a href="#about">Card magic</a><a href="#notes">Notes</a><a href="mailto:3606029519@qq.com">Email me</a></nav>
+  </aside>
+  <main class="content">
+    <div class="homepage-signature">
+      <img src="assets/lotte-homepage.webp" width="3487" height="665" alt="Lotte's Homepage">
+    </div>
+    <section class="row opening" aria-label="Introduction">
+      <div class="prose">
+        <p>Hi, I’m Lotte. If we met in person, I’d probably ask you to pick a card.</p>
+        <p>At Qiuzhen College, I study maths. I’m drawn to applied and computational maths, probability, and combinatorics. Lately I’ve been working with AI on a graph theory question: <a href="#work">which loops can you always find in a network?</a></p>
+      </div>
+      <img class="opening-cards" src="assets/playing-cards.svg?v=ace" alt="The ace of spades partly covered by a face-down playing card" width="204" height="210">
+    </section>
+    <section id="work" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research</h2>
+      <article class="row project">
+        <div class="prose">
+          <p>Imagine a network of dots and lines. At least three lines meet at every dot. Can you trace a loop whose length is a power of two? You might take 4 steps, or 8, or 16. The catch is that the only dot you can visit twice is the one you started from.</p>
+          <p>That’s the Erdős–Gyárfás question. My manuscript gives an argument for the case where even the shortest loop is sufficiently long. This shortest length is what graph theorists call the <em>girth</em>.</p>
+          <p class="paper-meta">Letian Yu · <a href="assets/power-of-two-cycles.pdf" download="Power-of-two cycles in graphs of large girth.pdf" aria-label="Download Power-of-two cycles in graphs of large girth (PDF)">Power-of-two cycles in graphs of large girth <span aria-hidden="true">↓</span></a><br><time datetime="2026-11-26">26 November 2026</time> · 16 pages</p>
+        </div>
+        <h3><a href="assets/power-of-two-cycles.pdf">Power-of-two cycles in graphs of large girth</a> <small class="file-type">PDF</small></h3>
+      </article>
+    </section>
+    <section id="about" class="row chapter" aria-labelledby="magic-heading">
+      <div class="prose">
+        <p>I like working out and playing Chinese eight-ball. If you fancy a game of pool, count me in. My favourite hobby is still card magic. Learning it made me more outgoing. A deck of cards gives two people who’ve just met something to do together, which has worked out nicely for me.</p>
+        <p>I love the Ascanio school of card magic and Dai Vernon’s classics. My favourite is <em>Triumph</em>. Half the cards go face up, half go face down, and somehow they all sort themselves out. Well, all except the one you picked.</p>
+        <p>If you’ve ever thought about learning a trick, consider this a friendly nudge. And if you already have a favourite, I’d love to hear which one.</p>
+      </div>
+      <h2 id="magic-heading">Pick a card</h2>
+    </section>
+    <section id="notes" class="row chapter" aria-labelledby="notes-heading">
+      <div class="prose">
+        <h3>Doing maths with AI</h3>
+        <p>I’ve felt a bit lost lately. AI has changed what doing maths feels like to me, and I’m still figuring out where I fit. Some days I wonder what I ought to be learning next.</p>
+        <p>For now, I’m trying it on actual problems. The graph question above is one I’ve been working on with AI. If you’re studying maths and asking yourself some of the same questions, <a href="mailto:3606029519@qq.com">write to me</a>. I’d like to compare notes.</p>
+        <p><a href="#top">Back to the top</a></p>
+      </div>
+      <h2 id="notes-heading">Notes</h2>
+    </section>
+  </main>
+  <div id="runout" aria-hidden="true"></div>
+  <canvas id="paperTrail" aria-hidden="true"></canvas><canvas id="sphere" role="button" tabindex="0" aria-label="Scroll, drag, or use the arrow keys to roll the ball and leave a paint trail" title="Drag to paint"></canvas>
+</body></html>
