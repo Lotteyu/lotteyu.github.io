@@ -149,18 +149,11 @@
     if (left < right && top < bottom) {
       context.save();
       context.beginPath(); context.rect(left, top, right - left, bottom - top); context.clip();
-      // Keep the mural upright throughout the scroll.
-      const tileW = Math.max(760, Math.min(1360, width * .88));
+      // One full-width panel keeps the water and fish continuous to the page edge.
+      const tileW = Math.max(760, width);
       const tileH = tileW * panel.height / panel.width;
       for (let row = Math.floor((top + scrollY) / tileH); row <= Math.floor((bottom + scrollY) / tileH); row++) {
-        for (let col = Math.floor(left / tileW); col <= Math.floor(right / tileW); col++) {
-          context.save();
-          const flipX = col % 2 !== 0;
-          context.translate((col + Number(flipX)) * tileW, row * tileH - scrollY);
-          context.scale(flipX ? -1 : 1, 1);
-          context.drawImage(panel, 0, 0, tileW, tileH);
-          context.restore();
-        }
+        context.drawImage(panel, 0, row * tileH - scrollY, tileW, tileH);
       }
       context.restore();
       context.globalCompositeOperation = 'destination-in';
