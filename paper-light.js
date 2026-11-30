@@ -82,7 +82,10 @@
     const left = Math.round(point.x-width/2), top = Math.round(point.y-height/2);
     const pageTop = top + Math.round(scrollY);
     const clearance = Math.min(1, ...readingRects.map(rect => distance(rect)/100));
-    const strength = .13 + .87 * clearance * clearance * (3 - 2 * clearance);
+    const openness = clearance * clearance * (3 - 2 * clearance);
+    const strength = .13 + .87 * openness;
+    const highlight = strength * (230 + 25 * openness);
+    const shadow = strength * (28 + 13 * openness);
     // A distant, grazing source has nearly parallel rays across this small
     // patch. Changing azimuth lights the fibres without making a bright ring.
     const lx = 2*point.x/document.documentElement.clientWidth-1;
@@ -100,7 +103,7 @@
         const light = normals[n]*lightX+normals[n+1]*lightY;
         const bright = light>0;
         data[p] = data[p+1] = data[p+2] = bright ? 255 : 80;
-        data[p+3] = Math.min(1,Math.abs(light))*falloff*falloff*strength*(bright ? 230 : 28);
+        data[p+3] = Math.min(1,Math.abs(light))*falloff*falloff*(bright ? highlight : shadow);
       }
     }
     grainInk.putImageData(pixels,0,0);
@@ -112,11 +115,11 @@
       const dx = point.x-(lettering.left+lettering.width/2);
       const dy = point.y-(lettering.top+lettering.height/2);
       const norm = Math.hypot(dx,dy,40);
-      const sx = 1.5*dx/norm, sy = 1.5*dy/norm;
+      const sx = 1.85*dx/norm, sy = 1.85*dy/norm;
       const x = lettering.left-left, y = lettering.top-top;
-      ink.globalAlpha = .58*(1-distance(lettering)/150);
+      ink.globalAlpha = .66*(1-distance(lettering)/150);
       ink.drawImage(edges[0],x-sx,y-sy,lettering.width,lettering.height);
-      ink.globalAlpha *= 1.6;
+      ink.globalAlpha *= 1.48;
       ink.drawImage(edges[1],x+sx,y+sy,lettering.width,lettering.height);
       ink.globalAlpha = 1;
     }
