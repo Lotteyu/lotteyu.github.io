@@ -37,6 +37,40 @@ function createPaintTrail(palette) {
     return {tip, signature};
   }
   const masks=makeMasks(), cache=new Map();
+  // Centre lines in the coordinates of the original ink outline. The L loops
+  // back on itself; the two t stems share a separate cross stroke.
+  const penStrokes=[
+    [.37,'M34 12.8C16 12 8 38.5 34 39.2C50 40 65 21 65 10.8C65 .8 54 3 49 12.8C40 27 34 54.5 20 64.2C4 75 -7 61 8 55.5C22 49.5 48 58.2 57 68.8C63.5 76.5 61.5 82 57 82.8'],
+    [.15,'M71.7 42.5C72 32 61.5 35.5 56.5 48.8C51 64.8 62.8 64.3 68.3 54.8C76 43 70.7 39 69.5 47.2C68 56.6 76 55.8 80.7 48.5'],
+    [.13,'M99.6 16.9C91 18 83 41 80.7 50.7C77.3 63.8 86.5 66.5 94.8 49.2'],
+    [.12,'M114.8 16.9C107.2 18.4 99.6 37.6 96.2 51C92.7 66.3 104.6 63.8 110.4 48.8'],
+    [.08,'M79.5 33.8C83 24 108.4 36.8 116.6 26.2'],
+    [.15,'M110.6 49.4C119.8 50.1 130.6 40.2 126.4 36.9C121 32.5 109.2 48.5 110.8 57.2C112 65.5 124.7 61.8 130.1 47.4']
+  ].map(([duration,d])=>{
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);
+    return {duration,path:new Path2D(d),length:path.getTotalLength()};
+  });
+  const writing=document.createElement('canvas');
+  writing.width=masks.signature.width;writing.height=masks.signature.height;
+  const pen=writing.getContext('2d');
+  function writtenInk(image,progress){
+    if(progress>=1)return image;
+    pen.clearRect(0,0,writing.width,writing.height);
+    pen.save();pen.scale(2,2);pen.translate(4,-1);
+    pen.strokeStyle='#fff';pen.lineWidth=9;pen.lineCap=pen.lineJoin='round';
+    for(const stroke of penStrokes){
+      if(progress<=0)break;
+      const t=Math.min(1,progress/stroke.duration);
+      pen.setLineDash(t===1?[]:[t*stroke.length,stroke.length+2]);
+      pen.stroke(stroke.path);
+      progress-=stroke.duration;
+    }
+    pen.restore();
+    pen.globalCompositeOperation='source-in';
+    pen.drawImage(image,0,0);pen.globalCompositeOperation='source-over';
+    return writing;
+  }
   function tint(mask,color) {
     const canvas=document.createElement('canvas');
     canvas.width=mask.width;canvas.height=mask.height;
@@ -54,14 +88,6 @@ function createPaintTrail(palette) {
     }
     return cache.get(index);
   }
-  // Open a soft-ended space in the paint only after a complete word fits.
-  const clearing = document.createElement('canvas');
-  clearing.width = 128; clearing.height = 1;
-  const clearingInk = clearing.getContext('2d');
-  const feather = clearingInk.createLinearGradient(0,0,128,0);
-  feather.addColorStop(0,'transparent'); feather.addColorStop(.12,'black');
-  feather.addColorStop(.88,'black'); feather.addColorStop(1,'transparent');
-  clearingInk.fillStyle=feather; clearingInk.fillRect(0,0,128,1);
   const signatures=[];
   let density, tileCount, length, nextLetter, candidate, nextDab, load, prev, end, lastTime;
   function reset(phoneHeight = 0) {
@@ -73,11 +99,14 @@ function createPaintTrail(palette) {
   }
   reset();
 
-  function tilePass(now, px, py, reach, paint) {
+  function sheetAt(now) {
     let sheet = sheets.at(-1);
-    if (!sheet || now - sheet.start > 900) {
+    if (!sheet || sheet.word || now - sheet.start > 900) {
       sheet = {start:now, tiles:new Map()}; sheets.push(sheet);
     }
+    return sheet;
+  }
+  function tilePass(sheet, px, py, reach, paint) {
     for (let row = Math.floor((py-reach)/tileSize); row <= Math.floor((py+reach)/tileSize); row++) {
       for (let col = Math.floor((px-reach)/tileSize); col <= Math.floor((px+reach)/tileSize); col++) {
         const key = col + ',' + row;
@@ -93,36 +122,89 @@ function createPaintTrail(palette) {
         paint(ctx); ctx.restore();
       }
     }
-    while (tileCount > 128 && sheets.length > 1) tileCount -= sheets.shift().tiles.size;
   }
 
-  function placeSignature(x,y,angle,radius,now,progress) {
-    if(length<nextLetter)return;
-    // Restart the measurement when the ball turns, leaving ordinary ink there.
-    if(!candidate || Math.cos(angle-candidate.angle)<.97){
-      candidate={x,y,angle,start:length,width:clamp(radius*3.1,56,128),progress};
-      return;
+  function drawDab(ctx,dab,weight) {
+    ctx.rotate(dab.angle);
+    // Pressure narrows the contact patch and lets a little pigment carry
+    // through the lettering, including the fine filaments along the edge.
+    ctx.scale(1,.22+.78*weight);
+    ctx.globalAlpha=dab.opacity*weight;
+    ctx.drawImage(dab.tip,-dab.along/2,-dab.across/2,dab.along,dab.across);
+    if(dab.fringe){
+      ctx.globalAlpha=.54*weight;
+      ctx.drawImage(dab.tip,-dab.along*.6,dab.across*.41,dab.along*1.2,Math.max(.85,dab.across*.16));
     }
-    if(length-candidate.start<candidate.width)return;
-    const dx=x-candidate.x, dy=y-candidate.y;
-    const width=Math.hypot(dx,dy), cx=candidate.x+dx/2, cy=candidate.y+dy/2;
-    // A return pass can paint through an existing autograph, but should not
-    // print a second one on top of it.
-    const crowded=signatures.some(mark=>Math.hypot(mark.x-cx,mark.y-cy)<(mark.width+width)*.57);
-    if(!crowded){
-      const heading=Math.atan2(dy,dx);
-      signatures.push({x:cx,y:cy,width,angle:dx < -width*.08 ? heading+Math.PI : heading,
-        image:materialsAt((candidate.progress+progress)/2).signature,time:now});
+    if(dab.fine){
+      ctx.globalAlpha=.65*weight;
+      ctx.drawImage(dab.tip,-dab.across*.20,dab.speck,dab.across*.40,Math.max(1.5,dab.across*.23));
     }
-    nextLetter=length+Math.max(radius*(8.5+random()*2),phoneSignatureGap);
+  }
+  function commitDab(dab,weight=1,sheet=sheetAt(dab.time)) {
+    tilePass(sheet,dab.x,dab.y,dab.across*(dab.fine?3:.95),ctx=>drawDab(ctx,dab,weight));
+  }
+  function finishRun(withSignature) {
+    if(!candidate)return;
+    const {dabs,width,start}=candidate, first=dabs[0], last=dabs.at(-1);
+    const span=last.distance-start;
+    const x=(first.x+last.x)/2,y=(first.y+last.y)/2;
+    const fits=withSignature && !signatures.some(mark=>Math.hypot(mark.x-x,mark.y-y)<(mark.width+width)*.57);
+    if(fits){
+      const dx=last.x-first.x,dy=last.y-first.y;
+      const reverse=dx < -width*.08;
+      const angle=Math.atan2(dy,dx)+(reverse ? Math.PI : 0);
+      for(const dab of dabs){
+        const u=(dab.distance-start)/span;
+        const t=clamp(Math.min(u,1-u)/.27,0,1);
+        const taper=t*t*(3-2*t);
+        dab.u=reverse?1-u:u;
+        dab.weight=1-.94*taper;
+        // The entry loop of the L sits lower than the exit of the e.
+        const offset=width*(.105-.09*dab.u)*taper;
+        dab.joinX=-Math.sin(angle)*offset;dab.joinY=Math.cos(angle)*offset;
+      }
+      const image=materialsAt((first.progress+last.progress)/2).signature;
+      sheetAt(last.time).word={x,y,width,angle,image,dabs,time:last.time,
+        duration:clamp(520+width*1.8+(last.time-first.time)*.3,650,1050)};
+      signatures.push({x,y,width,time:last.time});
+    }else{
+      for(const dab of dabs)commitDab(dab);
+    }
     candidate=null;
+  }
+
+  function renderWord(ctx,word,t,pageY) {
+    for(const dab of word.dabs){
+      // Lighten only the pigment under the approaching pen.
+      const lead=clamp((t-.72*dab.u)/.24,0,1);
+      const mix=lead*lead*(3-2*lead);
+      ctx.save();
+      ctx.translate(dab.x+mix*dab.joinX,dab.y+mix*dab.joinY-pageY);
+      drawDab(ctx,dab,1+(dab.weight-1)*mix);ctx.restore();
+    }
+    if(t<=0)return;
+    ctx.save();ctx.translate(word.x,word.y-pageY);ctx.rotate(word.angle);
+    ctx.globalAlpha*=.94;
+    ctx.drawImage(writtenInk(word.image,t),-word.width/2,-word.width*.24,word.width,word.width*.48);
+    ctx.restore();
+  }
+  function dryWord(sheet) {
+    const word=sheet.word;
+    for(const dab of word.dabs){
+      dab.x+=dab.joinX;dab.y+=dab.joinY;
+      commitDab(dab,dab.weight,sheet);
+    }
+    tilePass(sheet,word.x,word.y,word.width*.58,ctx=>{
+      ctx.rotate(word.angle);ctx.globalAlpha=.94;
+      ctx.drawImage(word.image,-word.width/2,-word.width*.24,word.width,word.width*.48);
+    });
+    sheet.word=null;
   }
 
   function deposit(px, py, a, state, now, progress) {
     const {radius, speed} = state;
     const materials=materialsAt(progress);
     const brushWidth = radius * (.28 + .32 * load) * (.96 + .07*Math.sin(length*.095) + random()*.08);
-    placeSignature(px,py,a,radius,now,progress);
     const across=brushWidth;
     const along=brushWidth*(.70+.28*speed);
     const offset=brushWidth*(.055*Math.sin(length*.066)+.046*(random()-.5));
@@ -130,20 +212,21 @@ function createPaintTrail(palette) {
     const fine=speed>.55 && random()<.025;
     const speck=across*(1+random()*1.4)*(random()<.5?1:-1);
     const spacing=clamp(brushWidth*.205,.85,4.2);
-    tilePass(now, px+nx*offset, py+ny*offset, across*(fine?3:.95), ctx => {
-      ctx.rotate(a);
-      ctx.globalAlpha = .77 + .2 * load;
-      ctx.drawImage(materials.tip, -along/2, -across/2, along, across);
-      // Two light, intermittent filaments give the rolled edge a dry fringe.
-      if (Math.sin(length*.055) > -.28) {
-        ctx.globalAlpha = .54;
-        ctx.drawImage(materials.tip, -along*.6, across*.41, along*1.2, Math.max(.85, across*.16));
-      }
-      if (fine) {
-        ctx.globalAlpha = .65;
-        ctx.drawImage(materials.tip, -across*.20, speck, across*.40, Math.max(1.5, across*.23));
-      }
-    });
+    const dab={x:px+nx*offset,y:py+ny*offset,angle:a,tip:materials.tip,time:now,
+      distance:length,progress,along,across,opacity:.77+.2*load,fringe:Math.sin(length*.055)>-.28,fine,speck};
+    if(length<nextLetter){
+      commitDab(dab);
+      return spacing;
+    }
+    if(candidate && Math.cos(a-candidate.angle)<.97)finishRun(false);
+    if(!candidate)candidate={angle:a,start:length,width:clamp(radius*3.1,56,128),dabs:[]};
+    candidate.dabs.push(dab);
+    // Reserve a short shoulder on either side, so even a word following a
+    // hairpin has enough straight track for both ends to taper.
+    if(length-candidate.start>=candidate.width*1.28){
+      finishRun(true);
+      nextLetter=length+Math.max(radius*(8.5+random()*2),phoneSignatureGap);
+    }
     return spacing;
   }
 
@@ -179,7 +262,7 @@ function createPaintTrail(palette) {
     const state={radius,speed,pressure:.94-.70*speed};
     if (now-lastTime>130 || !end) {
       end=prev=from;load=.53;nextDab=0;
-      if(now-lastTime>130)candidate=null;
+      if(now-lastTime>130)finishRun(false);
     }
     const mid={x:(from.x+to.x)/2,y:(from.y+to.y)/2,progress:(from.progress+to.progress)/2};
     curve(end,from,mid,state,now);
@@ -191,30 +274,32 @@ function createPaintTrail(palette) {
       curve(end,prev,prev,{...lastState,pressure:.18},now);
       prev=end=null;
     }
-    while(sheets.length && now-sheets[0].start>lifetime) tileCount-=sheets.shift().tiles.size;
+    if(candidate && now-lastTime>130)finishRun(false);
+    while(sheets.length && (now-sheets[0].start>lifetime || tileCount>128 && sheets.length>1))
+      tileCount-=sheets.shift().tiles.size;
     for (const sheet of sheets) {
+      if(sheet.word && now-sheet.word.time>=sheet.word.duration)dryWord(sheet);
       ctx.globalAlpha=clamp((lifetime-now+sheet.start)/6200,0,1);
       for (const tile of sheet.tiles.values()) {
         const y=tile.y-pageY;
         if(y+tileSize>0 && y<h && tile.x+tileSize>0 && tile.x<w)
           ctx.drawImage(tile.bitmap,tile.x,y,tileSize,tileSize);
       }
+      if(sheet.word){
+        const word=sheet.word,reach=word.width*1.25;
+        if(word.x+reach>0 && word.x-reach<w && word.y-pageY+reach>0 && word.y-pageY-reach<h)
+          renderWord(ctx,word,clamp((now-word.time)/word.duration,0,1),pageY);
+      }
     }
     while(signatures.length && now-signatures[0].time>lifetime)signatures.shift();
-    for(const mark of signatures){
-      const y=mark.y-pageY, reach=mark.width*.7;
-      if(y+reach<0 || y-reach>h || mark.x+reach<0 || mark.x-reach>w)continue;
-      const height=mark.width*.48;
-      ctx.save();
-      ctx.translate(mark.x,y);ctx.rotate(mark.angle);
-      ctx.globalAlpha=clamp((lifetime-now+mark.time)/6200,0,1);
-      ctx.globalCompositeOperation='destination-out';
-      ctx.drawImage(clearing,-mark.width*.62,-height*.55,mark.width*1.24,height*1.1);
-      ctx.globalCompositeOperation='source-over';
-      ctx.drawImage(mark.image,-mark.width/2,-height/2,mark.width,height);
-      ctx.restore();
+    if(candidate){
+      for(const dab of candidate.dabs){
+        ctx.save();ctx.translate(dab.x,dab.y-pageY);
+        drawDab(ctx,dab,1);
+        ctx.restore();
+      }
     }
     ctx.globalAlpha=1;
   }
-  return {add,draw,reset,get visible(){return !!(sheets.length||signatures.length)}};
+  return {add,draw,reset,get visible(){return !!(sheets.length||candidate)}};
 }
