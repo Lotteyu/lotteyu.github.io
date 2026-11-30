@@ -8,6 +8,7 @@
   let progress=0;
   let w,h,r,base,runoutBlend=0,home,x,y,vx=0,vy=0,lastWorld,scrollPrev=scrollY;
   let held=null,aim,offset,lastPointer,free=false,loose=false,frame=0,previousTime=0;
+  let wheelForward=0,wheelSide=0,heading=0,coastStart=0;
   // Each solid gets the same share of the scroll distance, with the cue-ball white reserved for the inlays.
   const solids = [
     [2, [32, 65, 207]], [6, [17, 143, 94]], [1, [244, 196, 42]], [5, [240, 116, 36]],
@@ -95,7 +96,9 @@
     let blend=clamp((scrollY-entrance)/Math.max(1,maxScroll-entrance),0,1);
     blend=blend*blend*(3-2*blend);runoutBlend=blend;
     const mobile=phoneLayout.matches,startY=mobile?78:Math.min(.147*w,.42*h);
-    return {x:(mobile?base+2:w*.281)*(1-blend)+w*.50*blend,
+    // Ease out of the margin in a shallow arc, turning towards the open page.
+    const railX=mobile?base+2:w*.281;
+    return {x:railX+(w*.50-railX)*blend*(.58+.42*blend),
       y:(startY+(h-base*2-startY)*travel)*(1-blend)+h*.50*blend};
   }
   function drawTrail(now){
@@ -110,8 +113,17 @@
     frame=0;const elapsed=now-previousTime,dt=clamp(elapsed/16.667,.3,2.3);previousTime=now;
     const scrolled=scrollY-scrollPrev;scrollPrev=scrollY;home=measureHome();r=base*(1+1.9*runoutBlend);
     if(!Number.isFinite(x)){x=home.x;y=home.y}
-    if(runoutBlend>.99&&!free){free=true;loose=true;vx+=w*.004;vy-=h*.006}
-    if(runoutBlend<.93&&free){free=false;loose=true}
+    // On a jump to the bottom, let the ball clear the margin as it grows.
+    if(!free&&!loose)r=Math.min(r,Math.max(base,Math.min(x,w-x,y,h-y)));
+    if(runoutBlend>.99&&!free && (loose || Math.hypot(home.x-x,home.y-y)<base)){
+      const speed=Math.hypot(vx,vy);
+      // Carry the incoming velocity into free play. On a very slow arrival,
+      // feed a small follow-through along the tangent over several frames.
+      heading=speed>.15?Math.atan2(vy,vx):Math.atan2(h*.50-(h-base*2),1.42*(w*.50-(phoneLayout.matches?base+2:w*.281)));
+      wheelForward=reduced||loose?0:Math.max(0,1.6-speed);
+      wheelSide=0;coastStart=now;free=true;loose=true;
+    }
+    if(runoutBlend<.93&&free){free=false;loose=true;wheelForward=wheelSide=0}
     if(held!==null){
       const ax=clamp(aim.x-offset.x,r,w-r),ay=clamp(aim.y-offset.y,r,h-r);
       // A little rolling inertia rounds the turn when the hand changes direction.
@@ -121,13 +133,25 @@
         x=clamp(x+vx*step,r,w-r);y=clamp(y+vy*step,r,h-r);
       }
     }else if(free){
+      const speed=Math.hypot(vx,vy);
+      if(speed>.15)heading=Math.atan2(vy,vx);
+      const portion=1-Math.pow(.88,dt);
+      const gain=portion*clamp(1-speed/(phoneLayout.matches?13:17),0,1);
+      vx+=(Math.cos(heading)*wheelForward+wheelSide)*gain;
+      vy+=Math.sin(heading)*wheelForward*gain;
+      wheelForward*=1-portion;wheelSide*=1-portion;
       x+=vx*dt;y+=vy*dt;
-      if(x<r||x>w-r){vx*=-.83;x=clamp(x,r,w-r)}
-      if(y<r||y>h-r){vy*=-.83;y=clamp(y,r,h-r)}
-      vx*=Math.pow(.992,dt);vy*=Math.pow(.992,dt);
+      if(x<r||x>w-r){if((x<r&&vx<0)||(x>w-r&&vx>0))vx*=-.8;x=clamp(x,r,w-r)}
+      if(y<r||y>h-r){if((y<r&&vy<0)||(y>h-r&&vy>0))vy*=-.8;y=clamp(y,r,h-r)}
+      const drag=Math.pow(.987,dt);
+      vx*=drag;vy*=drag;
     }else{
       const k=loose?.010:.115,friction=Math.pow(loose?.934:.64,dt);
       vx=(vx+(home.x-x)*k*dt)*friction;vy=(vy+(home.y-y)*k*dt)*friction;
+      if(runoutBlend>0&&!loose){
+        const limit=clamp(base*.34,4,8),speed=Math.hypot(vx,vy);
+        if(speed>limit){vx*=limit/speed;vy*=limit/speed}
+      }
       x+=vx*dt;y+=vy*dt;
       if(Math.hypot(x-home.x,y-home.y,vx,vy)<.16){x=home.x;y=home.y;vx=vy=0;loose=false}
     }
@@ -145,12 +169,13 @@
   function wake(){if(!frame)frame=requestAnimationFrame(tick)}
   function reset(){
     layout();home=measureHome();r=base*(1+1.9*runoutBlend);x=home.x;y=home.y;vx=vy=0;lastWorld=null;
+    wheelForward=wheelSide=0;
     paint.reset(phoneLayout.matches ? h : 0);needsPaint=true;wake();
   }
   ball.onpointerdown=e=>{
     if(held!==null||e.button!==0)return;
     e.preventDefault();held=e.pointerId;document.body.classList.add('rolling');loose=true;aim={x:e.clientX,y:e.clientY};offset={x:e.clientX-x,y:e.clientY-y};
-    lastPointer={x:e.clientX,y:e.clientY,t:performance.now()};vx=vy=0;ball.setPointerCapture(held);wake();
+    lastPointer={x:e.clientX,y:e.clientY,t:performance.now()};vx=vy=0;wheelForward=wheelSide=0;ball.setPointerCapture(held);wake();
   };
   addEventListener('pointermove',e=>{
     if(held!==e.pointerId)return;
@@ -171,6 +196,13 @@
     if(!impulse)return;e.preventDefault();loose=true;vx+=impulse[0];vy+=impulse[1];wake();
   };
   addEventListener('scroll',wake,{passive:true});
-  addEventListener('wheel',e=>{if(free&&e.deltaY>0){vx=clamp(vx+(e.clientX-w/2)*.007+e.deltaX*.018,-32,32);vy=clamp(vy-e.deltaY*.034,-32,32);wake()}},{passive:true});
+  addEventListener('wheel',e=>{
+    if(!free||held!==null||e.ctrlKey||e.deltaY<0)return;
+    const unit=e.deltaMode===1?16:e.deltaMode===2?h:1;
+    const gain=.023*clamp((performance.now()-coastStart)/300,0,1)*(reduced?.35:1);
+    wheelForward=clamp(wheelForward+e.deltaY*unit*gain,0,6);
+    wheelSide=clamp(wheelSide+e.deltaX*unit*gain,-6,6);
+    wake();
+  },{passive:true});
   addEventListener('resize',reset);reset();
 })();
