@@ -1,7 +1,8 @@
 // World-space paint is deposited once. Separate sheets let the older pigment fade
 // while the latest pass stays saturated, including when a stroke crosses itself.
 function createPaintTrail(palette) {
-  const tileSize = 256, lifetime = 14000;
+  const tileSize = 256;
+  let phoneSignatureGap = 0, lifetime = 14000;
   const sheets = [];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let seed = 9127;
@@ -54,7 +55,9 @@ function createPaintTrail(palette) {
     return cache.get(index);
   }
   let density, tileCount, length, nextLetter, wordStart, wordLength, reverseWord, nextDab, load, prev, end, lastTime;
-  function reset() {
+  function reset(phoneHeight = 0) {
+    phoneSignatureGap = phoneHeight;
+    lifetime = phoneHeight ? 8500 : 14000;
     sheets.length = 0; tileCount = 0; density = Math.min(1.5, devicePixelRatio || 1);
     length = 0; nextLetter = 92; wordStart = -Infinity; wordLength = 0; nextDab = 0; load = .45;
     prev = end = null; lastTime = -Infinity;
@@ -93,7 +96,8 @@ function createPaintTrail(palette) {
       wordStart=nextLetter;
       wordLength=clamp(radius*3.1,56,128);
       reverseWord=Math.cos(a)<-.08;
-      nextLetter=wordStart+wordLength+radius*(8.5+random()*2);
+      const brushGap=radius*(8.5+random()*2);
+      nextLetter=wordStart+wordLength+Math.max(brushGap,phoneSignatureGap);
     }
     const advance=length-wordStart;
     const signing=advance>=0 && advance<wordLength;

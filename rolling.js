@@ -145,7 +145,7 @@
   function wake(){if(!frame)frame=requestAnimationFrame(tick)}
   function reset(){
     layout();home=measureHome();r=base*(1+1.9*runoutBlend);x=home.x;y=home.y;vx=vy=0;lastWorld=null;
-    paint.reset();needsPaint=true;wake();
+    paint.reset(phoneLayout.matches ? h : 0);needsPaint=true;wake();
   }
   ball.onpointerdown=e=>{
     if(held!==null||e.button!==0)return;

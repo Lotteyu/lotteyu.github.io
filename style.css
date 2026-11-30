@@ -45,7 +45,21 @@ dialog{width:min(670px,93vw);padding:1.55rem;border:1px solid #ccc;background:va
   .homepage-signature img{width:100%;max-width:360px}
 }
 .opening-cards{display:block;width:clamp(108px,11.4vw,172px);height:auto;margin:0 0 0 .25rem}
+.phone-paper{display:none}
+.cycle-sketch{display:block;width:clamp(165px,16vw,236px);max-width:100%;height:auto;margin-top:1rem}
 @media (max-width:700px), (pointer:coarse) and (max-width:980px) and (max-height:520px){
   .opening-cards{position:absolute;right:0;top:0;width:clamp(56px,15vw,72px);margin:0}
   .opening .prose>p:first-child{font-size:1.15rem;line-height:1.4}
+  .project{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+  .project .prose,.paper-rail{display:contents}
+  .paper-rail h3,.project .paper-meta{display:none}
+  .phone-paper{grid-row:1;display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:1.25rem}
+  .phone-paper h3{grid-column:1/-1;grid-row:1;order:0}
+  .phone-paper h3 a{display:block;width:fit-content;text-wrap:balance}
+  .phone-paper .download-detail,.phone-paper p,.read-online{font-size:.94rem;line-height:1.45}
+  .download-detail{display:block;padding-top:.35rem;color:var(--muted)}
+  .read-online{grid-row:2;grid-column:2;justify-self:start;padding-block:.25rem}
+  .phone-paper p{grid-row:2;grid-column:1;color:var(--muted);padding-block:.25rem}
+  .cycle-sketch{grid-row:3;justify-self:center;width:min(58%,218px);margin:0}
+  .project .prose p+p{margin:0}
 }

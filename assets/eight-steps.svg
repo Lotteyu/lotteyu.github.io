@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 152" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>An eight-step cycle</title>
+  <!-- The four pale edges complete the graph of a cube. -->
+  <g stroke="#99958f" stroke-width="1.15">
+    <path d="M24 46Q32 85 44 130 M61 60Q66 78 73 99"/>
+    <path d="M141 20Q128 30 116 45 M170 96Q151 91 131 82"/>
+  </g>
+  <!-- Eight edges, in visiting order, with a lighter retraced pencil stroke. -->
+  <path stroke="#353432" stroke-width="2.35" d="M24 46Q77 32 141 20 Q154 50 170 96 Q112 110 44 130 Q59 114 73 99 Q101 90 131 82 Q125 62 116 45 Q88 52 61 60 Q42 54 24 46Z"/>
+  <path stroke="#62605b" stroke-width=".55" opacity=".64" d="M22 47Q76 33 140 19 M143 22Q155 59 171 95 M168 98Q105 111 45 131 M74 97Q101 90 129 81"/>
+  <g fill="#353432">
+    <ellipse cx="24" cy="46" rx="3.6" ry="3.2"/>
+    <ellipse cx="141" cy="20" rx="3.1" ry="3.4"/>
+    <ellipse cx="170" cy="96" rx="3.4" ry="3.1"/>
+    <ellipse cx="44" cy="130" rx="3.5" ry="3.2"/>
+    <ellipse cx="73" cy="99" rx="3.2" ry="3"/>
+    <ellipse cx="131" cy="82" rx="3.3" ry="3"/>
+    <ellipse cx="116" cy="45" rx="3.1" ry="3.3"/>
+    <ellipse cx="61" cy="60" rx="3.3" ry="3"/>
+  </g>
+  <g stroke="#534f49">
+    <path stroke-width="1.1" d="M191 58Q185 70 163 68 M168 64.5l-5 3.5 5 2.8"/>
+    <!-- Hand-lettered margin note: 8 steps. -->
+    <g transform="translate(178 42) rotate(-7)" stroke-width="1.55">
+      <path d="M6 8C1 4 3-3 8-3c6 0 4 6-1 10S0 14 3 17c3 3 10-1 8-5C10 10 8 9 6 8Z"/>
+      <path d="M27 7c-3-2-7 1-6 3s5 2 5 4-4 4-7 2 M34 1q-4 9-5 15 1 2 5-1m-6-8 10-1 M36 13c6-1 9-6 5-6-3 0-7 6-5 9 1 2 5 2 8-1 M49 7l-5 18m4-11c3-7 7-8 8-5s-3 10-8 8 M67 8c-4-3-8 0-7 2s6 2 5 5-6 4-8 2"/>
+    </g>
+  </g>
+</svg>

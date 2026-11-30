@@ -5,9 +5,9 @@
   <meta name="theme-color" content="#f7f7f7"><title>Lotte Yu</title>
   <meta name="description" content="Lotte Yu’s personal page. Mathematics at Tsinghua, a little card magic, and notes on doing maths with AI.">
   <link rel="icon" href="assets/portrait.png"><link rel="preload" href="assets/caslon.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=mobile-layout"><link rel="stylesheet" href="hats.css?v=mobile-layout">
+  <link rel="stylesheet" href="style.css?v=eight-steps"><link rel="stylesheet" href="hats.css?v=mobile-layout">
   <script defer src="portrait-source.js"></script><script defer src="interactions.js"></script>
-  <script defer src="hats.js?v=ink"></script><script defer src="paint.js"></script><script defer src="rolling.js?v=mobile-layout"></script>
+  <script defer src="hats.js?v=ink"></script><script defer src="paint.js?v=eight-steps"></script><script defer src="rolling.js?v=eight-steps"></script>
 </head>
 <body id="top">
   <aside class="profile" aria-label="Profile">
@@ -39,12 +39,20 @@
     <section id="work" aria-labelledby="research-heading">
       <h2 id="research-heading">Research</h2>
       <article class="row project">
+        <header class="phone-paper">
+          <h3><a href="assets/power-of-two-cycles.pdf" download="Power-of-two cycles in graphs of large girth.pdf">Power-of-two cycles in graphs of large girth<span class="download-detail">Download PDF · 16 pages <span aria-hidden="true">↓</span></span></a></h3>
+          <a class="read-online" href="assets/power-of-two-cycles.pdf">Read online</a>
+          <p>Letian Yu · <time datetime="2026-11-26">26 November 2026</time></p>
+        </header>
         <div class="prose">
           <p>Imagine a network of dots and lines. At least three lines meet at every dot. Can you trace a loop whose length is a power of two? You might take 4 steps, or 8, or 16. The catch is that the only dot you can visit twice is the one you started from.</p>
           <p>That’s the Erdős–Gyárfás question. My manuscript gives an argument for the case where even the shortest loop is sufficiently long. This shortest length is what graph theorists call the <em>girth</em>.</p>
           <p class="paper-meta">Letian Yu · <a href="assets/power-of-two-cycles.pdf" download="Power-of-two cycles in graphs of large girth.pdf" aria-label="Download Power-of-two cycles in graphs of large girth (PDF)">Power-of-two cycles in graphs of large girth <span aria-hidden="true">↓</span></a><br><time datetime="2026-11-26">26 November 2026</time> · 16 pages</p>
         </div>
-        <h3><a href="assets/power-of-two-cycles.pdf">Power-of-two cycles in graphs of large girth</a> <small class="file-type">PDF</small></h3>
+        <div class="paper-rail">
+          <h3><a href="assets/power-of-two-cycles.pdf">Power-of-two cycles in graphs of large girth</a> <small class="file-type">PDF</small></h3>
+          <img class="cycle-sketch" src="assets/eight-steps.svg" width="252" height="152" alt="An example: follow the dark line through eight different dots. The eighth step brings you back to the start.">
+        </div>
       </article>
     </section>
     <section id="about" class="row chapter" aria-labelledby="magic-heading">
