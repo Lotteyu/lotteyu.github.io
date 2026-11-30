@@ -19,7 +19,7 @@
     <ellipse cx="61" cy="60" rx="3.3" ry="3"/>
   </g>
   <g stroke="#534f49">
-    <path stroke-width="1.1" d="M192 65Q182 76 164 71 M170 68.5l-6 2.5 4.5 4.3"/>
+    <path stroke-width="1.1" d="M200 64Q190 76 174 71 M180 68.5l-6 2.5 4.5 4.3"/>
     <!-- Hand-lettered margin note: 8 steps. -->
     <g transform="translate(178 31) rotate(-7)" stroke-width="1.55">
       <path d="M6 8C1 4 3-3 8-3c6 0 4 6-1 10S0 14 3 17c3 3 10-1 8-5C10 10 8 9 6 8Z"/>

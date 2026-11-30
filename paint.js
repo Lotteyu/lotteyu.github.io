@@ -54,12 +54,21 @@ function createPaintTrail(palette) {
     }
     return cache.get(index);
   }
-  let density, tileCount, length, nextLetter, wordStart, wordLength, reverseWord, nextDab, load, prev, end, lastTime;
+  // Open a soft-ended space in the paint only after a complete word fits.
+  const clearing = document.createElement('canvas');
+  clearing.width = 128; clearing.height = 1;
+  const clearingInk = clearing.getContext('2d');
+  const feather = clearingInk.createLinearGradient(0,0,128,0);
+  feather.addColorStop(0,'transparent'); feather.addColorStop(.12,'black');
+  feather.addColorStop(.88,'black'); feather.addColorStop(1,'transparent');
+  clearingInk.fillStyle=feather; clearingInk.fillRect(0,0,128,1);
+  const signatures=[];
+  let density, tileCount, length, nextLetter, candidate, nextDab, load, prev, end, lastTime;
   function reset(phoneHeight = 0) {
     phoneSignatureGap = phoneHeight;
     lifetime = phoneHeight ? 8500 : 14000;
     sheets.length = 0; tileCount = 0; density = Math.min(1.5, devicePixelRatio || 1);
-    length = 0; nextLetter = 92; wordStart = -Infinity; wordLength = 0; nextDab = 0; load = .45;
+    length = 0; nextLetter = 92; candidate = null; signatures.length = 0; nextDab = 0; load = .45;
     prev = end = null; lastTime = -Infinity;
   }
   reset();
@@ -87,61 +96,54 @@ function createPaintTrail(palette) {
     while (tileCount > 128 && sheets.length > 1) tileCount -= sheets.shift().tiles.size;
   }
 
+  function placeSignature(x,y,angle,radius,now,progress) {
+    if(length<nextLetter)return;
+    // Restart the measurement when the ball turns, leaving ordinary ink there.
+    if(!candidate || Math.cos(angle-candidate.angle)<.97){
+      candidate={x,y,angle,start:length,width:clamp(radius*3.1,56,128),progress};
+      return;
+    }
+    if(length-candidate.start<candidate.width)return;
+    const dx=x-candidate.x, dy=y-candidate.y;
+    const width=Math.hypot(dx,dy), cx=candidate.x+dx/2, cy=candidate.y+dy/2;
+    // A return pass can paint through an existing autograph, but should not
+    // print a second one on top of it.
+    const crowded=signatures.some(mark=>Math.hypot(mark.x-cx,mark.y-cy)<(mark.width+width)*.57);
+    if(!crowded){
+      const heading=Math.atan2(dy,dx);
+      signatures.push({x:cx,y:cy,width,angle:dx < -width*.08 ? heading+Math.PI : heading,
+        image:materialsAt((candidate.progress+progress)/2).signature,time:now});
+    }
+    nextLetter=length+Math.max(radius*(8.5+random()*2),phoneSignatureGap);
+    candidate=null;
+  }
+
   function deposit(px, py, a, state, now, progress) {
     const {radius, speed} = state;
     const materials=materialsAt(progress);
     const brushWidth = radius * (.28 + .32 * load) * (.96 + .07*Math.sin(length*.095) + random()*.08);
-    const ramp = clamp(radius*.72, 11, 26);
-    if (length >= nextLetter) {
-      wordStart=nextLetter;
-      wordLength=clamp(radius*3.1,56,128);
-      reverseWord=Math.cos(a)<-.08;
-      const brushGap=radius*(8.5+random()*2);
-      nextLetter=wordStart+wordLength+Math.max(brushGap,phoneSignatureGap);
-    }
-    const advance=length-wordStart;
-    const signing=advance>=0 && advance<wordLength;
-    const outsideWord=Math.min(nextLetter-length, Math.max(0,advance-wordLength));
-    const t=clamp(1-outsideWord/ramp,0,1);
-    const blend=t*t*(3-2*t);
-    // Keep glyph proportions consistent even when a fast roll thins the brush.
-    const wordHeight=(length>wordStart+wordLength+ramp || !wordLength
-      ? clamp(radius*3.1,56,128) : wordLength)*.48;
-    const across=brushWidth+(wordHeight*1.08-brushWidth)*blend;
+    placeSignature(px,py,a,radius,now,progress);
+    const across=brushWidth;
     const along=brushWidth*(.70+.28*speed);
     const offset=brushWidth*(.055*Math.sin(length*.066)+.046*(random()-.5));
     const nx=-Math.sin(a), ny=Math.cos(a);
-    const fine=blend<.1 && speed>.55 && random()<.025;
+    const fine=speed>.55 && random()<.025;
     const speck=across*(1+random()*1.4)*(random()<.5?1:-1);
     const spacing=clamp(brushWidth*.205,.85,4.2);
-    const quiet=1-blend;
     tilePass(now, px+nx*offset, py+ny*offset, across*(fine?3:.95), ctx => {
       ctx.rotate(a);
-      ctx.globalAlpha = (.77 + .2 * load) * (.045 + .955 * quiet);
+      ctx.globalAlpha = .77 + .2 * load;
       ctx.drawImage(materials.tip, -along/2, -across/2, along, across);
       // Two light, intermittent filaments give the rolled edge a dry fringe.
-      if (quiet>.6 && Math.sin(length*.055) > -.28) {
+      if (Math.sin(length*.055) > -.28) {
         ctx.globalAlpha = .54;
         ctx.drawImage(materials.tip, -along*.6, across*.41, along*1.2, Math.max(.85, across*.16));
       }
-      if (fine && quiet>.6) {
+      if (fine) {
         ctx.globalAlpha = .65;
         ctx.drawImage(materials.tip, -across*.20, speck, across*.40, Math.max(1.5, across*.23));
       }
     });
-    if(signing){
-      // Print a short slice for each step along the actual arc. Even on bends
-      // the letters occupy the centre of the paint band and follow its tangent.
-      const width=Math.min(spacing+.4,wordLength-advance);
-      const src=materials.signature, scale=src.width/wordLength;
-      const sourceX=(reverseWord ? wordLength-advance-width : advance)*scale;
-      tilePass(now,px,py,wordHeight/2+width+2,ctx=>{
-        ctx.rotate(reverseWord ? a+Math.PI : a);
-        ctx.globalAlpha=1;
-        ctx.drawImage(src,sourceX,0,width*scale,src.height,
-          reverseWord ? -width : 0,-wordHeight/2,width,wordHeight);
-      });
-    }
     return spacing;
   }
 
@@ -177,7 +179,7 @@ function createPaintTrail(palette) {
     const state={radius,speed,pressure:.94-.70*speed};
     if (now-lastTime>130 || !end) {
       end=prev=from;load=.53;nextDab=0;
-      // A paused wheel can resume printing the same word at the same point.
+      if(now-lastTime>130)candidate=null;
     }
     const mid={x:(from.x+to.x)/2,y:(from.y+to.y)/2,progress:(from.progress+to.progress)/2};
     curve(end,from,mid,state,now);
@@ -198,7 +200,21 @@ function createPaintTrail(palette) {
           ctx.drawImage(tile.bitmap,tile.x,y,tileSize,tileSize);
       }
     }
+    while(signatures.length && now-signatures[0].time>lifetime)signatures.shift();
+    for(const mark of signatures){
+      const y=mark.y-pageY, reach=mark.width*.7;
+      if(y+reach<0 || y-reach>h || mark.x+reach<0 || mark.x-reach>w)continue;
+      const height=mark.width*.48;
+      ctx.save();
+      ctx.translate(mark.x,y);ctx.rotate(mark.angle);
+      ctx.globalAlpha=clamp((lifetime-now+mark.time)/6200,0,1);
+      ctx.globalCompositeOperation='destination-out';
+      ctx.drawImage(clearing,-mark.width*.62,-height*.55,mark.width*1.24,height*1.1);
+      ctx.globalCompositeOperation='source-over';
+      ctx.drawImage(mark.image,-mark.width/2,-height/2,mark.width,height);
+      ctx.restore();
+    }
     ctx.globalAlpha=1;
   }
-  return {add,draw,reset,get visible(){return !!sheets.length}};
+  return {add,draw,reset,get visible(){return !!(sheets.length||signatures.length)}};
 }
