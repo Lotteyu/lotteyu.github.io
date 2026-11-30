@@ -5,9 +5,9 @@
   <meta name="theme-color" content="#f7f7f7"><title>Lotte Yu</title>
   <meta name="description" content="Lotte Yu’s personal page. Mathematics at Tsinghua, a little card magic, and notes on doing maths with AI.">
   <link rel="icon" href="assets/portrait.png"><link rel="preload" href="assets/caslon.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hats.css">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hats.css?v=ink">
   <script defer src="portrait-source.js"></script><script defer src="interactions.js"></script>
-  <script defer src="hats.js"></script><script defer src="paint.js"></script><script defer src="rolling.js"></script>
+  <script defer src="hats.js?v=ink"></script><script defer src="paint.js"></script><script defer src="rolling.js"></script>
 </head>
 <body id="top">
   <aside class="profile" aria-label="Profile">
@@ -15,7 +15,12 @@
     <h1>Lotte Yu</h1>
     <p class="role">Mathematics student<br>Qiuzhen College, Tsinghua University</p>
     <div class="hat-controls" role="group" aria-label="Choose a hat">
-      <div class="hat-buttons"><button id="prevHat" type="button" aria-label="Previous hat" title="Previous hat">‹</button><button id="nextHat" type="button" aria-label="Next hat" title="Next hat">›</button></div>
+      <button class="hat-note" id="nextHat" type="button" title="Try the next hat" aria-keyshortcuts="ArrowLeft ArrowRight">
+        <svg class="hat-ink-line" aria-hidden="true" viewBox="0 0 36 24" fill="none">
+          <path d="M34 18C23 22 12 17 4 6m0 0 1.5 7M4 6l7.5 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <img width="874" height="347" src="assets/try-a-hat.webp" alt="Try a hat">
+      </button>
       <div class="hat-detail"><span id="hatName" role="status" aria-live="polite">No hat</span><button id="removeHat" type="button" aria-label="Remove hat" disabled>Remove</button></div>
     </div>
     <nav class="footlinks" aria-label="Page index"><a href="#work">Research</a><a href="#about">Card magic</a><a href="#notes">Notes</a><a href="mailto:3606029519@qq.com">Email me</a></nav>

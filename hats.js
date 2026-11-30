@@ -73,11 +73,16 @@
     try{if(chosen)localStorage.setItem(storageKey,styles[chosen].id);else localStorage.removeItem(storageKey)}catch{}
     update();
   }
-  document.getElementById('prevHat').onclick=()=>select(chosen-1);
-  document.getElementById('nextHat').onclick=()=>select(chosen+1);
+  const changeHat=document.getElementById('nextHat');
+  changeHat.onclick=()=>select(chosen+1);
+  changeHat.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+    event.preventDefault();
+    select(chosen+(event.key==='ArrowLeft'?-1:1));
+  };
   remove.onclick=()=>{
     select(0);
-    document.getElementById('nextHat').focus({preventScroll:true});
+    changeHat.focus({preventScroll:true});
   };
   face.addEventListener('portraitpaint',render);
   document.getElementById('original').addEventListener('load',schedule);
