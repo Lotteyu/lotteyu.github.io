@@ -4,6 +4,7 @@
   const runout=document.getElementById('runout');
   const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phoneLayout=matchMedia('(max-width:700px), (pointer:coarse) and (max-width:980px) and (max-height:520px)');
   let progress=0;
   let w,h,r,base,runoutBlend=0,home,x,y,vx=0,vy=0,lastWorld,scrollPrev=scrollY;
   let held=null,aim,offset,lastPointer,free=false,loose=false,frame=0,previousTime=0;
@@ -83,7 +84,7 @@
     w=document.documentElement.clientWidth;h=innerHeight;
     const ratio=Math.min(devicePixelRatio||1,2);
     paper.width=Math.round(w*ratio);paper.height=Math.round(h*ratio);ink.setTransform(ratio,0,0,ratio,0,0);
-    base=w>700?clamp(.0164*w,14,34):12;
+    base=phoneLayout.matches?12:clamp(.0164*w,14,34);
   }
   function measureHome(){
     const runStart=runout.getBoundingClientRect().top+scrollY;
@@ -93,8 +94,8 @@
     const travel=clamp(scrollY/Math.max(1,entrance),0,1);
     let blend=clamp((scrollY-entrance)/Math.max(1,maxScroll-entrance),0,1);
     blend=blend*blend*(3-2*blend);runoutBlend=blend;
-    const mobile=w<=700,startY=mobile?78:Math.min(.147*w,.42*h);
-    return {x:(mobile?w*.067:w*.281)*(1-blend)+w*.50*blend,
+    const mobile=phoneLayout.matches,startY=mobile?78:Math.min(.147*w,.42*h);
+    return {x:(mobile?base+2:w*.281)*(1-blend)+w*.50*blend,
       y:(startY+(h-base*2-startY)*travel)*(1-blend)+h*.50*blend};
   }
   function drawTrail(now){
