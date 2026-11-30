@@ -93,7 +93,7 @@
   }
   function move(event) {
     if (!available.matches || event.pointerType === 'touch' || event.buttons) { if (head) leave(); return; }
-    if (!mural.src) mural.src = 'assets/song-relief.webp';
+    if (!mural.src) mural.src = 'assets/stream-and-fish.webp';
     if (!width) resize();
     pointer = {x: event.clientX, y: event.clientY};
     if (!head) { head = {...pointer}; entered = performance.now(); }
@@ -149,7 +149,7 @@
     if (left < right && top < bottom) {
       context.save();
       context.beginPath(); context.rect(left, top, right - left, bottom - top); context.clip();
-      // Keep the cranes and mountains upright throughout the scroll.
+      // Keep the mural upright throughout the scroll.
       const tileW = Math.max(760, Math.min(1360, width * .88));
       const tileH = tileW * panel.height / panel.width;
       for (let row = Math.floor((top + scrollY) / tileH); row <= Math.floor((bottom + scrollY) / tileH); row++) {
