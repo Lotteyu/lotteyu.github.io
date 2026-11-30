@@ -134,7 +134,7 @@
       const remaining = 1 - (now - point.time) / lifetime;
       reveal(point.x, point.y - scrollY, .47 * remaining * remaining);
     }
-    if (head) reveal(head.x, head.y, settle);
+    if (pointer) reveal(pointer.x, pointer.y, settle);
     maskInk.setTransform(1, 0, 0, 1, 0, 0);
     maskInk.globalAlpha = 1;
     maskInk.globalCompositeOperation = 'destination-out';
