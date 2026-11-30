@@ -22,7 +22,7 @@
   const maskInk = mask.getContext('2d');
   const exclusion = document.createElement('canvas');
   const exclusionInk = exclusion.getContext('2d');
-  const textNodes = document.querySelectorAll('.profile h1,.role,.hat-detail,.footlinks,.content p,.content h2,.content h3,.read-online');
+  const textRoots = document.querySelectorAll('.profile, .content');
   const artwork = document.querySelectorAll('#face,.hat-note,.homepage-signature img,.opening-cards,.cycle-sketch');
   const range = document.createRange();
   const wake = [];
@@ -47,24 +47,27 @@
     dirty = true;
   }
   function refreshExclusion() {
-    const rects = [];
-    for (const element of textNodes) {
-      if (element.matches('.prose p')) rects.push(element.getBoundingClientRect());
-      else {
-        range.selectNodeContents(element);
-        for (const box of range.getClientRects()) rects.push(box);
-      }
-    }
-    for (const element of artwork) rects.push(element.getBoundingClientRect());
     exclusionInk.clearRect(0, 0, exclusion.width, exclusion.height);
     exclusionInk.save();
     exclusionInk.scale(maskScale, maskScale);
-    exclusionInk.shadowColor = 'black';
-    exclusionInk.shadowBlur = 18 * maskScale;
-    protectedAreas = rects.filter(box => box.width && box.height && box.bottom > -20 && box.top < height + 20);
-    for (const box of protectedAreas) {
-      exclusionInk.fillRect(box.left - 8, box.top - 5, box.width + 16, box.height + 10);
+    protectedAreas = [];
+    function protect(box, padX, padY) {
+      if (!box.width || !box.height || box.bottom < -padY || box.top > height + padY) return;
+      protectedAreas.push(box);
+      // Overlapping soft ovals follow the ink on each line. The transparent
+      // fringe blends into the relief even when the pointer is just outside it.
+      exclusionInk.drawImage(brush, box.left - padX, box.top - padY,
+        box.width + 2 * padX, box.height + 2 * padY);
     }
+    for (const root of textRoots) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        if (!walker.currentNode.textContent.trim()) continue;
+        range.selectNodeContents(walker.currentNode);
+        for (const box of range.getClientRects()) protect(box, 38, 25);
+      }
+    }
+    for (const element of artwork) protect(element.getBoundingClientRect(), 28, 22);
     exclusionInk.restore();
     dirty = false;
   }
