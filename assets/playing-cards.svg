@@ -25,10 +25,7 @@
     <rect x="78" y="18" width="108" height="154" rx="7" fill="#fcfbf8" stroke="#353330" stroke-width="1.65"/>
     <use href="#ace-index" transform="translate(89 32)"/>
     <use href="#ace-index" transform="translate(175 158) rotate(180)"/>
-    <g transform="translate(132 95)">
-      <use href="#spade" transform="scale(2.62)" fill="#302e2c"/>
-      <path d="M-16 10c-5-9 7-15 13-24m6 5c4 5 11 10 12 16" fill="none" stroke="#faf9f6" stroke-width=".9" stroke-linecap="round"/>
-    </g>
+    <use href="#spade" transform="translate(132 95) scale(2.62)" fill="#302e2c"/>
   </g>
   <g clip-path="url(#face-edge)">
     <rect x="23" y="46" width="111" height="156" rx="7" transform="rotate(-10 77 120)" fill="#332e29" opacity=".13"/>
