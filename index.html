@@ -5,10 +5,11 @@
   <meta name="theme-color" content="#f7f7f7"><title>Lotte Yu</title>
   <meta name="description" content="Lotte Yu’s personal page. Mathematics at Tsinghua, a little card magic, and notes on doing maths with AI.">
   <link rel="icon" href="assets/portrait.png"><link rel="preload" href="assets/caslon.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=research-lead"><link rel="stylesheet" href="hats.css?v=mobile-layout">
+  <link rel="stylesheet" href="style.css?v=auto-return"><link rel="stylesheet" href="hats.css?v=mobile-layout">
   <script defer src="portrait-source.js"></script><script defer src="interactions.js"></script>
-  <script defer src="hats.js?v=ink"></script><script defer src="paint.js?v=pigment-signatures"></script><script defer src="rolling.js?v=smooth-coast"></script>
-  <script defer src="paper-light.js?v=signature-edge"></script>
+  <script defer src="hats.js?v=ink"></script><script defer src="paint.js?v=pigment-signatures"></script>
+  <script defer src="artisans.js"></script><script defer src="workshop.js?v=auto-return"></script><script defer src="pocket.js?v=auto-return"></script><script defer src="rolling.js?v=auto-return"></script>
+  <script defer src="paper-light.js?v=paper"></script>
 </head>
 <body id="top">
   <canvas id="paperLight" width="1" height="1" aria-hidden="true"></canvas>
@@ -77,5 +78,20 @@
     </section>
   </main>
   <div id="runout" aria-hidden="true"></div>
+  <div id="returnPocket" hidden aria-hidden="true">
+    <div class="pocket-well"></div>
+    <svg class="pocket-note" viewBox="0 0 171 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <title>back to the top</title>
+      <!-- Single pen strokes, including the ascenders and the two descending p loops. -->
+      <g transform="translate(3 4) rotate(-5 70 21)" stroke-width="1.55">
+        <path d="M1 23C6 16 14 1 11 2C7 3 1 18 2 22C4 26 13 15 10 14C7 13 3 20 5 22Q8 24 14 18M23 16C18 10 10 20 13 22C16 25 23 14 23 14Q18 26 26 20L29 17M35 15C32 11 25 18 26 21C27 25 35 21 39 16M36 22C41 10 49 0 46 2C41 5 36 21 36 22C39 17 46 11 45 16Q44 19 39 19Q44 26 50 20"/>
+        <path d="M58 8Q48 29 58 21L63 17M52 15L62 13M69 14C64 11 57 22 63 22C68 23 72 13 68 14Q65 18 74 16"/>
+        <path d="M83 8Q74 28 84 20L87 17M77 15L86 13M85 22C90 12 97 0 94 3Q89 8 85 22C90 16 98 9 94 17Q90 26 99 19M99 19C108 17 107 11 102 14C97 17 95 24 102 22L109 17"/>
+        <path d="M119 8Q110 29 121 20L124 17M113 15L123 13M130 14C125 11 119 22 125 22C131 22 134 12 130 14Q127 18 136 16M137 14C134 23 128 34 127 32Q127 28 137 17C145 9 149 14 141 21Q136 25 135 21Q143 25 151 17"/>
+      </g>
+      <path d="M122 32Q129 46 152 46Q159 46 166 42M158 41L167 42 162 49" stroke-width="1.3"/>
+    </svg>
+  </div>
+  <canvas id="returnTrack" aria-hidden="true" hidden></canvas>
   <canvas id="paperTrail" aria-hidden="true"></canvas><canvas id="sphere" role="button" tabindex="0" aria-label="Scroll, drag, or use the arrow keys to roll the ball and leave a paint trail" title="Drag to paint"></canvas>
 </body></html>

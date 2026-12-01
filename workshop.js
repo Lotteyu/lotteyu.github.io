@@ -1,0 +1,222 @@
+// All distances, the wire taper and the crew's cues share one arc-length scale.
+const workshopCrew=new Image();
+workshopCrew.src='assets/workshop-crew.png';
+
+function createWireWorkshop(canvas,w,h,mouth,large,small,home){
+  const reach=mouth.x-home.x, low=h-Math.max(large*.9,h*.095);
+  // One continuous, asymmetrical oval, open at the top. Its tangent and
+  // curvature vary continuously, including through the lowest part of the U.
+  const startY=mouth.r*.42;
+  let length=0;
+  const curve=[];
+  for(let i=0;i<=640;i++){
+    const t=i/640,theta=Math.PI*t,along=(1-Math.cos(theta))*.5;
+    const x=mouth.x-reach*along;
+    const y=startY+(home.y-startY)*along+(low-(home.y+startY)*.5)*Math.sin(theta);
+    if(i)length+=Math.hypot(x-curve[i-1].x,y-curve[i-1].y);
+    curve.push({x,y,length});
+  }
+  const count=Math.ceil(length/4),route=[];
+  let k=1;
+  for(let i=0;i<=count;i++){
+    const d=length*i/count;
+    while(k<curve.length-1&&curve[k].length<d)k++;
+    const a=curve[k-1],b=curve[k],t=(d-a.length)/(b.length-a.length);
+    route.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+  }
+  const frames=route.map((p,i)=>{
+    const a=route[Math.max(0,i-1)], b=route[Math.min(count,i+1)];
+    const dx=b.x-a.x,dy=b.y-a.y,span=Math.hypot(dx,dy)||1;
+    return {x:p.x,y:p.y,nx:-dy/span,ny:dx/span,r:large+(small-large)*i/count};
+  });
+  function at(f){
+    const v=Math.min(1,Math.max(0,f))*count, i=Math.min(count-1,Math.floor(v)),t=v-i;
+    const a=frames[i],b=frames[i+1];
+    return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,nx:a.nx+(b.nx-a.nx)*t,
+      ny:a.ny+(b.ny-a.ny)*t,r:large+(small-large)*v/count};
+  }
+  function offset(p,lane){
+    const d=lane*(p.r+1.5);
+    return {x:p.x+d*p.nx,y:p.y+d*p.ny};
+  }
+  const dpr=Math.min(devicePixelRatio||1,2);
+  // Leave space above the deck origin for the part of the pocket visible
+  // during the lift. The inlet and wires travel on this one painted surface.
+  const headroom=Math.ceil(mouth.r)+4;
+  canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil((h+headroom)*dpr);
+  canvas.style.top=-headroom+'px';canvas.style.height=(h+headroom)+'px';
+  const ctx=canvas.getContext('2d');
+  const deck=document.createElement('canvas');
+  deck.width=canvas.width;deck.height=canvas.height;
+  const wire=deck.getContext('2d');
+  wire.setTransform(dpr,0,0,dpr,0,headroom*dpr);wire.lineCap=wire.lineJoin='round';
+  function segment(line,a,b){line.moveTo(a.x,a.y);line.lineTo(b.x,b.y)}
+  function stroke(c,line,colour,width){
+    c.strokeStyle=colour;c.lineWidth=width;c.stroke(line);
+  }
+  let join=frames.findIndex(p=>p.y>=mouth.r*1.41);
+  if(join<1)join=1;
+  function rail(lane){
+    const line=new Path2D();
+    for(let i=join;i<=count;i++){
+      const q=offset(frames[i],lane);
+      if(i===join)line.moveTo(q.x,q.y);else line.lineTo(q.x,q.y);
+    }
+    return line;
+  }
+  const left=rail(-1),right=rail(1);
+  const mesh=new Path2D(),braces=new Path2D(),ties=new Path2D();
+  const bays=Math.ceil(length/(w<600?11:17)),columns=w<600?4:6;
+  for(let i=0;i<bays;i++){
+    const a=at(i/bays),b=at((i+1)/bays);
+    for(let j=0;j<columns;j++){
+      const lo=j*2/columns-1,hi=(j+1)*2/columns-1;
+      segment(mesh,offset(a,lo),offset(b,hi));segment(mesh,offset(a,hi),offset(b,lo));
+    }
+    if(i%4===0&&i/bays>=join/count){
+      segment(braces,offset(a,-1.02),offset(a,1.02));
+      for(const side of [-1,1]){
+        segment(ties,offset(a,side*1.05),offset(at(Math.min(1,i/bays+3.5/length)),side*.95));
+      }
+    }
+  }
+  segment(braces,offset(frames[count],-1),offset(frames[count],1));
+  // Raised outer wires carry a contact shadow and a narrow polished edge.
+  wire.save();wire.translate(1.3,3);
+  for(const line of [mesh,left,right])stroke(wire,line,'rgba(53,44,32,.12)',1.6);
+  wire.restore();
+  stroke(wire,mesh,'#ada99f',.79);stroke(wire,braces,'#8a8780',1.15);
+  for(const line of [left,right]){
+    stroke(wire,line,'#615e59',3.1);stroke(wire,line,'#c6c6bf',1.95);
+    wire.save();wire.translate(-.48,-.56);stroke(wire,line,'#fffefa',.79);wire.restore();
+  }
+  stroke(wire,ties,'#8e7854',2.05);
+
+  const crewSize=Math.max(40,Math.min(78,w*.057,h*.109));
+  // Pairs work across from one another, leaving the inside of the U open.
+  const crew=[[.19,1,0],[.25,-1,1],[.45,-1,2],[.53,1,3],[.73,1,4],[.81,-1,5]].map(([f,side,cell])=>{
+    const p=at(f),clear=p.r+crewSize*.42;
+    const fits=s=>p.x+s*p.nx*clear>crewSize*.47&&p.x+s*p.nx*clear<w-crewSize*.47
+      &&p.y+s*p.ny*clear<h-crewSize*.47;
+    if(!fits(side)&&fits(-side))side*=-1;
+    const dx=p.nx*side,dy=p.ny*side;
+    return {f,cell,x:p.x+dx*clear,y:p.y+dy*clear,angle:Math.atan2(-dy,-dx)};
+  });
+  const tau=Math.PI*2;
+  // The hose and two open pigment tins belong to the floor plate, so the
+  // workers can lean toward the moving ball independently of their equipment.
+  for(const person of [crew[1],crew[5]]){
+    wire.save();wire.translate(person.x,person.y);wire.rotate(person.angle);
+    wire.scale(crewSize,crewSize);
+    const tin=(x,y,r,paint)=>{
+      wire.beginPath();wire.ellipse(x+.025,y+.025,r*1.13,r,0,0,tau);
+      wire.fillStyle='#b7b3a7';wire.fill();
+      wire.beginPath();wire.arc(x,y,r,0,tau);wire.fillStyle='#f5efe0';wire.fill();
+      wire.strokeStyle='#595952';wire.lineWidth=.015;wire.stroke();
+      wire.beginPath();wire.arc(x,y,r*.78,0,tau);wire.fillStyle=paint;wire.fill();
+      wire.beginPath();wire.arc(x,y,r*.64,3.6,5.4);wire.strokeStyle='#fffae6';wire.lineWidth=.014;wire.stroke();
+    };
+    if(person.cell===1){
+      const hose=new Path2D('M.15 .24 C.18 .5 -.57 .46 -.63 .24 C-.72 -.03 -.51 -.26 -.31 -.16');
+      stroke(wire,hose,'#555e59',.039);stroke(wire,hose,'#b8b7a3',.014);
+      tin(-.54,.29,.16,'#a9c0bf');
+    }else{
+      tin(-.40,.34,.135,'#203584');tin(-.66,.30,.105,'#577ba9');
+    }
+    wire.restore();
+  }
+  function drawWorker(person,f,now){
+    const {cell,angle}=person, phase=now/260+cell*1.9;
+    const proximity=Math.max(0,1-Math.abs(person.f-f)/.104);
+    const active=proximity*proximity*(3-2*proximity);
+    ctx.save();ctx.translate(person.x,person.y);ctx.rotate(angle);
+    // Mirror the far crew instead of turning the illustrated faces upside down.
+    if(Math.cos(angle)<0)ctx.scale(1,-1);
+    const size=crewSize;
+    ctx.scale(size,size);
+    let tip={x:.41,y:.06};
+    if(workshopCrew.complete&&workshopCrew.naturalWidth){
+      tip=drawArtisan(ctx,workshopCrew,cell,now,active);
+    }
+    // Effects originate at the actual brush, wand or roller tip.
+    if(active>.01){
+      ctx.globalAlpha=active;
+      for(let i=0;i<8;i++){
+        const age=(now/(cell<2?620:870)+i*.382)%1;
+        const x=tip.x+age*(cell<2?.42:.34);
+        const y=tip.y+Math.sin(i*8.2+age*2)*(age*.16+.03);
+        const radius=(.016+.022*Math.sin(i+1)**2)*Math.sin(age*Math.PI);
+        ctx.beginPath();
+        if(cell===2||cell===3){
+          for(let j=0;j<8;j++){
+            const a=j*Math.PI/4,len=radius*(j%2?.23:1.65);
+            const px=x+Math.cos(a)*len,py=y+Math.sin(a)*len;
+            if(j)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+          }
+          ctx.closePath();ctx.fillStyle='#b48b40';ctx.fill();
+        }else{
+          ctx.arc(x,y,radius,0,tau);
+          ctx.fillStyle=cell<2?'#f9ffff':'#334eab';ctx.fill();
+          if(cell<2){ctx.lineWidth=.009;ctx.strokeStyle='#749198';ctx.stroke()}
+        }
+      }
+    }
+    ctx.restore();
+  }
+  function draw(f,now){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(deck,0,0);
+    ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
+    for(const person of crew)drawWorker(person,f,now);
+  }
+  // A split metal ferrule replaces the front of the rim. Its two cheeks
+  // leave the circle tangentially and meet the actual first pair of wires.
+  function fitCollar(c){
+    const r=mouth.r;
+    const p=frames[join];
+    const l=offset(p,1),rr=offset(p,-1),cx=mouth.x,angle=.58;
+    const sx=Math.cos(angle)*r,sy=Math.sin(angle)*r;
+    const shell=new Path2D();
+    shell.arc(cx,0,r,Math.PI-angle,2*Math.PI+angle);
+    shell.bezierCurveTo(cx+sx-.19*r,sy+.28*r,rr.x-p.ny*.12*r,rr.y-.23*r,rr.x,rr.y);
+    shell.lineTo(l.x,l.y);
+    shell.bezierCurveTo(l.x-p.ny*.12*r,l.y-.23*r,cx-sx+.19*r,sy+.28*r,cx-sx,sy);
+    shell.closePath();
+    const lining=c.createLinearGradient(0,-r*.55,0,p.y);
+    for(const [pos,col] of [[0,'#1c1c1f'],[.48,'#202023'],[.65,'#3a3938'],[.79,'rgba(108,105,99,.89)'],[.90,'rgba(184,181,170,.55)'],[1,'rgba(222,220,212,0)']])lining.addColorStop(pos,col);
+    c.fillStyle=lining;c.fill(shell);
+    c.save();c.clip(shell);
+    const bounce=c.createRadialGradient(cx-r*.54,-r*.65,0,cx-r*.54,-r*.65,r*1.57);
+    bounce.addColorStop(0,'rgba(157,148,131,.36)');
+    bounce.addColorStop(.57,'rgba(115,108,97,.12)');bounce.addColorStop(1,'transparent');
+    c.fillStyle=bounce;c.fillRect(cx-r,-r,r*2,r*2.5);c.restore();
+    const rim=new Path2D();rim.arc(cx,0,r,Math.PI-angle,2*Math.PI+angle);
+    stroke(c,rim,'#655f55',3.4);stroke(c,rim,'#eeeae1',1.4);
+    for(const [side,end] of [[-1,l],[1,rr]]){
+      const flange=new Path2D();
+      const next=offset(frames[join+1],-side);
+      const factor=.23*r/Math.hypot(next.x-end.x,next.y-end.y);
+      const c2x=end.x-(next.x-end.x)*factor,c2y=end.y-(next.y-end.y)*factor;
+      flange.moveTo(cx+side*sx,sy);
+      flange.bezierCurveTo(cx+side*(sx-.19*r),sy+.28*r,c2x,c2y,end.x,end.y);
+      // The folded cheek is wide at the rim and pinches down to one wire.
+      const cheek=new Path2D(flange);
+      cheek.bezierCurveTo(c2x-side*r*.055,c2y,cx+side*(sx-.29*r),sy+.23*r,cx+side*sx,sy);
+      cheek.closePath();
+      const metal=c.createLinearGradient(0,sy,0,end.y);
+      metal.addColorStop(0,'#827d73');metal.addColorStop(.37,'#cfc9bc');
+      metal.addColorStop(.61,'#a8a498');metal.addColorStop(1,'#d4d2ca');
+      c.fillStyle=metal;c.fill(cheek);
+      stroke(c,flange,'#605d57',3.15);stroke(c,flange,'#bbb9af',1.95);
+      c.save();c.translate(-.48,-.56);stroke(c,flange,'#fffdf6',.8);c.restore();
+      const t=.42,u=1-t;
+      const pinX=u**3*(cx+side*sx)+3*u*u*t*(cx+side*(sx-.19*r))+3*u*t*t*c2x+t**3*end.x-side*r*.029;
+      const pinY=u**3*sy+3*u*u*t*(sy+.28*r)+3*u*t*t*c2y+t**3*end.y;
+      c.beginPath();c.arc(pinX,pinY,Math.max(1,r*.022),0,tau);
+      c.fillStyle='#948674';c.fill();c.strokeStyle='#6f675b';c.lineWidth=.65;c.stroke();
+      c.beginPath();c.moveTo(pinX-.8,pinY+.6);c.lineTo(pinX+.8,pinY-.6);c.stroke();
+    }
+  }
+  fitCollar(wire);
+  return {at,draw,length};
+}
