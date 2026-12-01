@@ -114,12 +114,16 @@
     if (edges && distance(lettering)<150) {
       const dx = point.x-(lettering.left+lettering.width/2);
       const dy = point.y-(lettering.top+lettering.height/2);
-      const norm = Math.hypot(dx,dy,40);
-      const sx = 1.85*dx/norm, sy = 1.85*dy/norm;
+      const norm = Math.hypot(dx,.65*dy,26);
+      const sx = 2.7*dx/norm, sy = 1.5*.65*dy/norm;
       const x = lettering.left-left, y = lettering.top-top;
-      ink.globalAlpha = .66*(1-distance(lettering)/150);
+      const proximity = 1-distance(lettering)/150;
+      // A close contact shadow joins the ink to the wider, directional lip.
+      ink.globalAlpha = .48*proximity;
+      ink.drawImage(edges[0],x-.45*sx,y-.45*sy,lettering.width,lettering.height);
+      ink.globalAlpha = .64*proximity;
       ink.drawImage(edges[0],x-sx,y-sy,lettering.width,lettering.height);
-      ink.globalAlpha *= 1.48;
+      ink.globalAlpha = .99*proximity;
       ink.drawImage(edges[1],x+sx,y+sy,lettering.width,lettering.height);
       ink.globalAlpha = 1;
     }
