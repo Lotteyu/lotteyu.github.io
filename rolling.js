@@ -4,7 +4,7 @@
   const runout=document.getElementById('runout');
   const pocket=createPocketReturn();
   let pocketAimed=false;
-  let lastReturnRide;
+  let lastReturnLocalY;
   const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phoneLayout=matchMedia('(max-width:700px), (pointer:coarse) and (max-width:980px) and (max-height:520px)');
@@ -152,14 +152,12 @@
       const p=pocket.sample(now);
       if(p.done){finishReturn();return}
       r=p.r;
-      if(p.ride===undefined||p.ride!==lastReturnRide){
-        if(p.alpha>0&&ball.style.opacity!=='0')spin(p.x-x,p.y-y);
-        drawSphere(p.colour,p.wash,p.spell,(p.ride||0)*6900);
+      if(lastReturnLocalY===undefined||p.x!==x||p.localY!==lastReturnLocalY){
+        if(lastReturnLocalY!==undefined)spin(p.x-x,p.localY-lastReturnLocalY);
+        drawSphere(p.colour,p.wash,p.spell,p.ride*6900);
       }
-      lastReturnRide=p.ride;
+      lastReturnLocalY=p.localY;
       x=p.x;y=p.y;positionBall();
-      ball.style.maskImage=p.lip>0?'linear-gradient(to bottom,transparent '+(p.lip-4)+'px,black '+(p.lip+3)+'px)':'';
-      ball.style.opacity=p.alpha;
       wake();return;
     }
     const scrolled=scrollY-scrollPrev;scrollPrev=scrollY;home=measureHome();r=base*(1+1.9*runoutBlend);
@@ -234,11 +232,11 @@
     ball.style.transform='translate3d('+(x-r)+'px,'+(y-r)+'px,0)';
   }
   function finishReturn(){
-    pocket.finish();ball.style.opacity=ball.style.maskImage='';reset();
+    pocket.finish();reset();
   }
   function wake(){if(!frame)frame=requestAnimationFrame(tick)}
   function reset(){
-    lastReturnRide=undefined;
+    lastReturnLocalY=undefined;
     if(pocket.active){layout();pocket.resize(w,h,base,topPosition());wake();return}
     pocketAimed=false;
     layout();home=measureHome();r=base*(1+1.9*runoutBlend);x=home.x;y=home.y;vx=vy=0;lastWorld=null;

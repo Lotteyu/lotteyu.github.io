@@ -77,13 +77,10 @@ function createPocketReturn() {
     if(now-q.lastDraw>=1000/30){
       q.workshop.draw(ride,t);q.lastDraw=now;
     }
-    if(t<1180){
-      return {x:mix(q.x,q.mouth.x,sink),y:mix(q.y,q.mouth.y+q.r*1.02,sink)+rise,
-        r:q.r,alpha:1-ease((sink-.55)/.45),colour:0};
-    }
     const point=q.workshop.at(ride);
-    const lip=q.mouth.r*.18-(point.y-point.r);
-    return {x:point.x,y:point.y+cy,r:point.r,alpha:ease((t-1180)/410),lip:ride<.15?lip:0,wash:ease((ride-.15)/.15),
+    // The ball settles against the near side, then travels with the rising pocket.
+    const localY=mix(q.y-q.mouth.y,mix(-q.r*.35,point.y,lift),sink);
+    return {x:mix(q.x,point.x,sink),y:cy+localY,localY,r:point.r,wash:ease((ride-.15)/.15),
       spell:Math.sin(Math.PI*unit((ride-.39)/.21)),colour:ease((ride-.685)/.175),ride,done:after>=1380};
   }
   function finish(){

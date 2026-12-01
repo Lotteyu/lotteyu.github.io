@@ -6,7 +6,7 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   const reach=mouth.x-home.x, low=h-Math.max(large*.9,h*.095);
   // One continuous, asymmetrical oval, open at the top. Its tangent and
   // curvature vary continuously, including through the lowest part of the U.
-  const startY=mouth.r*.42;
+  const startY=large+2;
   let length=0;
   const curve=[];
   for(let i=0;i<=640;i++){
