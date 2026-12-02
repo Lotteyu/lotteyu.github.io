@@ -65,14 +65,36 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
     return line;
   }
   const left=rail(-1),right=rail(1);
-  const mesh=new Path2D(),braces=new Path2D(),ties=new Path2D();
+  const braces=new Path2D(),ties=new Path2D();
   const bays=Math.ceil(length/(w<600?11:17)),columns=w<600?4:6;
-  for(let i=0;i<bays;i++){
-    const a=at(i/bays),b=at((i+1)/bays);
-    for(let j=0;j<columns;j++){
-      const lo=j*2/columns-1,hi=(j+1)*2/columns-1;
-      segment(mesh,offset(a,lo),offset(b,hi));segment(mesh,offset(a,hi),offset(b,lo));
+  const rows=Array.from({length:bays+1},(_,i)=>at(i/bays));
+  // Both selvedges and each fourth (lashed) crossbar carry the load.
+  // Only the suspended wire between them yields under the contact patch.
+  function loadedMesh(f){
+    const mesh=new Path2D(), load=at(f);
+    let previous;
+    for(let i=0;i<=bays;i++){
+      const row=rows[i],distance=(i/bays-f)*length;
+      const pressure=Math.exp(-((distance/(load.r*1.25))**2));
+      const slack=Math.abs(Math.sin(Math.PI*i/4))*pressure;
+      const points=[];
+      for(let j=0;j<=columns;j++){
+        const lane=2*j/columns-1, q=offset(row,lane);
+        const sag=slack*(1-lane*lane)*row.r*.19;
+        q.y+=sag;
+        q.x-=row.nx*lane*sag*.52;
+        points.push(q);
+        if(previous&&j){
+          segment(mesh,previous[j-1],q);
+          segment(mesh,previous[j],points[j-1]);
+        }
+      }
+      previous=points;
     }
+    return mesh;
+  }
+  for(let i=0;i<bays;i++){
+    const a=rows[i];
     if(i%4===0&&i/bays>=join/count){
       segment(braces,offset(a,-1.02),offset(a,1.02));
       for(const side of [-1,1]){
@@ -83,9 +105,9 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   segment(braces,offset(frames[count],-1),offset(frames[count],1));
   // Raised outer wires carry a contact shadow and a narrow polished edge.
   wire.save();wire.translate(1.3,3);
-  for(const line of [mesh,left,right])stroke(wire,line,'rgba(53,44,32,.12)',1.6);
+  for(const line of [left,right])stroke(wire,line,'rgba(53,44,32,.12)',1.6);
   wire.restore();
-  stroke(wire,mesh,'#ada99f',.79);stroke(wire,braces,'#8a8780',1.15);
+  stroke(wire,braces,'#8a8780',1.15);
   for(const line of [left,right]){
     stroke(wire,line,'#615e59',3.1);stroke(wire,line,'#c6c6bf',1.95);
     wire.save();wire.translate(-.48,-.56);stroke(wire,line,'#fffefa',.79);wire.restore();
@@ -95,7 +117,7 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   const crewSize=Math.max(40,Math.min(78,w*.057,h*.109));
   // Pairs work across from one another, leaving the inside of the U open.
   const crew=[[.19,1,0],[.25,-1,1],[.45,-1,2],[.53,1,3],[.73,1,4],[.81,-1,5]].map(([f,side,cell])=>{
-    const p=at(f),clear=p.r+crewSize*.42;
+    const p=at(f),clear=p.r+crewSize*([1,4].includes(cell)?.79:.42);
     const fits=s=>p.x+s*p.nx*clear>crewSize*.47&&p.x+s*p.nx*clear<w-crewSize*.47
       &&p.y+s*p.ny*clear<h-crewSize*.47;
     if(!fits(side)&&fits(-side))side*=-1;
@@ -105,7 +127,7 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   const tau=Math.PI*2;
   // The hose and two open pigment tins belong to the floor plate, so the
   // workers can lean toward the moving ball independently of their equipment.
-  for(const person of [crew[1],crew[5]]){
+  for(const person of [crew[0],crew[1],crew[3],crew[4],crew[5]]){
     wire.save();wire.translate(person.x,person.y);wire.rotate(person.angle);
     wire.scale(crewSize,crewSize);
     const tin=(x,y,r,paint)=>{
@@ -116,17 +138,48 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
       wire.beginPath();wire.arc(x,y,r*.78,0,tau);wire.fillStyle=paint;wire.fill();
       wire.beginPath();wire.arc(x,y,r*.64,3.6,5.4);wire.strokeStyle='#fffae6';wire.lineWidth=.014;wire.stroke();
     };
-    if(person.cell===1){
+    if(person.cell===0){
+      // Slatted drying rack, with a folded cloth and a bar of soap.
+      wire.translate(-.73,.09);wire.rotate(.12);
+      wire.fillStyle='#a69e8d';wire.fillRect(-.27,-.32,.59,.68);
+      wire.fillStyle='#d0bda0';wire.fillRect(-.29,-.35,.57,.67);
+      for(let i=0;i<7;i++)
+        stroke(wire,new Path2D('M-.25 '+(-.29+i*.089)+' h.49'),'#998a72',.014);
+      const towel=new Path2D('M-.23 -.26 Q-.13 -.3 .08 -.25 L.09 .11 Q-.07 .09 -.23 .13 Z');
+      wire.fillStyle='#ece8d9';wire.fill(towel);stroke(wire,towel,'#aaa391',.012);
+      for(const y of [.03,.065])stroke(wire,new Path2D('M-.22 '+y+' q.16 -.04 .3 -.012'),'#899da1',.014);
+      wire.fillStyle='#e6ce94';wire.beginPath();wire.roundRect(.025,.16,.17,.085,.035);wire.fill();
+    }else if(person.cell===1){
       const hose=new Path2D('M.15 .24 C.18 .5 -.57 .46 -.63 .24 C-.72 -.03 -.51 -.26 -.31 -.16');
       stroke(wire,hose,'#555e59',.039);stroke(wire,hose,'#b8b7a3',.014);
-      tin(-.54,.29,.16,'#a9c0bf');
+      tin(-.58,.31,.2,'#a9c0bf');tin(-.92,.08,.17,'#829fa3');
+      tin(-.78,.64,.145,'#c5d6d0');
+      const handle=new Path2D('M-.98 .09 Q-.92 -.14 -.79 .08');
+      stroke(wire,handle,'#746e61',.017);
+    }else if(person.cell===3||person.cell===4){
+      // A dovetailed tool tray, with dividers or a pair of stained brushes.
+      wire.translate(-.65,-.14);wire.rotate(-.19);
+      wire.fillStyle='#c0b39a';wire.fillRect(-.28,-.19,.58,.4);
+      wire.fillStyle='#dfd3bc';wire.fillRect(-.29,-.22,.56,.39);
+      wire.strokeStyle='#88785f';wire.lineWidth=.014;wire.strokeRect(-.29,-.22,.56,.39);
+      for(let i=0;i<3;i++){
+        const y=-.14+i*.115;
+        stroke(wire,new Path2D('M-.22 '+y+' l.32 .018'),'#85704f',.028);
+        wire.fillStyle=person.cell===4?['#2f437c','#586795','#8c93ac'][i]:'#a29a85';
+        wire.fillRect(.09,y-.018,.12,.055);
+      }
+      if(person.cell===4){
+        tin(-.07,.43,.19,'#334982');
+        const supply=new Path2D('M.04 .53 C.23 .78 .49 .55 .44 .36 S.39 .16 .55 .14');
+        stroke(wire,supply,'#5f5b53',.042);stroke(wire,supply,'#bcb39e',.018);
+      }
     }else{
       tin(-.40,.34,.135,'#203584');tin(-.66,.30,.105,'#577ba9');
     }
     wire.restore();
   }
   function drawWorker(person,f,now){
-    const {cell,angle}=person, phase=now/260+cell*1.9;
+    const {cell,angle}=person;
     const proximity=Math.max(0,1-Math.abs(person.f-f)/.104);
     const active=proximity*proximity*(3-2*proximity);
     ctx.save();ctx.translate(person.x,person.y);ctx.rotate(angle);
@@ -134,14 +187,37 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
     if(Math.cos(angle)<0)ctx.scale(1,-1);
     const size=crewSize;
     ctx.scale(size,size);
+    const ball=at(f),dx=(ball.x-person.x)/size,dy=(ball.y-person.y)/size;
+    const forward=dx*Math.cos(angle)+dy*Math.sin(angle);
+    const across=(-dx*Math.sin(angle)+dy*Math.cos(angle))*(Math.cos(angle)<0?-1:1);
+    const aim=Math.atan2(across,forward);
     let tip={x:.41,y:.06};
     if(workshopCrew.complete&&workshopCrew.naturalWidth){
-      tip=drawArtisan(ctx,workshopCrew,cell,now,active);
+      tip=drawArtisan(ctx,workshopCrew,cell,now,active,aim);
     }
     // Effects originate at the actual brush, wand or roller tip.
     if(active>.01){
       ctx.globalAlpha=active;
-      for(let i=0;i<8;i++){
+      if(cell===1||cell===4){
+        const vx=forward-tip.x,vy=across-tip.y;
+        const span=Math.hypot(vx,vy),reach=Math.max(.03,span-ball.r/size+.08);
+        ctx.save();ctx.translate(tip.x,tip.y);ctx.rotate(Math.atan2(vy,vx));
+        const paint=cell===4, fan=paint?.15:.085;
+        const mist=ctx.createLinearGradient(0,0,reach,0);
+        mist.addColorStop(0,paint?'#345195':'#83aeba');
+        mist.addColorStop(.72,paint?'#5977b998':'#b3d7ddaa');mist.addColorStop(1,'transparent');
+        ctx.beginPath();ctx.moveTo(0,-.012);ctx.lineTo(reach,-fan);
+        ctx.quadraticCurveTo(reach+.05,0,reach,fan);ctx.lineTo(0,.012);ctx.closePath();
+        ctx.fillStyle=mist;ctx.fill();
+        for(let i=0;i<36;i++){
+          const t=(now/310+i*.618)%1;
+          const py=Math.sin(i*73.1)*fan*t;
+          ctx.fillStyle=paint?'#395aa3':'#d4e9ea';
+          ctx.beginPath();ctx.ellipse(reach*t,py,.009+t*.014,.008,0,0,tau);ctx.fill();
+        }
+        ctx.restore();
+      }
+      for(let i=0;i<(cell===1||cell===4?0:8);i++){
         const age=(now/(cell<2?620:870)+i*.382)%1;
         const x=tip.x+age*(cell<2?.42:.34);
         const y=tip.y+Math.sin(i*8.2+age*2)*(age*.16+.03);
@@ -165,7 +241,11 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   }
   function draw(f,now){
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(deck,0,0);
+    ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
+    const mesh=loadedMesh(f);
+    ctx.save();ctx.translate(1.2,2.8);stroke(ctx,mesh,'#514b3b26',1.4);ctx.restore();
+    stroke(ctx,mesh,'#aaa79d',.8);
+    ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(deck,0,0);
     ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
     for(const person of crew)drawWorker(person,f,now);
   }

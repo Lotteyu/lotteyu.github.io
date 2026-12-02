@@ -62,7 +62,7 @@ function createPocketReturn() {
     place(q.mouth.x,cy,q.mouth.r);
     track.style.transform='translateY('+cy+'px)';
     // Accelerate out of the pocket, cruise past the crew, then settle at home.
-    const departure=1590,duration=6900,ramp=.12;
+    const departure=1590,duration=5500,ramp=.12;
     const u=unit((t-departure)/duration);
     const ride=u<ramp?u*u/(2*ramp*(1-ramp)):
       u>1-ramp?1-(1-u)**2/(2*ramp*(1-ramp)):(u-ramp/2)/(1-ramp);
@@ -80,7 +80,7 @@ function createPocketReturn() {
     const point=q.workshop.at(ride);
     // The ball settles against the near side, then travels with the rising pocket.
     const localY=mix(q.y-q.mouth.y,mix(-q.r*.35,point.y,lift),sink);
-    return {x:mix(q.x,point.x,sink),y:cy+localY,localY,r:point.r,wash:ease((ride-.15)/.15),
+    return {x:mix(q.x,point.x,sink),y:cy+localY,localY,elapsed:t,r:point.r,wash:ease((ride-.15)/.15),
       spell:Math.sin(Math.PI*unit((ride-.39)/.21)),colour:ease((ride-.685)/.175),ride,done:after>=1380};
   }
   function finish(){

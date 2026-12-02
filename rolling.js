@@ -93,9 +93,9 @@
     if(wash>0&&wash<1){
       view.save();view.globalAlpha=Math.sin(Math.PI*wash)*.86;
       // Suds catch the light on the turning upper surface, then clear away.
-      for(let i=0;i<10;i++){
+      for(let i=0;i<20;i++){
         const t=(now/790+i*.313)%1, a=2.9+i*.26+t*.54;
-        const radius=(1.8+2.4*Math.sin(i*4.7)**2)*Math.sin(Math.PI*t);
+        const radius=(2.1+3.1*Math.sin(i*4.7)**2)*Math.sin(Math.PI*t);
         const reach=n*(.3+t*.12),cx=n/2+Math.cos(a)*reach,cy=n/2+Math.sin(a)*reach;
         view.beginPath();view.arc(cx,cy,radius,0,Math.PI*2);
         view.fillStyle='#edf9f744';view.fill();view.strokeStyle='#e2f3f1';view.lineWidth=1;view.stroke();
@@ -154,7 +154,7 @@
       r=p.r;
       if(lastReturnLocalY===undefined||p.x!==x||p.localY!==lastReturnLocalY){
         if(lastReturnLocalY!==undefined)spin(p.x-x,p.localY-lastReturnLocalY);
-        drawSphere(p.colour,p.wash,p.spell,p.ride*6900);
+        drawSphere(p.colour,p.wash,p.spell,p.elapsed);
       }
       lastReturnLocalY=p.localY;
       x=p.x;y=p.y;positionBall();
