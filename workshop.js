@@ -1,35 +1,24 @@
 // All distances, the wire taper and the crew's cues share one arc-length scale.
 const workshopCrew=new Image();
 workshopCrew.src='assets/workshop-crew.png';
+const workshopFurniture=new Image();
+workshopFurniture.src='assets/workshop-furniture.webp';
 
 function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   const reach=mouth.x-home.x, startY=large+2;
   const narrow=w<600;
-  // Place the low point left of centre. Tangents agree at both joins;
-  // arc-length sampling below keeps speed and wire spacing evenly paced.
-  const shoulderX=mouth.x-reach*.035, shoulderY=h*.45;
-  const turnX=mouth.x-reach*(narrow?.44:.59), turnY=h*(narrow?.78:.76);
-  const shoulderDX=-reach*.095, shoulderDY=h*.145;
-  const turnDX=-reach*(narrow?.34:.26);
-  const cubics=[
-    [[mouth.x,startY],[mouth.x,startY+(shoulderY-startY)*.45],
-      [shoulderX-shoulderDX,shoulderY-shoulderDY],[shoulderX,shoulderY]],
-    [[shoulderX,shoulderY],[shoulderX+shoulderDX,shoulderY+shoulderDY],
-      [turnX-turnDX,turnY],[turnX,turnY]],
-    [[turnX,turnY],[turnX+turnDX,turnY],
-      [home.x+reach*(narrow?.19:-.18),home.y+(turnY-home.y)*.50],[home.x,home.y]]
-  ];
+  // A single swept half-ellipse has continuous curvature through the bend.
+  // Its vertical inlet meets the collar; the tilted exit eases back to home.
+  const depth=h*(narrow?.79:.76)-(startY+home.y)/2;
   let length=0;
   const curve=[];
-  for(const [a,b,c,d] of cubics){
-    for(let i=curve.length?1:0;i<=220;i++){
-      const t=i/220,u=1-t;
-      const x=u**3*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t**3*d[0];
-      const y=u**3*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t**3*d[1];
-      const prev=curve[curve.length-1];
-      if(prev)length+=Math.hypot(x-prev.x,y-prev.y);
-      curve.push({x,y,length});
-    }
+  for(let i=0;i<=640;i++){
+    const t=i/640,angle=Math.PI*t,sine=Math.sin(angle),along=(1-Math.cos(angle))/2;
+    const x=mouth.x-reach*along+reach*(narrow?.19:-.13)*sine*along;
+    const y=startY+(home.y-startY)*along+depth*sine;
+    const prev=curve[curve.length-1];
+    if(prev)length+=Math.hypot(x-prev.x,y-prev.y);
+    curve.push({x,y,length});
   }
   const count=Math.ceil(length/4),route=[];
   let k=1;
@@ -85,12 +74,12 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   const rows=Array.from({length:bays+1},(_,i)=>at(i/bays));
   // Both selvedges and each fourth (lashed) crossbar carry the load.
   // Only the suspended wire between them yields under the contact patch.
-  function loadedMesh(f){
-    const mesh=new Path2D(), load=at(f);
+  function meshSection(first,last,f,load){
+    const mesh=new Path2D();
     let previous;
-    for(let i=0;i<=bays;i++){
+    for(let i=first;i<=last;i++){
       const row=rows[i],distance=(i/bays-f)*length;
-      const pressure=Math.exp(-((distance/(load.r*1.25))**2));
+      const pressure=load?Math.exp(-((distance/(load.r*1.25))**2)):0;
       const slack=Math.abs(Math.sin(Math.PI*i/4))*pressure;
       const points=[];
       for(let j=0;j<=columns;j++){
@@ -105,6 +94,20 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
         }
       }
       previous=points;
+    }
+    return mesh;
+  }
+  // Reuse unloaded wire panels. Only resample the few panels under the ball.
+  const panels=[];
+  for(let first=0;first<bays;first+=8){
+    const last=Math.min(first+8,bays);
+    panels.push({first,last,rest:meshSection(first,last,0,null)});
+  }
+  function loadedMesh(f){
+    const mesh=new Path2D(),load=at(f),extent=load.r*3.5/length;
+    for(const {first,last,rest} of panels){
+      const nearby=first/bays<=f+extent&&last/bays>=f-extent;
+      mesh.addPath(nearby?meshSection(first,last,f,load):rest);
     }
     return mesh;
   }
@@ -141,59 +144,68 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
     return {f,cell,x:p.x+dx*clear,y:p.y+dy*clear,angle:Math.atan2(-dy,-dx)};
   });
   const tau=Math.PI*2;
-  // The hose and two open pigment tins belong to the floor plate, so the
-  // workers can lean toward the moving ball independently of their equipment.
-  for(const person of [crew[0],crew[1],crew[3],crew[4],crew[5]]){
-    wire.save();wire.translate(person.x,person.y);wire.rotate(person.angle);
-    wire.scale(crewSize,crewSize);
-    const tin=(x,y,r,paint)=>{
-      wire.beginPath();wire.ellipse(x+.025,y+.025,r*1.13,r,0,0,tau);
-      wire.fillStyle='#b7b3a7';wire.fill();
-      wire.beginPath();wire.arc(x,y,r,0,tau);wire.fillStyle='#f5efe0';wire.fill();
-      wire.strokeStyle='#595952';wire.lineWidth=.015;wire.stroke();
-      wire.beginPath();wire.arc(x,y,r*.78,0,tau);wire.fillStyle=paint;wire.fill();
-      wire.beginPath();wire.arc(x,y,r*.64,3.6,5.4);wire.strokeStyle='#fffae6';wire.lineWidth=.014;wire.stroke();
-    };
-    if(person.cell===0){
-      // Slatted drying rack, with a folded cloth and a bar of soap.
-      wire.translate(-.73,.09);wire.rotate(.12);
-      wire.fillStyle='#a69e8d';wire.fillRect(-.27,-.32,.59,.68);
-      wire.fillStyle='#d0bda0';wire.fillRect(-.29,-.35,.57,.67);
-      for(let i=0;i<7;i++)
-        stroke(wire,new Path2D('M-.25 '+(-.29+i*.089)+' h.49'),'#998a72',.014);
-      const towel=new Path2D('M-.23 -.26 Q-.13 -.3 .08 -.25 L.09 .11 Q-.07 .09 -.23 .13 Z');
-      wire.fillStyle='#ece8d9';wire.fill(towel);stroke(wire,towel,'#aaa391',.012);
-      for(const y of [.03,.065])stroke(wire,new Path2D('M-.22 '+y+' q.16 -.04 .3 -.012'),'#899da1',.014);
-      wire.fillStyle='#e6ce94';wire.beginPath();wire.roundRect(.025,.16,.17,.085,.035);wire.fill();
-    }else if(person.cell===1){
-      const hose=new Path2D('M.15 .24 C.18 .5 -.57 .46 -.63 .24 C-.72 -.03 -.51 -.26 -.31 -.16');
-      stroke(wire,hose,'#555e59',.039);stroke(wire,hose,'#b8b7a3',.014);
-      tin(-.58,.31,.2,'#a9c0bf');tin(-.92,.08,.17,'#829fa3');
-      tin(-.78,.64,.145,'#c5d6d0');
-      const handle=new Path2D('M-.98 .09 Q-.92 -.14 -.79 .08');
-      stroke(wire,handle,'#746e61',.017);
-    }else if(person.cell===3||person.cell===4){
-      // A dovetailed tool tray, with dividers or a pair of stained brushes.
-      wire.translate(-.65,-.14);wire.rotate(-.19);
-      wire.fillStyle='#c0b39a';wire.fillRect(-.28,-.19,.58,.4);
-      wire.fillStyle='#dfd3bc';wire.fillRect(-.29,-.22,.56,.39);
-      wire.strokeStyle='#88785f';wire.lineWidth=.014;wire.strokeRect(-.29,-.22,.56,.39);
-      for(let i=0;i<3;i++){
-        const y=-.14+i*.115;
-        stroke(wire,new Path2D('M-.22 '+y+' l.32 .018'),'#85704f',.028);
-        wire.fillStyle=person.cell===4?['#2f437c','#586795','#8c93ac'][i]:'#a29a85';
-        wire.fillRect(.09,y-.018,.12,.055);
+  // Furnish the room on a separate floor plate, behind the moving mesh.
+  const floor=document.createElement('canvas');
+  floor.width=canvas.width;floor.height=canvas.height;
+  const room=floor.getContext('2d');
+  room.setTransform(dpr,0,0,dpr,0,headroom*dpr);
+  function furnish(){
+    room.clearRect(0,0,w,h);
+    if(!workshopFurniture.naturalWidth)return;
+    const placed=[];
+    function placeProp(cell,cx,cy,size,angle){
+      // Find the nearest clear patch of floor. Keep walkways around crew and rails.
+      let best,score=Infinity;
+      for(const factor of [1,.83,.68]){
+        const side=size*factor,rad=side*.49;
+        for(let ring=0;ring<=8;ring++){
+          const steps=ring?16:1;
+          for(let j=0;j<steps;j++){
+            const a=j*Math.PI*2/steps;
+            const x=cx+Math.cos(a)*ring*crewSize*.38,y=cy+Math.sin(a)*ring*crewSize*.38;
+            if(x-rad<3||y-rad<4||x+rad>w-3||y+rad>h-4)continue;
+            if(Math.hypot(x-mouth.x,y)<mouth.r+rad)continue;
+            if(rows.some(p=>Math.hypot(x-p.x,y-p.y)<rad+p.r+4))continue;
+            if(crew.some(p=>Math.hypot(x-p.x,y-p.y)<rad+crewSize*.42))continue;
+            if(placed.some(p=>Math.hypot(x-p.x,y-p.y)<rad+p.rad+5))continue;
+            const cost=ring+(1-factor)*9;
+            if(cost<score){score=cost;best={x,y,rad,side}}
+          }
+          if(best&&score<=ring)break;
+        }
       }
-      if(person.cell===4){
-        tin(-.07,.43,.19,'#334982');
-        const supply=new Path2D('M.04 .53 C.23 .78 .49 .55 .44 .36 S.39 .16 .55 .14');
-        stroke(wire,supply,'#5f5b53',.042);stroke(wire,supply,'#bcb39e',.018);
-      }
-    }else{
-      tin(-.40,.34,.135,'#203584');tin(-.66,.30,.105,'#577ba9');
+      if(!best)return;
+      const {x,y,side}=best,tile=workshopFurniture.width/3;
+      room.save();room.translate(x,y);room.rotate(angle);
+      room.drawImage(workshopFurniture,cell%3*tile,Math.floor(cell/3)*tile,tile,tile,-side/2,-side/2,side,side);
+      room.restore();placed.push(best);return best;
     }
-    wire.restore();
+    function besideWorker(worker,cell,scale,along=0){
+      const p=crew[worker],d=crewSize*(.48+scale/2);
+      const dx=Math.cos(p.angle),dy=Math.sin(p.angle);
+      placeProp(cell,p.x-d*dx-along*dy,p.y-d*dy+along*dx,crewSize*scale,.035*(worker-2));
+    }
+    function besideRail(f,side,cell,scale){
+      const p=at(f),d=side*(p.r+crewSize*(scale*.5+.12));
+      return placeProp(cell,p.x+p.nx*d,p.y+p.ny*d,crewSize*scale,cell%2?.04:-.04);
+    }
+    // Water, linens and their storage share the same side of the rinse bay.
+    besideWorker(1,1,1.17);
+    besideWorker(1,7,.76,crewSize*.97);
+    besideWorker(1,6,1.14,-crewSize*1.15);
+    // The finishing bench and pigments form one work area near the roller.
+    besideWorker(4,3,1.23);
+    besideWorker(4,0,1.48,crewSize*1.37);
+    besideWorker(3,4,1.03);
+    // Tuck the break table against the inner edge of the returning rail.
+    const tea=besideRail(.94,1,2,narrow?1.52:1.8);
+    if(tea){
+      placeProp(5,tea.x+tea.rad+crewSize*.49,tea.y-crewSize*.22,crewSize*1.06,-.16);
+      placeProp(8,tea.x+crewSize*.44,tea.y+tea.rad+crewSize*.30,crewSize*.74,.08);
+    }
   }
+  furnish();
+  let furnished=!!workshopFurniture.naturalWidth;
   function drawWorker(person,f,now){
     const {cell,angle}=person;
     const proximity=Math.max(0,1-Math.abs(person.f-f)/.104);
@@ -257,6 +269,9 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   }
   function draw(f,now){
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
+    if(!furnished&&workshopFurniture.naturalWidth){furnish();furnished=true}
+    ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(floor,0,0);
     ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
     const mesh=loadedMesh(f);
     ctx.save();ctx.translate(1.2,2.8);stroke(ctx,mesh,'#514b3b26',1.4);ctx.restore();

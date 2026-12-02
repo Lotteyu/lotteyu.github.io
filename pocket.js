@@ -74,7 +74,7 @@ function createPocketReturn() {
     sheet.style.setProperty('--signature-ink',q.atTop?ease((after-290)/800):depart);
     sheet.style.setProperty('--body-ink',q.atTop?ease((after-480)/900):depart);
     sheet.style.setProperty('--trail-ink',q.atTop?0:depart);
-    if(now-q.lastDraw>=1000/30){
+    if(now-q.lastDraw>=1000/60-1){
       q.workshop.draw(ride,t);q.lastDraw=now;
     }
     const point=q.workshop.at(ride);
