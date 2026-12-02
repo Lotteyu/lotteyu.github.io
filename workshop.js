@@ -1,8 +1,6 @@
 // All distances, the wire taper and the crew's cues share one arc-length scale.
 const workshopCrew=new Image();
 workshopCrew.src='assets/workshop-crew.png';
-const workshopFurniture=new Image();
-workshopFurniture.src='assets/workshop-furniture.webp';
 
 function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   const reach=mouth.x-home.x, startY=large+2;
@@ -144,72 +142,6 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
     return {f,cell,x:p.x+dx*clear,y:p.y+dy*clear,angle:Math.atan2(-dy,-dx)};
   });
   const tau=Math.PI*2;
-  // Furnish the room on a separate floor plate, behind the moving mesh.
-  const floor=document.createElement('canvas');
-  floor.width=canvas.width;floor.height=canvas.height;
-  const room=floor.getContext('2d');
-  room.setTransform(dpr,0,0,dpr,0,headroom*dpr);
-  function furnish(){
-    room.clearRect(0,0,w,h);
-    if(!workshopFurniture.naturalWidth)return;
-    const placed=[];
-    function placeProp(cell,cx,cy,size,angle){
-      // Find the nearest clear patch of floor. Keep walkways around crew and rails.
-      let best,score=Infinity;
-      for(const factor of [1,.83,.68]){
-        const side=size*factor,rad=side*.49;
-        for(let ring=0;ring<=8;ring++){
-          const steps=ring?16:1;
-          for(let j=0;j<steps;j++){
-            const a=j*Math.PI*2/steps;
-            const x=cx+Math.cos(a)*ring*crewSize*.38,y=cy+Math.sin(a)*ring*crewSize*.38;
-            if(x-rad<3||y-rad<4||x+rad>w-3||y+rad>h-4)continue;
-            if(Math.hypot(x-mouth.x,y)<mouth.r+rad)continue;
-            if(rows.some(p=>Math.hypot(x-p.x,y-p.y)<rad+p.r+4))continue;
-            if(crew.some(p=>Math.hypot(x-p.x,y-p.y)<rad+crewSize*.42))continue;
-            if(placed.some(p=>Math.hypot(x-p.x,y-p.y)<rad+p.rad+5))continue;
-            const cost=ring+(1-factor)*9;
-            if(cost<score){score=cost;best={x,y,rad,side}}
-          }
-          if(best&&score<=ring)break;
-        }
-      }
-      if(!best)return;
-      const {x,y,side}=best,tile=workshopFurniture.width/3;
-      room.save();room.translate(x,y);room.rotate(angle);
-      room.drawImage(workshopFurniture,cell%3*tile,Math.floor(cell/3)*tile,tile,tile,-side/2,-side/2,side,side);
-      room.restore();placed.push(best);return best;
-    }
-    function besideWorker(worker,cell,scale,angle,along=0){
-      const p=crew[worker],d=crewSize*(.48+scale/2);
-      const dx=Math.cos(p.angle),dy=Math.sin(p.angle);
-      return placeProp(cell,p.x-d*dx-along*dy,p.y-d*dy+along*dx,crewSize*scale,angle);
-    }
-    function besideRail(f,side,cell,scale,angle,gap=.12){
-      const p=at(f),d=side*(p.r+crewSize*(scale*.5+gap));
-      return placeProp(cell,p.x+p.nx*d,p.y+p.ny*d,crewSize*scale,angle);
-    }
-    // The joiner works from the outside of the bend. Leave a passage
-    // between the bench and the rail, with supplies tucked off its short end.
-    const bench=besideRail(narrow?.60:.68,-1,0,narrow?1.40:1.66,-.36,.34);
-    if(bench){
-      placeProp(6,bench.x+bench.side*.60,bench.y+bench.side*.56,
-        crewSize*.96,.19);
-    }
-    besideWorker(1,1,1.17,-.24,crewSize*.16);
-    besideWorker(1,7,.76,.43,-crewSize*.82);
-    besideWorker(4,3,1.23,-.29,crewSize*.12);
-    besideWorker(3,4,1.03,.34,-crewSize*.23);
-    // Turn the loose chair toward the rug, with the fern behind its shoulder.
-    const tea=besideRail(.91,1,2,narrow?1.52:1.8,-.23);
-    if(tea){
-      const chair=placeProp(5,tea.x+tea.side*.56,tea.y-tea.side*.48,crewSize*1.06,.66);
-      const anchor=chair||tea;
-      placeProp(8,anchor.x+anchor.side*.48,anchor.y+anchor.side*.29,crewSize*.74,.27);
-    }
-  }
-  furnish();
-  let furnished=!!workshopFurniture.naturalWidth;
   function drawWorker(person,f,now){
     const {cell,angle}=person;
     const proximity=Math.max(0,1-Math.abs(person.f-f)/.104);
@@ -273,9 +205,6 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   }
   function draw(f,now){
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
-    if(!furnished&&workshopFurniture.naturalWidth){furnish();furnished=true}
-    ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(floor,0,0);
     ctx.setTransform(dpr,0,0,dpr,0,headroom*dpr);
     const mesh=loadedMesh(f);
     ctx.save();ctx.translate(1.2,2.8);stroke(ctx,mesh,'#514b3b26',1.4);ctx.restore();
