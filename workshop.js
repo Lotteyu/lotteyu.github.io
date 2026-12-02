@@ -180,28 +180,32 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
       room.drawImage(workshopFurniture,cell%3*tile,Math.floor(cell/3)*tile,tile,tile,-side/2,-side/2,side,side);
       room.restore();placed.push(best);return best;
     }
-    function besideWorker(worker,cell,scale,along=0){
+    function besideWorker(worker,cell,scale,angle,along=0){
       const p=crew[worker],d=crewSize*(.48+scale/2);
       const dx=Math.cos(p.angle),dy=Math.sin(p.angle);
-      placeProp(cell,p.x-d*dx-along*dy,p.y-d*dy+along*dx,crewSize*scale,.035*(worker-2));
+      return placeProp(cell,p.x-d*dx-along*dy,p.y-d*dy+along*dx,crewSize*scale,angle);
     }
-    function besideRail(f,side,cell,scale){
-      const p=at(f),d=side*(p.r+crewSize*(scale*.5+.12));
-      return placeProp(cell,p.x+p.nx*d,p.y+p.ny*d,crewSize*scale,cell%2?.04:-.04);
+    function besideRail(f,side,cell,scale,angle,gap=.12){
+      const p=at(f),d=side*(p.r+crewSize*(scale*.5+gap));
+      return placeProp(cell,p.x+p.nx*d,p.y+p.ny*d,crewSize*scale,angle);
     }
-    // Water, linens and their storage share the same side of the rinse bay.
-    besideWorker(1,1,1.17);
-    besideWorker(1,7,.76,crewSize*.97);
-    besideWorker(1,6,1.14,-crewSize*1.15);
-    // The finishing bench and pigments form one work area near the roller.
-    besideWorker(4,3,1.23);
-    besideWorker(4,0,1.48,crewSize*1.37);
-    besideWorker(3,4,1.03);
-    // Tuck the break table against the inner edge of the returning rail.
-    const tea=besideRail(.94,1,2,narrow?1.52:1.8);
+    // The joiner works from the outside of the bend. Leave a passage
+    // between the bench and the rail, with supplies tucked off its short end.
+    const bench=besideRail(narrow?.60:.68,-1,0,narrow?1.40:1.66,-.36,.34);
+    if(bench){
+      placeProp(6,bench.x+bench.side*.60,bench.y+bench.side*.56,
+        crewSize*.96,.19);
+    }
+    besideWorker(1,1,1.17,-.24,crewSize*.16);
+    besideWorker(1,7,.76,.43,-crewSize*.82);
+    besideWorker(4,3,1.23,-.29,crewSize*.12);
+    besideWorker(3,4,1.03,.34,-crewSize*.23);
+    // Turn the loose chair toward the rug, with the fern behind its shoulder.
+    const tea=besideRail(.91,1,2,narrow?1.52:1.8,-.23);
     if(tea){
-      placeProp(5,tea.x+tea.rad+crewSize*.49,tea.y-crewSize*.22,crewSize*1.06,-.16);
-      placeProp(8,tea.x+crewSize*.44,tea.y+tea.rad+crewSize*.30,crewSize*.74,.08);
+      const chair=placeProp(5,tea.x+tea.side*.56,tea.y-tea.side*.48,crewSize*1.06,.66);
+      const anchor=chair||tea;
+      placeProp(8,anchor.x+anchor.side*.48,anchor.y+anchor.side*.29,crewSize*.74,.27);
     }
   }
   furnish();
