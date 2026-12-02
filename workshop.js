@@ -3,18 +3,33 @@ const workshopCrew=new Image();
 workshopCrew.src='assets/workshop-crew.png';
 
 function createWireWorkshop(canvas,w,h,mouth,large,small,home){
-  const reach=mouth.x-home.x, low=h-Math.max(large*.9,h*.095);
-  // One continuous, asymmetrical oval, open at the top. Its tangent and
-  // curvature vary continuously, including through the lowest part of the U.
-  const startY=large+2;
+  const reach=mouth.x-home.x, startY=large+2;
+  const narrow=w<600;
+  // Place the low point left of centre. Tangents agree at both joins;
+  // arc-length sampling below keeps speed and wire spacing evenly paced.
+  const shoulderX=mouth.x-reach*.035, shoulderY=h*.45;
+  const turnX=mouth.x-reach*(narrow?.44:.59), turnY=h*(narrow?.78:.76);
+  const shoulderDX=-reach*.095, shoulderDY=h*.145;
+  const turnDX=-reach*(narrow?.34:.26);
+  const cubics=[
+    [[mouth.x,startY],[mouth.x,startY+(shoulderY-startY)*.45],
+      [shoulderX-shoulderDX,shoulderY-shoulderDY],[shoulderX,shoulderY]],
+    [[shoulderX,shoulderY],[shoulderX+shoulderDX,shoulderY+shoulderDY],
+      [turnX-turnDX,turnY],[turnX,turnY]],
+    [[turnX,turnY],[turnX+turnDX,turnY],
+      [home.x+reach*(narrow?.19:-.18),home.y+(turnY-home.y)*.50],[home.x,home.y]]
+  ];
   let length=0;
   const curve=[];
-  for(let i=0;i<=640;i++){
-    const t=i/640,theta=Math.PI*t,along=(1-Math.cos(theta))*.5;
-    const x=mouth.x-reach*along;
-    const y=startY+(home.y-startY)*along+(low-(home.y+startY)*.5)*Math.sin(theta);
-    if(i)length+=Math.hypot(x-curve[i-1].x,y-curve[i-1].y);
-    curve.push({x,y,length});
+  for(const [a,b,c,d] of cubics){
+    for(let i=curve.length?1:0;i<=220;i++){
+      const t=i/220,u=1-t;
+      const x=u**3*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t**3*d[0];
+      const y=u**3*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t**3*d[1];
+      const prev=curve[curve.length-1];
+      if(prev)length+=Math.hypot(x-prev.x,y-prev.y);
+      curve.push({x,y,length});
+    }
   }
   const count=Math.ceil(length/4),route=[];
   let k=1;
@@ -118,7 +133,8 @@ function createWireWorkshop(canvas,w,h,mouth,large,small,home){
   // Pairs work across from one another, leaving the inside of the U open.
   const crew=[[.19,1,0],[.25,-1,1],[.45,-1,2],[.53,1,3],[.73,1,4],[.81,-1,5]].map(([f,side,cell])=>{
     const p=at(f),clear=p.r+crewSize*([1,4].includes(cell)?.79:.42);
-    const fits=s=>p.x+s*p.nx*clear>crewSize*.47&&p.x+s*p.nx*clear<w-crewSize*.47
+    const margin=crewSize*(cell===1||cell===5?1.05:.65);
+    const fits=s=>p.x+s*p.nx*clear>margin&&p.x+s*p.nx*clear<w-margin
       &&p.y+s*p.ny*clear<h-crewSize*.47;
     if(!fits(side)&&fits(-side))side*=-1;
     const dx=p.nx*side,dy=p.ny*side;
