@@ -1,0 +1,1656 @@
+{
+ "version": 1,
+ "tiers": [
+  "wood",
+  "stone",
+  "copper",
+  "bronze",
+  "iron"
+ ],
+ "assets": [
+  {
+   "id": "workbench",
+   "name": "工作台",
+   "category": "station",
+   "file": "workbench.glb",
+   "icon": "../icons/workbench.webp",
+   "size": [
+    1.6,
+    1.06,
+    0.869
+   ],
+   "tris": 1116,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "workbench"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "anvil",
+   "name": "铁砧",
+   "category": "station",
+   "file": "anvil.glb",
+   "icon": "../icons/anvil.webp",
+   "size": [
+    0.645,
+    0.61,
+    0.492
+   ],
+   "tris": 388,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "anvil"
+   ],
+   "collider": {
+    "radius": 0.32,
+    "height": 0.61
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "forge",
+   "name": "锻炉",
+   "category": "station",
+   "file": "forge.glb",
+   "icon": "../icons/forge.webp",
+   "size": [
+    1.264,
+    1.4,
+    0.76
+   ],
+   "tris": 680,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "embers",
+    "forge"
+   ],
+   "collider": {
+    "radius": 0.63,
+    "height": 1.4
+   },
+   "nodes": {
+    "embers": {
+     "node": "embers",
+     "pos": [
+      0.0,
+      0.92,
+      0.02
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      1.0,
+      0.05
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 7.0
+    }
+   ]
+  },
+  {
+   "id": "furnace",
+   "name": "冶炼熔炉",
+   "category": "station",
+   "file": "furnace.glb",
+   "icon": "../icons/furnace.webp",
+   "size": [
+    1.584,
+    1.869,
+    1.651
+   ],
+   "tris": 2252,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "embers",
+    "furnace"
+   ],
+   "collider": {
+    "radius": 0.83,
+    "height": 1.87
+   },
+   "nodes": {
+    "embers": {
+     "node": "embers",
+     "pos": [
+      0.0,
+      0.5,
+      -0.0
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      0.35,
+      0.75
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 6.0
+    },
+    {
+     "pos": [
+      0.0,
+      1.85,
+      -0.0
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 8.0
+    }
+   ]
+  },
+  {
+   "id": "kiln",
+   "name": "窑",
+   "category": "station",
+   "file": "kiln.glb",
+   "icon": "../icons/kiln.webp",
+   "size": [
+    1.24,
+    1.625,
+    1.3
+   ],
+   "tris": 832,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "embers",
+    "kiln"
+   ],
+   "collider": {
+    "radius": 0.65,
+    "height": 1.62
+   },
+   "nodes": {
+    "embers": {
+     "node": "embers",
+     "pos": [
+      0.0,
+      0.14,
+      0.56
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      0.2,
+      0.7
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 6.0
+    }
+   ]
+  },
+  {
+   "id": "campfire",
+   "name": "篝火",
+   "category": "station",
+   "file": "campfire.glb",
+   "icon": "../icons/campfire.webp",
+   "size": [
+    1.306,
+    0.634,
+    1.398
+   ],
+   "tris": 1478,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "embers",
+    "flame",
+    "campfire"
+   ],
+   "collider": {
+    "radius": 0.7,
+    "height": 0.63
+   },
+   "nodes": {
+    "embers": {
+     "node": "embers",
+     "pos": [
+      0.0,
+      0.08,
+      -0.0
+     ]
+    },
+    "flame": {
+     "node": "flame",
+     "pos": [
+      0.0,
+      0.35,
+      -0.0
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      0.45,
+      -0.0
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 9.0
+    }
+   ]
+  },
+  {
+   "id": "campfire_burnt",
+   "name": "烧尽的篝火",
+   "category": "station",
+   "file": "campfire_burnt.glb",
+   "icon": "../icons/campfire_burnt.webp",
+   "size": [
+    1.306,
+    0.205,
+    1.398
+   ],
+   "tris": 1348,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "campfire_burnt"
+   ],
+   "collider": {
+    "radius": 0.7,
+    "height": 0.2
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "cooking_pot",
+   "name": "吊锅",
+   "category": "station",
+   "file": "cooking_pot.glb",
+   "icon": "../icons/cooking_pot.webp",
+   "size": [
+    1.128,
+    1.305,
+    0.985
+   ],
+   "tris": 1072,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "embers",
+    "cooking_pot"
+   ],
+   "collider": {
+    "radius": 0.56,
+    "height": 1.3
+   },
+   "nodes": {
+    "embers": {
+     "node": "embers",
+     "pos": [
+      0.0,
+      0.08,
+      -0.0
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      0.3,
+      -0.0
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 6.0
+    }
+   ]
+  },
+  {
+   "id": "chest",
+   "name": "储物箱",
+   "category": "station",
+   "file": "chest.glb",
+   "icon": "../icons/chest.webp",
+   "size": [
+    0.92,
+    0.504,
+    0.535
+   ],
+   "tris": 644,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "chest"
+   ],
+   "collider": {
+    "radius": 0.46,
+    "height": 0.5
+   },
+   "nodes": {
+    "lid": {
+     "node": "lid",
+     "pos": [
+      0.0,
+      0.35,
+      -0.25
+     ],
+     "axis": "x",
+     "open": 1.9
+    }
+   },
+   "lights": []
+  },
+  {
+   "id": "bed",
+   "name": "床",
+   "category": "station",
+   "file": "bed.glb",
+   "icon": "../icons/bed.webp",
+   "size": [
+    1.0,
+    0.95,
+    1.98
+   ],
+   "tris": 1352,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "bed"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "bookshelf",
+   "name": "书架",
+   "category": "station",
+   "file": "bookshelf.glb",
+   "icon": "../icons/bookshelf.webp",
+   "size": [
+    1.195,
+    1.8,
+    0.32
+   ],
+   "tris": 1496,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "bookshelf"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "tanning_rack",
+   "name": "鞣皮架",
+   "category": "station",
+   "file": "tanning_rack.glb",
+   "icon": "../icons/tanning_rack.webp",
+   "size": [
+    1.44,
+    1.7,
+    0.086
+   ],
+   "tris": 476,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "tanning_rack"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "drying_rack",
+   "name": "晾晒架",
+   "category": "station",
+   "file": "drying_rack.glb",
+   "icon": "../icons/drying_rack.webp",
+   "size": [
+    1.56,
+    1.62,
+    0.07
+   ],
+   "tris": 1572,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "drying_rack"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "well",
+   "name": "水井",
+   "category": "station",
+   "file": "well.glb",
+   "icon": "../icons/well.webp",
+   "size": [
+    2.1,
+    2.55,
+    1.592
+   ],
+   "tris": 830,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "well"
+   ],
+   "collider": {
+    "radius": 1.05,
+    "height": 2.55
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "trough",
+   "name": "饮水槽",
+   "category": "station",
+   "file": "trough.glb",
+   "icon": "../icons/trough.webp",
+   "size": [
+    1.8,
+    0.48,
+    0.567
+   ],
+   "tris": 408,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "trough"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "grindstone",
+   "name": "磨刀石",
+   "category": "station",
+   "file": "grindstone.glb",
+   "icon": "../icons/grindstone.webp",
+   "size": [
+    0.94,
+    0.92,
+    0.782
+   ],
+   "tris": 716,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "grindstone"
+   ],
+   "collider": {
+    "radius": 0.47,
+    "height": 0.92
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "chopping_block",
+   "name": "劈柴墩",
+   "category": "station",
+   "file": "chopping_block.glb",
+   "icon": "../icons/chopping_block.webp",
+   "size": [
+    1.112,
+    0.814,
+    0.988
+   ],
+   "tris": 324,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "chopping_block"
+   ],
+   "collider": {
+    "radius": 0.56,
+    "height": 0.81
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "beehive",
+   "name": "蜂箱",
+   "category": "station",
+   "file": "beehive.glb",
+   "icon": "../icons/beehive.webp",
+   "size": [
+    0.62,
+    0.63,
+    0.62
+   ],
+   "tris": 1270,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "beehive"
+   ],
+   "collider": {
+    "radius": 0.31,
+    "height": 0.63
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "table",
+   "name": "粗木桌",
+   "category": "furniture",
+   "file": "table.glb",
+   "icon": "../icons/table.webp",
+   "size": [
+    1.6,
+    0.76,
+    0.8
+   ],
+   "tris": 952,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "table"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "stool",
+   "name": "凳子",
+   "category": "furniture",
+   "file": "stool.glb",
+   "icon": "../icons/stool.webp",
+   "size": [
+    0.425,
+    0.438,
+    0.442
+   ],
+   "tris": 1454,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "stool"
+   ],
+   "collider": {
+    "radius": 0.22,
+    "height": 0.44
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "chair",
+   "name": "椅子",
+   "category": "furniture",
+   "file": "chair.glb",
+   "icon": "../icons/chair.webp",
+   "size": [
+    0.44,
+    0.95,
+    0.44
+   ],
+   "tris": 528,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "chair"
+   ],
+   "collider": {
+    "radius": 0.22,
+    "height": 0.95
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "bench",
+   "name": "长凳",
+   "category": "furniture",
+   "file": "bench.glb",
+   "icon": "../icons/bench.webp",
+   "size": [
+    2.0,
+    0.89,
+    0.5
+   ],
+   "tris": 630,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "bench"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "shelf",
+   "name": "储物架",
+   "category": "furniture",
+   "file": "shelf.glb",
+   "icon": "../icons/shelf.webp",
+   "size": [
+    1.15,
+    1.672,
+    0.398
+   ],
+   "tris": 964,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "shelf"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "barrel",
+   "name": "木桶",
+   "category": "decor",
+   "file": "barrel.glb",
+   "icon": "../icons/barrel.webp",
+   "size": [
+    0.761,
+    0.872,
+    0.762
+   ],
+   "tris": 2328,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "barrel"
+   ],
+   "collider": {
+    "radius": 0.38,
+    "height": 0.87
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "crate",
+   "name": "木箱",
+   "category": "decor",
+   "file": "crate.glb",
+   "icon": "../icons/crate.webp",
+   "size": [
+    0.751,
+    0.499,
+    0.55
+   ],
+   "tris": 2327,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "crate"
+   ],
+   "collider": {
+    "radius": 0.38,
+    "height": 0.5
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "sack",
+   "name": "麻袋",
+   "category": "decor",
+   "file": "sack.glb",
+   "icon": "../icons/sack.webp",
+   "size": [
+    0.54,
+    0.6,
+    0.432
+   ],
+   "tris": 400,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "sack"
+   ],
+   "collider": {
+    "radius": 0.27,
+    "height": 0.6
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "basket",
+   "name": "藤篮",
+   "category": "decor",
+   "file": "basket.glb",
+   "icon": "../icons/basket.webp",
+   "size": [
+    0.583,
+    0.299,
+    0.537
+   ],
+   "tris": 504,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "basket"
+   ],
+   "collider": {
+    "radius": 0.29,
+    "height": 0.3
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "bucket",
+   "name": "木水桶",
+   "category": "decor",
+   "file": "bucket.glb",
+   "icon": "../icons/bucket.webp",
+   "size": [
+    0.367,
+    0.55,
+    0.341
+   ],
+   "tris": 2327,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "bucket"
+   ],
+   "collider": {
+    "radius": 0.18,
+    "height": 0.55
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "lantern",
+   "name": "提灯",
+   "category": "decor",
+   "file": "lantern.glb",
+   "icon": "../icons/lantern.webp",
+   "size": [
+    0.221,
+    0.529,
+    0.235
+   ],
+   "tris": 2188,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "flame",
+    "glass",
+    "lantern"
+   ],
+   "collider": {
+    "radius": 0.12,
+    "height": 0.53
+   },
+   "nodes": {
+    "glass": {
+     "node": "glass",
+     "pos": [
+      0.0,
+      0.1205,
+      -0.0
+     ]
+    },
+    "flame": {
+     "node": "flame",
+     "pos": [
+      -0.0001,
+      0.2188,
+      0.0006
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      -0.0001,
+      0.2288,
+      0.0006
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 5
+    }
+   ]
+  },
+  {
+   "id": "torch_stand",
+   "name": "立式火把",
+   "category": "decor",
+   "file": "torch_stand.glb",
+   "icon": "../icons/torch_stand.webp",
+   "size": [
+    0.56,
+    1.92,
+    0.56
+   ],
+   "tris": 390,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "flame",
+    "torch_stand"
+   ],
+   "collider": {
+    "radius": 0.28,
+    "height": 1.92
+   },
+   "nodes": {
+    "flame": {
+     "node": "flame",
+     "pos": [
+      0.0,
+      1.74,
+      -0.0
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      1.78,
+      -0.0
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 8.0
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "板车",
+   "category": "decor",
+   "file": "cart.glb",
+   "icon": "../icons/cart.webp",
+   "size": [
+    1.274,
+    0.9,
+    2.803
+   ],
+   "tris": 1348,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "cart"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "独轮车",
+   "category": "decor",
+   "file": "wheelbarrow.glb",
+   "icon": "../icons/wheelbarrow.webp",
+   "size": [
+    0.673,
+    0.659,
+    1.81
+   ],
+   "tris": 760,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "wheelbarrow"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "hay_bale",
+   "name": "干草捆",
+   "category": "decor",
+   "file": "hay_bale.glb",
+   "icon": "../icons/hay_bale.webp",
+   "size": [
+    0.95,
+    0.528,
+    0.546
+   ],
+   "tris": 372,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "hay_bale"
+   ],
+   "collider": {
+    "radius": 0.47,
+    "height": 0.53
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "woodpile",
+   "name": "柴垛",
+   "category": "decor",
+   "file": "woodpile.glb",
+   "icon": "../icons/woodpile.webp",
+   "size": [
+    1.1,
+    0.759,
+    0.558
+   ],
+   "tris": 648,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "woodpile"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "scarecrow",
+   "name": "稻草人",
+   "category": "decor",
+   "file": "scarecrow.glb",
+   "icon": "../icons/scarecrow.webp",
+   "size": [
+    1.5,
+    1.87,
+    0.44
+   ],
+   "tris": 544,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "scarecrow"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "pot",
+   "name": "陶罐",
+   "category": "decor",
+   "file": "pot.glb",
+   "icon": "../icons/pot.webp",
+   "size": [
+    0.42,
+    0.48,
+    0.42
+   ],
+   "tris": 480,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "pot"
+   ],
+   "collider": {
+    "radius": 0.21,
+    "height": 0.48
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "jug",
+   "name": "水罐",
+   "category": "decor",
+   "file": "jug.glb",
+   "icon": "../icons/jug.webp",
+   "size": [
+    0.348,
+    0.41,
+    0.27
+   ],
+   "tris": 524,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "jug"
+   ],
+   "collider": {
+    "radius": 0.17,
+    "height": 0.41
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "bowl",
+   "name": "木碗",
+   "category": "decor",
+   "file": "bowl.glb",
+   "icon": "../icons/bowl.webp",
+   "size": [
+    0.22,
+    0.12,
+    0.2
+   ],
+   "tris": 1939,
+   "grip": null,
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "bowl"
+   ],
+   "collider": {
+    "radius": 0.11,
+    "height": 0.12
+   },
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "hoe",
+   "name": "锄头",
+   "category": "tool",
+   "file": "hoe.glb",
+   "icon": "../icons/hoe.webp",
+   "size": [
+    0.17,
+    1.31,
+    0.245
+   ],
+   "tris": 352,
+   "grip": "both",
+   "twoHanded": true,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "shovel",
+   "name": "铁锹",
+   "category": "tool",
+   "file": "shovel.glb",
+   "icon": "../icons/shovel.webp",
+   "size": [
+    0.205,
+    1.425,
+    0.064
+   ],
+   "tris": 500,
+   "grip": "both",
+   "twoHanded": true,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "pickaxe",
+   "name": "镐",
+   "category": "tool",
+   "file": "pickaxe.glb",
+   "icon": "../icons/pickaxe.webp",
+   "size": [
+    0.064,
+    0.917,
+    0.544
+   ],
+   "tris": 260,
+   "grip": "both",
+   "twoHanded": true,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "axe",
+   "name": "斧",
+   "category": "tool",
+   "file": "axe.glb",
+   "icon": "../icons/axe.webp",
+   "size": [
+    0.062,
+    0.778,
+    0.194
+   ],
+   "tris": 308,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "hammer",
+   "name": "锤",
+   "category": "tool",
+   "file": "hammer.glb",
+   "icon": "../icons/hammer.webp",
+   "size": [
+    0.04,
+    0.38,
+    0.155
+   ],
+   "tris": 168,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "sickle",
+   "name": "镰刀",
+   "category": "tool",
+   "file": "sickle.glb",
+   "icon": "../icons/sickle.webp",
+   "size": [
+    0.038,
+    0.39,
+    0.228
+   ],
+   "tris": 212,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "scythe",
+   "name": "长柄大镰刀",
+   "category": "tool",
+   "file": "scythe.glb",
+   "icon": "../icons/scythe.webp",
+   "size": [
+    0.048,
+    1.649,
+    0.792
+   ],
+   "tris": 292,
+   "grip": "both",
+   "twoHanded": true,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "watering_can",
+   "name": "喷壶",
+   "category": "tool",
+   "file": "watering_can.glb",
+   "icon": "../icons/watering_can.webp",
+   "size": [
+    0.224,
+    0.34,
+    0.48
+   ],
+   "tris": 380,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "knife",
+   "name": "猎刀",
+   "category": "tool",
+   "file": "knife.glb",
+   "icon": "../icons/knife.webp",
+   "size": [
+    0.03,
+    0.346,
+    0.037
+   ],
+   "tris": 156,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "fishing_rod",
+   "name": "鱼竿",
+   "category": "tool",
+   "file": "fishing_rod.glb",
+   "icon": "../icons/fishing_rod.webp",
+   "size": [
+    0.036,
+    2.385,
+    0.038
+   ],
+   "tris": 752,
+   "grip": "both",
+   "twoHanded": true,
+   "tiers": [],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {
+    "tip": {
+     "node": "tip",
+     "pos": [
+      0.0,
+      2.0,
+      -0.0
+     ]
+    }
+   },
+   "lights": []
+  },
+  {
+   "id": "bow",
+   "name": "猎弓",
+   "category": "weapon",
+   "file": "bow.glb",
+   "icon": "../icons/bow.webp",
+   "size": [
+    0.036,
+    1.3,
+    0.187
+   ],
+   "tris": 312,
+   "grip": "left",
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "arrow",
+   "name": "箭",
+   "category": "weapon",
+   "file": "arrow.glb",
+   "icon": "../icons/arrow.webp",
+   "size": [
+    0.039,
+    0.82,
+    0.037
+   ],
+   "tris": 112,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "quiver",
+   "name": "箭袋",
+   "category": "weapon",
+   "file": "quiver.glb",
+   "icon": "../icons/quiver.webp",
+   "size": [
+    0.198,
+    0.62,
+    0.124
+   ],
+   "tris": 380,
+   "grip": "both",
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "spear",
+   "name": "长矛",
+   "category": "weapon",
+   "file": "spear.glb",
+   "icon": "../icons/spear.webp",
+   "size": [
+    0.042,
+    2.24,
+    0.062
+   ],
+   "tris": 220,
+   "grip": "both",
+   "twoHanded": true,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "sword",
+   "name": "剑",
+   "category": "weapon",
+   "file": "sword.glb",
+   "icon": "../icons/sword.webp",
+   "size": [
+    0.044,
+    0.978,
+    0.17
+   ],
+   "tris": 256,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "club",
+   "name": "木棒",
+   "category": "weapon",
+   "file": "club.glb",
+   "icon": "../icons/club.webp",
+   "size": [
+    0.1,
+    0.72,
+    0.1
+   ],
+   "tris": 280,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [
+    "wood"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "shield",
+   "name": "盾",
+   "category": "weapon",
+   "file": "shield.glb",
+   "icon": "../icons/shield.webp",
+   "size": [
+    0.451,
+    1.145,
+    0.109
+   ],
+   "tris": 1357,
+   "grip": "left",
+   "twoHanded": false,
+   "tiers": [
+    "wood",
+    "stone",
+    "copper",
+    "bronze",
+    "iron"
+   ],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  },
+  {
+   "id": "torch",
+   "name": "手持火把",
+   "category": "tool",
+   "file": "torch.glb",
+   "icon": "../icons/torch.webp",
+   "size": [
+    0.14,
+    0.88,
+    0.121
+   ],
+   "tris": 238,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "flame",
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {
+    "flame": {
+     "node": "flame",
+     "pos": [
+      0.0,
+      0.52,
+      -0.0
+     ]
+    }
+   },
+   "lights": [
+    {
+     "pos": [
+      0.0,
+      0.55,
+      -0.0
+     ],
+     "color": "#ff9a4a",
+     "intensity": 1,
+     "range": 6
+    }
+   ]
+  },
+  {
+   "id": "waterskin",
+   "name": "水囊",
+   "category": "tool",
+   "file": "waterskin.glb",
+   "icon": "../icons/waterskin.webp",
+   "size": [
+    0.214,
+    0.343,
+    0.121
+   ],
+   "tris": 424,
+   "grip": "right",
+   "twoHanded": false,
+   "tiers": [],
+   "materials": [
+    "handle",
+    "head"
+   ],
+   "collider": null,
+   "nodes": {},
+   "lights": []
+  }
+ ]
+}

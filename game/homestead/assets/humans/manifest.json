@@ -1,0 +1,472 @@
+[
+  {
+    "id": "bandit_sword",
+    "name": "强盗（剑）",
+    "kind": "bandit",
+    "file": "bandit_sword.glb",
+    "height": 1.845,
+    "radius": 0.35,
+    "tris": 7406,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "run": {
+        "duration": 0.7,
+        "loop": true
+      },
+      "attack_slash": {
+        "duration": 0.9,
+        "loop": false
+      },
+      "attack_overhead": {
+        "duration": 1,
+        "loop": false
+      },
+      "attack_bow": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "bow_hold": {
+        "duration": 2,
+        "loop": true
+      },
+      "hit": {
+        "duration": 0.5,
+        "loop": false
+      },
+      "death": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "taunt": {
+        "duration": 2,
+        "loop": true
+      },
+      "sit_idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "alert": {
+        "duration": 2.4,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "bandit_axe",
+    "name": "强盗（斧）",
+    "kind": "bandit",
+    "file": "bandit_axe.glb",
+    "height": 1.881,
+    "radius": 0.4,
+    "tris": 7649,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "run": {
+        "duration": 0.7,
+        "loop": true
+      },
+      "attack_slash": {
+        "duration": 0.9,
+        "loop": false
+      },
+      "attack_overhead": {
+        "duration": 1,
+        "loop": false
+      },
+      "attack_bow": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "bow_hold": {
+        "duration": 2,
+        "loop": true
+      },
+      "hit": {
+        "duration": 0.5,
+        "loop": false
+      },
+      "death": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "taunt": {
+        "duration": 2,
+        "loop": true
+      },
+      "sit_idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "alert": {
+        "duration": 2.4,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "bandit_bow",
+    "name": "强盗（弓）",
+    "kind": "bandit",
+    "file": "bandit_bow.glb",
+    "height": 1.803,
+    "radius": 0.33,
+    "tris": 6768,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "run": {
+        "duration": 0.7,
+        "loop": true
+      },
+      "attack_slash": {
+        "duration": 0.9,
+        "loop": false
+      },
+      "attack_overhead": {
+        "duration": 1,
+        "loop": false
+      },
+      "attack_bow": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "bow_hold": {
+        "duration": 2,
+        "loop": true
+      },
+      "hit": {
+        "duration": 0.5,
+        "loop": false
+      },
+      "death": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "taunt": {
+        "duration": 2,
+        "loop": true
+      },
+      "sit_idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "alert": {
+        "duration": 2.4,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "bandit_leader",
+    "name": "强盗头子",
+    "kind": "bandit",
+    "file": "bandit_leader.glb",
+    "height": 1.979,
+    "radius": 0.38,
+    "tris": 7775,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "run": {
+        "duration": 0.7,
+        "loop": true
+      },
+      "attack_slash": {
+        "duration": 0.9,
+        "loop": false
+      },
+      "attack_overhead": {
+        "duration": 1,
+        "loop": false
+      },
+      "attack_bow": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "bow_hold": {
+        "duration": 2,
+        "loop": true
+      },
+      "hit": {
+        "duration": 0.5,
+        "loop": false
+      },
+      "death": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "taunt": {
+        "duration": 2,
+        "loop": true
+      },
+      "sit_idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "alert": {
+        "duration": 2.4,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "villager_merchant",
+    "name": "杂货商",
+    "kind": "villager",
+    "file": "villager_merchant.glb",
+    "height": 1.826,
+    "radius": 0.38,
+    "tris": 6172,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "talk": {
+        "duration": 2.4,
+        "loop": true
+      },
+      "work": {
+        "duration": 1.6,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "villager_farmer",
+    "name": "农夫",
+    "kind": "villager",
+    "file": "villager_farmer.glb",
+    "height": 1.859,
+    "radius": 0.35,
+    "tris": 5927,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "talk": {
+        "duration": 2.4,
+        "loop": true
+      },
+      "work": {
+        "duration": 1.6,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "villager_woman",
+    "name": "农妇",
+    "kind": "villager",
+    "file": "villager_woman.glb",
+    "height": 1.649,
+    "radius": 0.33,
+    "tris": 5556,
+    "bones": 55,
+    "clips": {
+      "idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "walk": {
+        "duration": 1,
+        "loop": true
+      },
+      "talk": {
+        "duration": 2.4,
+        "loop": true
+      },
+      "work": {
+        "duration": 1.6,
+        "loop": true
+      }
+    },
+    "attach": [
+      "hand_r",
+      "hand_l",
+      "back",
+      "hip_l"
+    ]
+  },
+  {
+    "id": "fp_arms",
+    "name": "第一人称手臂",
+    "kind": "fp_arms",
+    "file": "fp_arms.glb",
+    "height": 0.0,
+    "radius": 0.0,
+    "tris": 2648,
+    "bones": 39,
+    "clips": {
+      "hold_idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "two_hand_idle": {
+        "duration": 3,
+        "loop": true
+      },
+      "swing": {
+        "duration": 0.7,
+        "loop": false
+      },
+      "thrust": {
+        "duration": 0.6,
+        "loop": false
+      },
+      "dig": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "hoe": {
+        "duration": 1.2,
+        "loop": false
+      },
+      "pick": {
+        "duration": 1.1,
+        "loop": false
+      },
+      "hammer": {
+        "duration": 0.8,
+        "loop": false
+      },
+      "sickle": {
+        "duration": 1,
+        "loop": false
+      },
+      "scythe": {
+        "duration": 1.4,
+        "loop": false
+      },
+      "water": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "bow_draw": {
+        "duration": 0.9,
+        "loop": false
+      },
+      "bow_hold": {
+        "duration": 2,
+        "loop": true
+      },
+      "bow_release": {
+        "duration": 0.5,
+        "loop": false
+      },
+      "fish_cast": {
+        "duration": 1.2,
+        "loop": false
+      },
+      "fish_wait": {
+        "duration": 3,
+        "loop": true
+      },
+      "fish_reel": {
+        "duration": 1,
+        "loop": true
+      },
+      "eat": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "drink": {
+        "duration": 1.6,
+        "loop": false
+      },
+      "read": {
+        "duration": 3,
+        "loop": true
+      },
+      "punch": {
+        "duration": 0.5,
+        "loop": false
+      },
+      "throw": {
+        "duration": 0.8,
+        "loop": false
+      }
+    },
+    "attach": [
+      "item_r",
+      "item_l"
+    ]
+  }
+]

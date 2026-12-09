@@ -1,0 +1,14 @@
+{
+ "file": "keepsake_bell.glb",
+ "bytes": 23004,
+ "clips": [
+  {
+   "name": "ring",
+   "duration": 1.0,
+   "loop": true,
+   "bones": [
+    "clapper"
+   ]
+  }
+ ]
+}

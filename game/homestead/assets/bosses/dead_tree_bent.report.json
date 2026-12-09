@@ -1,0 +1,36 @@
+{
+ "file": "dead_tree_bent.glb",
+ "bytes": 30896,
+ "clips": [
+  {
+   "name": "idle",
+   "duration": 4.0,
+   "loop": true,
+   "bones": [
+    "trunk_mid",
+    "trunk_top"
+   ],
+   "loop_ok": true
+  },
+  {
+   "name": "snap",
+   "duration": 1.4,
+   "loop": false,
+   "bones": [
+    "trunk_base",
+    "trunk_mid",
+    "trunk_top"
+   ]
+  },
+  {
+   "name": "fallen",
+   "duration": 2.0,
+   "loop": true,
+   "bones": [
+    "trunk_mid",
+    "trunk_top"
+   ],
+   "loop_ok": true
+  }
+ ]
+}

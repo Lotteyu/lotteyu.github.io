@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "creatures": [
+  {
+   "id": "fish_trout",
+   "name": "鳟鱼",
+   "kind": "fish",
+   "file": "fish_trout.glb",
+   "length": 0.401,
+   "height": 0.124,
+   "width": 0.067,
+   "tris": 964,
+   "bones": 18,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_trout.webp"
+  },
+  {
+   "id": "fish_carp",
+   "name": "鲤鱼",
+   "kind": "fish",
+   "file": "fish_carp.glb",
+   "length": 0.602,
+   "height": 0.228,
+   "width": 0.099,
+   "tris": 1020,
+   "bones": 17,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_carp.webp"
+  },
+  {
+   "id": "fish_pike",
+   "name": "狗鱼",
+   "kind": "fish",
+   "file": "fish_pike.glb",
+   "length": 0.902,
+   "height": 0.178,
+   "width": 0.106,
+   "tris": 952,
+   "bones": 17,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_pike.webp"
+  },
+  {
+   "id": "fish_perch",
+   "name": "河鲈",
+   "kind": "fish",
+   "file": "fish_perch.glb",
+   "length": 0.301,
+   "height": 0.11,
+   "width": 0.056,
+   "tris": 992,
+   "bones": 18,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_perch.webp"
+  },
+  {
+   "id": "fish_catfish",
+   "name": "鲶鱼",
+   "kind": "fish",
+   "file": "fish_catfish.glb",
+   "length": 0.803,
+   "height": 0.156,
+   "width": 0.233,
+   "tris": 1058,
+   "bones": 18,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_catfish.webp"
+  },
+  {
+   "id": "fish_salmon",
+   "name": "鲑鱼",
+   "kind": "fish",
+   "file": "fish_salmon.glb",
+   "length": 0.752,
+   "height": 0.186,
+   "width": 0.111,
+   "tris": 964,
+   "bones": 18,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "spawning",
+     "tint": [
+      1,
+      1,
+      1
+     ],
+     "baseColor": "fish_salmon_spawn.webp"
+    }
+   ],
+   "icon": "../icons/fish_salmon.webp"
+  },
+  {
+   "id": "fish_eel",
+   "name": "鳗鲡",
+   "kind": "fish",
+   "file": "fish_eel.glb",
+   "length": 0.703,
+   "height": 0.076,
+   "width": 0.047,
+   "tris": 1296,
+   "bones": 17,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_eel.webp"
+  },
+  {
+   "id": "fish_bass",
+   "name": "海鲈",
+   "kind": "fish",
+   "file": "fish_bass.glb",
+   "length": 0.551,
+   "height": 0.163,
+   "width": 0.096,
+   "tris": 980,
+   "bones": 18,
+   "clips": {
+    "swim": {
+     "duration": 1.0,
+     "loop": true
+    },
+    "swim_fast": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "icon": "../icons/fish_bass.webp"
+  },
+  {
+   "id": "crow",
+   "name": "乌鸦",
+   "kind": "bird",
+   "file": "crow.glb",
+   "length": 0.459,
+   "height": 0.282,
+   "width": 1.045,
+   "tris": 2190,
+   "bones": 21,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "fly": {
+     "duration": 0.6,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "standingHeight": 0.283,
+   "wingspan": 1.045
+  },
+  {
+   "id": "hawk",
+   "name": "苍鹰",
+   "kind": "bird",
+   "file": "hawk.glb",
+   "length": 0.513,
+   "height": 0.334,
+   "width": 1.261,
+   "tris": 2254,
+   "bones": 21,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "fly": {
+     "duration": 0.7,
+     "loop": true
+    },
+    "glide": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "standingHeight": 0.335,
+   "wingspan": 1.261
+  },
+  {
+   "id": "chicken",
+   "name": "鸡",
+   "kind": "bird",
+   "file": "chicken.glb",
+   "length": 0.438,
+   "height": 0.414,
+   "width": 0.303,
+   "tris": 1840,
+   "bones": 15,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.6667,
+     "loop": true
+    },
+    "peck": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "standingHeight": 0.415,
+   "speed": {
+    "walk": 0.266
+   }
+  },
+  {
+   "id": "rooster",
+   "name": "公鸡",
+   "kind": "bird",
+   "file": "rooster.glb",
+   "length": 0.548,
+   "height": 0.456,
+   "width": 0.313,
+   "tris": 2048,
+   "bones": 15,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.7333,
+     "loop": true
+    },
+    "peck": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "standingHeight": 0.457,
+   "speed": {
+    "walk": 0.286
+   }
+  },
+  {
+   "id": "duck",
+   "name": "绿头鸭",
+   "kind": "bird",
+   "file": "duck.glb",
+   "length": 0.548,
+   "height": 0.34,
+   "width": 0.324,
+   "tris": 1936,
+   "bones": 15,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.8,
+     "loop": true
+    },
+    "peck": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "female",
+     "tint": [
+      1,
+      1,
+      1
+     ],
+     "baseColor": "duck_female.webp"
+    }
+   ],
+   "standingHeight": 0.341,
+   "speed": {
+    "walk": 0.202
+   }
+  },
+  {
+   "id": "goose",
+   "name": "鹅",
+   "kind": "bird",
+   "file": "goose.glb",
+   "length": 0.833,
+   "height": 0.661,
+   "width": 0.476,
+   "tris": 2324,
+   "bones": 15,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.9333,
+     "loop": true
+    },
+    "peck": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "standingHeight": 0.662,
+   "speed": {
+    "walk": 0.276
+   }
+  },
+  {
+   "id": "pheasant",
+   "name": "环颈雉",
+   "kind": "bird",
+   "file": "pheasant.glb",
+   "length": 0.724,
+   "height": 0.352,
+   "width": 0.255,
+   "tris": 1672,
+   "bones": 15,
+   "clips": {
+    "idle": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.7333,
+     "loop": true
+    },
+    "peck": {
+     "duration": 2.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.0,
+     "loop": false
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "standingHeight": 0.353,
+   "speed": {
+    "walk": 0.242
+   }
+  }
+ ]
+}

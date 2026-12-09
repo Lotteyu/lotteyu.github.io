@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>荒野家园</title>
+<link rel="icon" href="data:," />
+<link rel="preload" href="/game/homestead/fonts/zh-title-xiaowei.woff2" as="font" type="font/woff2" crossorigin />
+<style>@font-face{font-family:HS XiaoWei;src:url(/game/homestead/fonts/zh-title-xiaowei.woff2)format("woff2");font-weight:400;font-style:normal;font-display:block}@font-face{font-family:HS MaShan;src:url(/game/homestead/fonts/zh-title-ma.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:HS NotoSerif;src:url(/game/homestead/fonts/zh-body-serif.woff2)format("woff2");font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:HS Fell SC;src:url(/game/homestead/fonts/en-title-fellsc.woff2)format("woff2");font-weight:400;font-style:normal;font-display:block}@font-face{font-family:HS Fell;src:url(/game/homestead/fonts/en-title-fell.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:HS Fell Italic;src:url(/game/homestead/fonts/en-title-fell-italic.woff2)format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:HS Alegreya;src:url(/game/homestead/fonts/en-body-alegreya.woff2)format("woff2");font-weight:400 900;font-style:normal;font-display:swap}@font-face{font-family:HS Alegreya Italic;src:url(/game/homestead/fonts/en-body-alegreya-italic.woff2)format("woff2");font-weight:400 900;font-style:italic;font-display:swap}:root{--zh-title:"HS XiaoWei", "Songti SC", "STSong", "SimSun", "NSimSun", "Noto Serif CJK SC", serif;--zh-menu:"HS XiaoWei", "Songti SC", "STSong", "SimSun", "NSimSun", "Noto Serif CJK SC", serif;--zh-body:"HS NotoSerif", "Songti SC", "STSong", "SimSun", "NSimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;--en-title:"HS Fell SC", "HS Fell", Georgia, "Times New Roman", serif;--en-body:"HS Alegreya", Georgia, "Times New Roman", serif;--title:var(--zh-title);--menu:var(--zh-menu);--body:var(--zh-body);--act:#c9c2ae;--act-cur:#f3d68a;--act-shade:0 1px 2px #000000e6, 0 0 10px #0000008c}html[lang=en]{--title:var(--en-title);--menu:var(--en-title);--body:var(--en-body)}html[data-titlefont=ma]{--zh-title:"HS MaShan", "Songti SC", "STSong", "SimSun", serif}html,body{height:100%;font-family:var(--body), "Microsoft YaHei", "PingFang SC", sans-serif;color:#e8e4d8;background:#0b0d0e;margin:0;overflow:hidden}#view{width:100%;height:100%;display:block;position:fixed;inset:0}#loading{z-index:10;background:linear-gradient(90deg,#11181399,#0000 68%),#18201c url(/game/homestead/art/valley-woodcut.webp) 50%/cover no-repeat;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw;display:flex;position:fixed;inset:0}.title-ink{width:100%;height:auto;display:block}html:lang(zh) .title-ink+.title-text,html:lang(en) .title-ink{display:none}#loading h1{font-family:var(--title);letter-spacing:.4em;color:#d9cfb4;width:min(400px,77vw);margin:0 0 28px;font-size:44px;font-weight:400;line-height:1.25}html[lang=en] #loading h1{letter-spacing:.06em;margin-left:0;font-size:38px}#loadtrack{background:#2a302c;border-radius:2px;width:min(310px,72vw);height:3px;overflow:hidden}#loadbar{background:#c9b27a;width:0%;height:100%;transition:width .2s}#loadmsg{color:#d0c9b8;text-shadow:0 1px 5px #080c08;letter-spacing:.1em;margin-top:14px;font-size:14px}</style>
+  <script type="module" crossorigin src="/game/homestead/assets/index-B3Y_vIon.js"></script>
+  <link rel="stylesheet" crossorigin href="/game/homestead/assets/index-DUfGiRoC.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="loading">
+  <h1><img class="title-ink" src="/game/homestead/art/homestead-lettering.webp" alt="荒野家园"><span class="title-text">荒野家园</span></h1>
+  <div id="loadtrack"><div id="loadbar"></div></div>
+  <div id="loadmsg">正在启动…</div>
+</div>
+<div id="ui"></div>
+<script>
+  // 加载画面早于模块出现：先按上次选择的语言显示标题与提示（键名与 src/i18n/index.js、src/i18n/{zh,en}.js 一致）
+  (function () {
+    var l = 'zh';
+    try { var v = localStorage.getItem('homestead_lang'); if (v === 'zh' || v === 'en') l = v; } catch (e) { /* 隐私模式下可能不可用 */ }
+    try { if (/[?&]titlefont=ma\b/.test(location.search)) localStorage.setItem('homestead_titlefont', 'ma'); } catch (e) { /* 忽略 */ }
+    try { if (localStorage.getItem('homestead_titlefont') === 'ma') document.documentElement.setAttribute('data-titlefont', 'ma'); } catch (e) { /* 忽略 */ }
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    document.title = l === 'zh' ? '荒野家园' : 'Wilderness Homestead';
+    var h = document.querySelector('#loading .title-text'), m = document.getElementById('loadmsg');
+    if (h) h.textContent = l === 'zh' ? '荒野家园' : 'Wilderness Homestead';
+    if (m) m.textContent = l === 'zh' ? '正在启动…' : 'Waking the valley…';
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+{
+ "version": 1,
+ "crops": [
+  {
+   "id": "wheat",
+   "name": "小麦",
+   "stages": [
+    "crops/crop_wheat_s0.glb",
+    "crops/crop_wheat_s1.glb",
+    "crops/crop_wheat_s2.glb",
+    "crops/crop_wheat_s3.glb"
+   ],
+   "stageHeights": [
+    0.06,
+    0.27,
+    0.668,
+    0.942
+   ],
+   "harvestItem": "wheat",
+   "seedItem": "wheat_seeds"
+  },
+  {
+   "id": "corn",
+   "name": "玉米",
+   "stages": [
+    "crops/crop_corn_s0.glb",
+    "crops/crop_corn_s1.glb",
+    "crops/crop_corn_s2.glb",
+    "crops/crop_corn_s3.glb"
+   ],
+   "stageHeights": [
+    0.2,
+    0.62,
+    1.66,
+    1.66
+   ],
+   "harvestItem": "corn",
+   "seedItem": "corn_seeds"
+  },
+  {
+   "id": "potato",
+   "name": "土豆",
+   "stages": [
+    "crops/crop_potato_s0.glb",
+    "crops/crop_potato_s1.glb",
+    "crops/crop_potato_s2.glb",
+    "crops/crop_potato_s3.glb"
+   ],
+   "stageHeights": [
+    0.08,
+    0.22,
+    0.44,
+    0.45
+   ],
+   "harvestItem": "potato",
+   "seedItem": "potato_seeds"
+  },
+  {
+   "id": "carrot",
+   "name": "胡萝卜",
+   "stages": [
+    "crops/crop_carrot_s0.glb",
+    "crops/crop_carrot_s1.glb",
+    "crops/crop_carrot_s2.glb",
+    "crops/crop_carrot_s3.glb"
+   ],
+   "stageHeights": [
+    0.06,
+    0.17,
+    0.3,
+    0.26
+   ],
+   "harvestItem": "carrot",
+   "seedItem": "carrot_seeds"
+  },
+  {
+   "id": "cabbage",
+   "name": "卷心菜",
+   "stages": [
+    "crops/crop_cabbage_s0.glb",
+    "crops/crop_cabbage_s1.glb",
+    "crops/crop_cabbage_s2.glb",
+    "crops/crop_cabbage_s3.glb"
+   ],
+   "stageHeights": [
+    0.07,
+    0.127,
+    0.16,
+    0.22
+   ],
+   "harvestItem": "cabbage",
+   "seedItem": "cabbage_seeds"
+  },
+  {
+   "id": "tomato",
+   "name": "番茄",
+   "stages": [
+    "crops/crop_tomato_s0.glb",
+    "crops/crop_tomato_s1.glb",
+    "crops/crop_tomato_s2.glb",
+    "crops/crop_tomato_s3.glb"
+   ],
+   "stageHeights": [
+    0.16,
+    0.5,
+    1.15,
+    1.15
+   ],
+   "harvestItem": "tomato",
+   "seedItem": "tomato_seeds"
+  },
+  {
+   "id": "pumpkin",
+   "name": "南瓜",
+   "stages": [
+    "crops/crop_pumpkin_s0.glb",
+    "crops/crop_pumpkin_s1.glb",
+    "crops/crop_pumpkin_s2.glb",
+    "crops/crop_pumpkin_s3.glb"
+   ],
+   "stageHeights": [
+    0.11,
+    0.2,
+    0.34,
+    0.34
+   ],
+   "harvestItem": "pumpkin",
+   "seedItem": "pumpkin_seeds"
+  },
+  {
+   "id": "onion",
+   "name": "洋葱",
+   "stages": [
+    "crops/crop_onion_s0.glb",
+    "crops/crop_onion_s1.glb",
+    "crops/crop_onion_s2.glb",
+    "crops/crop_onion_s3.glb"
+   ],
+   "stageHeights": [
+    0.1,
+    0.28,
+    0.47,
+    0.36
+   ],
+   "harvestItem": "onion",
+   "seedItem": "onion_seeds"
+  }
+ ],
+ "items": [
+  {
+   "id": "wheat",
+   "name": "小麦",
+   "category": "crop",
+   "model": "item_wheat.glb",
+   "icon": "../icons/wheat.webp",
+   "size": [
+    0.574,
+    0.168,
+    0.186
+   ],
+   "tris": 440
+  },
+  {
+   "id": "corn",
+   "name": "玉米",
+   "category": "crop",
+   "model": "item_corn.glb",
+   "icon": "../icons/corn.webp",
+   "size": [
+    0.25,
+    0.184,
+    0.142
+   ],
+   "tris": 390
+  },
+  {
+   "id": "potato",
+   "name": "土豆",
+   "category": "crop",
+   "model": "item_potato.glb",
+   "icon": "../icons/potato.webp",
+   "size": [
+    0.224,
+    0.075,
+    0.18
+   ],
+   "tris": 288
+  },
+  {
+   "id": "carrot",
+   "name": "胡萝卜",
+   "category": "crop",
+   "model": "item_carrot.glb",
+   "icon": "../icons/carrot.webp",
+   "size": [
+    0.286,
+    0.113,
+    0.086
+   ],
+   "tris": 384
+  },
+  {
+   "id": "cabbage",
+   "name": "卷心菜",
+   "category": "crop",
+   "model": "item_cabbage.glb",
+   "icon": "../icons/cabbage.webp",
+   "size": [
+    0.286,
+    0.146,
+    0.276
+   ],
+   "tris": 328
+  },
+  {
+   "id": "tomato",
+   "name": "番茄",
+   "category": "crop",
+   "model": "item_tomato.glb",
+   "icon": "../icons/tomato.webp",
+   "size": [
+    0.164,
+    0.076,
+    0.118
+   ],
+   "tris": 429
+  },
+  {
+   "id": "pumpkin",
+   "name": "南瓜",
+   "category": "crop",
+   "model": "item_pumpkin.glb",
+   "icon": "../icons/pumpkin.webp",
+   "size": [
+    0.302,
+    0.3,
+    0.302
+   ],
+   "tris": 328
+  },
+  {
+   "id": "onion",
+   "name": "洋葱",
+   "category": "crop",
+   "model": "item_onion.glb",
+   "icon": "../icons/onion.webp",
+   "size": [
+    0.182,
+    0.124,
+    0.14
+   ],
+   "tris": 384
+  },
+  {
+   "id": "wood_log",
+   "name": "原木",
+   "category": "material",
+   "model": "item_wood_log.glb",
+   "icon": "../icons/wood_log.webp",
+   "size": [
+    0.55,
+    0.147,
+    0.14
+   ],
+   "tris": 202
+  },
+  {
+   "id": "wood_plank",
+   "name": "木板",
+   "category": "material",
+   "model": "item_wood_plank.glb",
+   "icon": "../icons/wood_plank.webp",
+   "size": [
+    0.612,
+    0.049,
+    0.234
+   ],
+   "tris": 132
+  },
+  {
+   "id": "firewood",
+   "name": "劈柴",
+   "category": "material",
+   "model": "item_firewood.glb",
+   "icon": "../icons/firewood.webp",
+   "size": [
+    0.386,
+    0.074,
+    0.194
+   ],
+   "tris": 272
+  },
+  {
+   "id": "charcoal",
+   "name": "木炭",
+   "category": "material",
+   "model": "item_charcoal.glb",
+   "icon": "../icons/charcoal.webp",
+   "size": [
+    0.202,
+    0.075,
+    0.178
+   ],
+   "tris": 328
+  },
+  {
+   "id": "stone",
+   "name": "石块",
+   "category": "material",
+   "model": "item_stone.glb",
+   "icon": "../icons/stone.webp",
+   "size": [
+    0.38,
+    0.126,
+    0.256
+   ],
+   "tris": 340
+  },
+  {
+   "id": "clay",
+   "name": "黏土块",
+   "category": "material",
+   "model": "item_clay.glb",
+   "icon": "../icons/clay.webp",
+   "size": [
+    0.218,
+    0.116,
+    0.15
+   ],
+   "tris": 288
+  },
+  {
+   "id": "dirt",
+   "name": "泥土",
+   "category": "material",
+   "model": "item_dirt.glb",
+   "icon": "../icons/dirt.webp",
+   "size": [0.18, 0.09, 0.132],
+   "tris": 372
+  },
+  {
+   "id": "sand",
+   "name": "沙堆",
+   "category": "material",
+   "model": "item_sand.glb",
+   "icon": "../icons/sand.webp",
+   "size": [
+    0.536,
+    0.102,
+    0.506
+   ],
+   "tris": 158
+  },
+  {
+   "id": "fiber",
+   "name": "植物纤维束",
+   "category": "material",
+   "model": "item_fiber.glb",
+   "icon": "../icons/fiber.webp",
+   "size": [
+    0.44,
+    0.171,
+    0.14
+   ],
+   "tris": 216
+  },
+  {
+   "id": "rope",
+   "name": "绳卷",
+   "category": "material",
+   "model": "item_rope.glb",
+   "icon": "../icons/rope.webp",
+   "size": [
+    0.196,
+    0.079,
+    0.194
+   ],
+   "tris": 306
+  },
+  {
+   "id": "cloth",
+   "name": "布",
+   "category": "material",
+   "model": "item_cloth.glb",
+   "icon": "../icons/cloth.webp",
+   "size": [
+    0.308,
+    0.05,
+    0.216
+   ],
+   "tris": 176
+  },
+  {
+   "id": "hide",
+   "name": "生皮",
+   "category": "material",
+   "model": "item_hide.glb",
+   "icon": "../icons/hide.webp",
+   "size": [
+    0.458,
+    0.016,
+    0.672
+   ],
+   "tris": 164
+  },
+  {
+   "id": "leather",
+   "name": "皮革卷",
+   "category": "material",
+   "model": "item_leather.glb",
+   "icon": "../icons/leather.webp",
+   "size": [
+    0.3,
+    0.093,
+    0.122
+   ],
+   "tris": 152
+  },
+  {
+   "id": "bone",
+   "name": "骨头",
+   "category": "material",
+   "model": "item_bone.glb",
+   "icon": "../icons/bone.webp",
+   "size": [
+    0.358,
+    0.051,
+    0.07
+   ],
+   "tris": 284
+  },
+  {
+   "id": "antler",
+   "name": "鹿角",
+   "category": "material",
+   "model": "item_antler.glb",
+   "icon": "../icons/antler.webp",
+   "size": [
+    0.388,
+    0.303,
+    0.108
+   ],
+   "tris": 280
+  },
+  {
+   "id": "feather",
+   "name": "羽毛",
+   "category": "material",
+   "model": "item_feather.glb",
+   "icon": "../icons/feather.webp",
+   "size": [
+    0.2,
+    0.023,
+    0.072
+   ],
+   "tris": 144
+  },
+  {
+   "id": "thatch",
+   "name": "茅草捆",
+   "category": "material",
+   "model": "item_thatch.glb",
+   "icon": "../icons/thatch.webp",
+   "size": [
+    0.6,
+    0.206,
+    0.172
+   ],
+   "tris": 284
+  },
+  {
+   "id": "brick",
+   "name": "砖",
+   "category": "material",
+   "model": "item_brick.glb",
+   "icon": "../icons/brick.webp",
+   "size": [
+    0.228,
+    0.13,
+    0.218
+   ],
+   "tris": 132
+  },
+  {
+   "id": "nail",
+   "name": "铁钉",
+   "category": "material",
+   "model": "item_nail.glb",
+   "icon": "../icons/nail.webp",
+   "size": [
+    0.12,
+    0.03,
+    0.138
+   ],
+   "tris": 288
+  },
+  {
+   "id": "iron_ore",
+   "name": "铁矿石",
+   "category": "ore",
+   "model": "item_iron_ore.glb",
+   "icon": "../icons/iron_ore.webp",
+   "size": [
+    0.386,
+    0.118,
+    0.272
+   ],
+   "tris": 356
+  },
+  {
+   "id": "copper_ore",
+   "name": "铜矿石",
+   "category": "ore",
+   "model": "item_copper_ore.glb",
+   "icon": "../icons/copper_ore.webp",
+   "size": [
+    0.372,
+    0.099,
+    0.284
+   ],
+   "tris": 356
+  },
+  {
+   "id": "tin_ore",
+   "name": "锡矿石",
+   "category": "ore",
+   "model": "item_tin_ore.glb",
+   "icon": "../icons/tin_ore.webp",
+   "size": [
+    0.332,
+    0.145,
+    0.248
+   ],
+   "tris": 358
+  },
+  {
+   "id": "coal",
+   "name": "煤",
+   "category": "ore",
+   "model": "item_coal.glb",
+   "icon": "../icons/coal.webp",
+   "size": [
+    0.348,
+    0.11,
+    0.328
+   ],
+   "tris": 380
+  },
+  {
+   "id": "iron_ingot",
+   "name": "铁锭",
+   "category": "ingot",
+   "model": "item_iron_ingot.glb",
+   "icon": "../icons/iron_ingot.webp",
+   "size": [
+    0.208,
+    0.1,
+    0.194
+   ],
+   "tris": 132
+  },
+  {
+   "id": "copper_ingot",
+   "name": "铜锭",
+   "category": "ingot",
+   "model": "item_copper_ingot.glb",
+   "icon": "../icons/copper_ingot.webp",
+   "size": [
+    0.196,
+    0.1,
+    0.196
+   ],
+   "tris": 88
+  },
+  {
+   "id": "bronze_ingot",
+   "name": "青铜锭",
+   "category": "ingot",
+   "model": "item_bronze_ingot.glb",
+   "icon": "../icons/bronze_ingot.webp",
+   "size": [
+    0.206,
+    0.1,
+    0.194
+   ],
+   "tris": 176
+  },
+  {
+   "id": "tin_ingot",
+   "name": "锡锭",
+   "category": "ingot",
+   "model": "item_tin_ingot.glb",
+   "icon": "../icons/tin_ingot.webp",
+   "size": [
+    0.196,
+    0.05,
+    0.182
+   ],
+   "tris": 88
+  },
+  {
+   "id": "bread",
+   "name": "面包",
+   "category": "food",
+   "model": "item_bread.glb",
+   "icon": "../icons/bread.webp",
+   "size": [
+    0.178,
+    0.112,
+    0.156
+   ],
+   "tris": 320
+  },
+  {
+   "id": "raw_meat",
+   "name": "生肉",
+   "category": "food",
+   "model": "item_raw_meat.glb",
+   "icon": "../icons/raw_meat.webp",
+   "size": [
+    0.328,
+    0.028,
+    0.186
+   ],
+   "tris": 328
+  },
+  {
+   "id": "cooked_meat",
+   "name": "烤肉",
+   "category": "food",
+   "model": "item_cooked_meat.glb",
+   "icon": "../icons/cooked_meat.webp",
+   "size": [
+    0.296,
+    0.03,
+    0.182
+   ],
+   "tris": 328
+  },
+  {
+   "id": "raw_fish",
+   "name": "生鱼",
+   "category": "food",
+   "model": "item_raw_fish.glb",
+   "icon": "../icons/raw_fish.webp",
+   "size": [
+    0.352,
+    0.14,
+    0.09
+   ],
+   "tris": 254
+  },
+  {
+   "id": "cooked_fish",
+   "name": "烤鱼",
+   "category": "food",
+   "model": "item_cooked_fish.glb",
+   "icon": "../icons/cooked_fish.webp",
+   "size": [
+    0.352,
+    0.14,
+    0.09
+   ],
+   "tris": 254
+  },
+  {
+   "id": "egg",
+   "name": "鸡蛋",
+   "category": "food",
+   "model": "item_egg.glb",
+   "icon": "../icons/egg.webp",
+   "size": [
+    0.156,
+    0.067,
+    0.094
+   ],
+   "tris": 240
+  },
+  {
+   "id": "milk",
+   "name": "牛奶",
+   "category": "food",
+   "model": "item_milk.glb",
+   "icon": "../icons/milk.webp",
+   "size": [
+    0.158,
+    0.122,
+    0.124
+   ],
+   "tris": 246
+  },
+  {
+   "id": "cheese",
+   "name": "奶酪",
+   "category": "food",
+   "model": "item_cheese.glb",
+   "icon": "../icons/cheese.webp",
+   "size": [
+    0.252,
+    0.07,
+    0.192
+   ],
+   "tris": 88
+  },
+  {
+   "id": "apple",
+   "name": "苹果",
+   "category": "food",
+   "model": "item_apple.glb",
+   "icon": "../icons/apple.webp",
+   "size": [
+    0.092,
+    0.077,
+    0.078
+   ],
+   "tris": 322
+  },
+  {
+   "id": "berry",
+   "name": "浆果",
+   "category": "food",
+   "model": "item_berry.glb",
+   "icon": "../icons/berry.webp",
+   "size": [
+    0.114,
+    0.042,
+    0.076
+   ],
+   "tris": 352
+  },
+  {
+   "id": "mushroom",
+   "name": "蘑菇",
+   "category": "food",
+   "model": "item_mushroom.glb",
+   "icon": "../icons/mushroom.webp",
+   "size": [
+    0.156,
+    0.085,
+    0.096
+   ],
+   "tris": 300
+  },
+  {
+   "id": "herb",
+   "name": "药草",
+   "category": "food",
+   "model": "item_herb.glb",
+   "icon": "../icons/herb.webp",
+   "size": [
+    0.164,
+    0.173,
+    0.164
+   ],
+   "tris": 336
+  },
+  {
+   "id": "honey",
+   "name": "蜂蜜",
+   "category": "food",
+   "model": "item_honey.glb",
+   "icon": "../icons/honey.webp",
+   "size": [
+    0.172,
+    0.103,
+    0.116
+   ],
+   "tris": 282
+  },
+  {
+   "id": "stew",
+   "name": "炖菜",
+   "category": "food",
+   "model": "item_stew.glb",
+   "icon": "../icons/stew.webp",
+   "size": [
+    0.156,
+    0.056,
+    0.154
+   ],
+   "tris": 304
+  },
+  {
+   "id": "hot_meal",
+   "name": "热餐",
+   "category": "food",
+   "model": "item_hot_meal.glb",
+   "icon": "../icons/hot_meal.webp",
+   "size": [0.194,0.084,0.152],
+   "tris": 354
+  },
+  {
+   "id": "travel_meal",
+   "name": "远行餐",
+   "category": "food",
+   "model": "item_travel_meal.glb",
+   "icon": "../icons/travel_meal.webp",
+   "size": [0.14,0.06,0.102],
+   "tris": 332
+  },
+  {
+   "id": "wheat_seeds",
+   "name": "小麦种子",
+   "category": "seed",
+   "model": "item_wheat_seeds.glb",
+   "icon": "../icons/wheat_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "corn_seeds",
+   "name": "玉米种子",
+   "category": "seed",
+   "model": "item_corn_seeds.glb",
+   "icon": "../icons/corn_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "potato_seeds",
+   "name": "土豆种薯",
+   "category": "seed",
+   "model": "item_potato_seeds.glb",
+   "icon": "../icons/potato_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "carrot_seeds",
+   "name": "胡萝卜种子",
+   "category": "seed",
+   "model": "item_carrot_seeds.glb",
+   "icon": "../icons/carrot_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "cabbage_seeds",
+   "name": "卷心菜种子",
+   "category": "seed",
+   "model": "item_cabbage_seeds.glb",
+   "icon": "../icons/cabbage_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "tomato_seeds",
+   "name": "番茄种子",
+   "category": "seed",
+   "model": "item_tomato_seeds.glb",
+   "icon": "../icons/tomato_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "pumpkin_seeds",
+   "name": "南瓜种子",
+   "category": "seed",
+   "model": "item_pumpkin_seeds.glb",
+   "icon": "../icons/pumpkin_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "onion_seeds",
+   "name": "洋葱种子",
+   "category": "seed",
+   "model": "item_onion_seeds.glb",
+   "icon": "../icons/onion_seeds.webp",
+   "size": [
+    0.19,
+    0.258,
+    0.19
+   ],
+   "tris": 320
+  },
+  {
+   "id": "seed_prime",
+   "name": "好种子",
+   "category": "seed",
+   "model": "item_seed_prime.glb",
+   "icon": "../icons/seed_prime.webp",
+   "size": [0.11,0.121,0.105],
+   "tris": 384
+  },
+  {
+   "id": "book_farming",
+   "name": "农事历",
+   "category": "book",
+   "model": "item_book_farming.glb",
+   "icon": "../icons/book_farming.webp",
+   "size": [
+    0.166,
+    0.034,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_metallurgy",
+   "name": "冶炼手册",
+   "category": "book",
+   "model": "item_book_metallurgy.glb",
+   "icon": "../icons/book_metallurgy.webp",
+   "size": [
+    0.166,
+    0.036,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_hunting",
+   "name": "狩猎志",
+   "category": "book",
+   "model": "item_book_hunting.glb",
+   "icon": "../icons/book_hunting.webp",
+   "size": [
+    0.166,
+    0.034,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_cooking",
+   "name": "食谱",
+   "category": "book",
+   "model": "item_book_cooking.glb",
+   "icon": "../icons/book_cooking.webp",
+   "size": [
+    0.166,
+    0.032,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_building",
+   "name": "营造法式",
+   "category": "book",
+   "model": "item_book_building.glb",
+   "icon": "../icons/book_building.webp",
+   "size": [
+    0.166,
+    0.038,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_herbalism",
+   "name": "本草",
+   "category": "book",
+   "model": "item_book_herbalism.glb",
+   "icon": "../icons/book_herbalism.webp",
+   "size": [
+    0.166,
+    0.032,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_lore_1",
+   "name": "谷地往事·卷一",
+   "category": "book",
+   "model": "item_book_lore_1.glb",
+   "icon": "../icons/book_lore_1.webp",
+   "size": [
+    0.166,
+    0.034,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_lore_2",
+   "name": "谷地往事·卷二",
+   "category": "book",
+   "model": "item_book_lore_2.glb",
+   "icon": "../icons/book_lore_2.webp",
+   "size": [
+    0.166,
+    0.038,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "book_lore_3",
+   "name": "谷地往事·卷三",
+   "category": "book",
+   "model": "item_book_lore_3.glb",
+   "icon": "../icons/book_lore_3.webp",
+   "size": [
+    0.166,
+    0.042,
+    0.22
+   ],
+   "tris": 180
+  },
+  {
+   "id": "treasure_map",
+   "name": "藏宝图",
+   "category": "misc",
+   "model": "item_treasure_map.glb",
+   "icon": "../icons/treasure_map.webp",
+   "size": [
+    0.28,
+    0.043,
+    0.23
+   ],
+   "tris": 160
+  },
+  {
+   "id": "bandage",
+   "name": "绷带",
+   "category": "misc",
+   "model": "item_bandage.glb",
+   "icon": "../icons/bandage.webp",
+   "size": [
+    0.088,
+    0.07,
+    0.236
+   ],
+   "tris": 176
+  },
+  {
+   "id": "salve",
+   "name": "药膏",
+   "category": "misc",
+   "model": "item_salve.glb",
+   "icon": "../icons/salve.webp",
+   "size": [
+    0.154,
+    0.092,
+    0.1
+   ],
+   "tris": 264
+  },
+  {
+   "id": "coin",
+   "name": "钱币",
+   "category": "misc",
+   "model": "item_coin.glb",
+   "icon": "../icons/coin.webp",
+   "size": [
+    0.1,
+    0.021,
+    0.074
+   ],
+   "tris": 320
+  },
+  {
+   "id": "whetstone",
+   "name": "磨石",
+   "category": "misc",
+   "model": "item_whetstone.glb",
+   "icon": "../icons/whetstone.webp",
+   "size": [0.18,0.042,0.074],
+   "tris": 92
+  }
+ ],
+ "oreNodes": [
+  {
+   "id": "iron",
+   "name": "铁矿点",
+   "file": "orenode_iron.glb",
+   "drop": "iron_ore"
+  },
+  {
+   "id": "copper",
+   "name": "铜矿点",
+   "file": "orenode_copper.glb",
+   "drop": "copper_ore"
+  },
+  {
+   "id": "tin",
+   "name": "锡矿点",
+   "file": "orenode_tin.glb",
+   "drop": "tin_ore"
+  },
+  {
+   "id": "coal",
+   "name": "煤矿点",
+   "file": "orenode_coal.glb",
+   "drop": "coal"
+  }
+ ]
+}

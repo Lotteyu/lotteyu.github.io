@@ -1,0 +1,213 @@
+{
+ "file": "catfish_king.glb",
+ "bytes": 444732,
+ "clips": [
+  {
+   "name": "idle",
+   "duration": 4.0,
+   "loop": true,
+   "bones": [
+    "barbel_ll",
+    "barbel_lr",
+    "barbel_ul_01",
+    "barbel_ul_02",
+    "barbel_ur_01",
+    "barbel_ur_02",
+    "bell",
+    "dorsal",
+    "head",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "swim",
+   "duration": 2.0,
+   "loop": true,
+   "bones": [
+    "barbel_ul_01",
+    "barbel_ur_01",
+    "bell",
+    "head",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "swim_fast",
+   "duration": 1.0,
+   "loop": true,
+   "bones": [
+    "barbel_ul_01",
+    "barbel_ur_01",
+    "bell",
+    "head",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "dive_warn",
+   "duration": 1.2,
+   "loop": false,
+   "bones": [
+    "barbel_ul_01",
+    "barbel_ur_01",
+    "bell",
+    "dorsal",
+    "head",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "dive",
+   "duration": 0.8,
+   "loop": false,
+   "bones": [
+    "barbel_ul_01",
+    "barbel_ur_01",
+    "bell",
+    "dorsal",
+    "head",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "circle",
+   "duration": 3.0,
+   "loop": true,
+   "bones": [
+    "bell",
+    "head",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "thrash",
+   "duration": 2.4,
+   "loop": false,
+   "bones": [
+    "bell",
+    "head",
+    "jaw",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "beached",
+   "duration": 2.5,
+   "loop": true,
+   "bones": [
+    "barbel_ll",
+    "barbel_lr",
+    "barbel_ul_01",
+    "barbel_ul_02",
+    "barbel_ur_01",
+    "barbel_ur_02",
+    "bell",
+    "jaw",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "hit",
+   "duration": 0.5,
+   "loop": false,
+   "bones": [
+    "barbel_ul_01",
+    "barbel_ul_02",
+    "barbel_ur_01",
+    "barbel_ur_02",
+    "bell",
+    "head",
+    "jaw",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_03",
+    "spine_04",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "defeat",
+   "duration": 3.5,
+   "loop": false,
+   "bones": [
+    "barbel_ll",
+    "barbel_lr",
+    "barbel_ul_01",
+    "barbel_ul_02",
+    "barbel_ur_01",
+    "barbel_ur_02",
+    "bell",
+    "head",
+    "jaw",
+    "pect_l",
+    "pect_r",
+    "spine_01",
+    "spine_03",
+    "tail_01",
+    "tail_02"
+   ]
+  },
+  {
+   "name": "ring",
+   "duration": 1.0,
+   "loop": true,
+   "bones": [
+    "bell"
+   ]
+  }
+ ]
+}

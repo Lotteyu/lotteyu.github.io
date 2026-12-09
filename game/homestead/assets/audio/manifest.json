@@ -1,0 +1,2542 @@
+{
+ "version": 1,
+ "sounds": {
+  "amb_wind_light": {
+   "file": "amb_wind_light.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 34.0,
+   "channels": 2,
+   "gain": 1.16,
+   "name": "微风"
+  },
+  "amb_wind_strong": {
+   "file": "amb_wind_strong.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 30.0,
+   "channels": 2,
+   "gain": 1.17,
+   "name": "大风呼啸"
+  },
+  "amb_wind_forest": {
+   "file": "amb_wind_forest.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 36.0,
+   "channels": 2,
+   "gain": 1.22,
+   "name": "风过树林"
+  },
+  "amb_rain_light": {
+   "file": "amb_rain_light.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 30.0,
+   "channels": 2,
+   "gain": 1.12,
+   "name": "小雨"
+  },
+  "amb_rain_heavy": {
+   "file": "amb_rain_heavy.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 30.0,
+   "channels": 2,
+   "gain": 1.14,
+   "name": "大雨"
+  },
+  "amb_stream": {
+   "file": "amb_stream.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 24.0,
+   "channels": 2,
+   "gain": 1.12,
+   "name": "溪流"
+  },
+  "amb_lake": {
+   "file": "amb_lake.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 36.0,
+   "channels": 2,
+   "gain": 2.67,
+   "name": "湖边轻浪"
+  },
+  "amb_sea": {
+   "file": "amb_sea.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 40.0,
+   "channels": 2,
+   "gain": 2.73,
+   "name": "海浪拍岸"
+  },
+  "amb_forest_day": {
+   "file": "amb_forest_day.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 36.0,
+   "channels": 2,
+   "gain": 1.41,
+   "name": "白天林鸟合唱"
+  },
+  "amb_birds_dawn": {
+   "file": "amb_birds_dawn.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 40.0,
+   "channels": 2,
+   "gain": 1.28,
+   "name": "清晨鸟鸣"
+  },
+  "amb_meadow_day": {
+   "file": "amb_meadow_day.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 32.0,
+   "channels": 2,
+   "gain": 2.06,
+   "name": "草地虫鸣与远处鸟叫"
+  },
+  "amb_night_crickets": {
+   "file": "amb_night_crickets.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 30.0,
+   "channels": 2,
+   "gain": 1.38,
+   "name": "夜虫"
+  },
+  "amb_night_owl": {
+   "file": "amb_night_owl.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 40.0,
+   "channels": 2,
+   "gain": 1.87,
+   "name": "夜虫与猫头鹰"
+  },
+  "amb_fire": {
+   "file": "amb_fire.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 20.0,
+   "channels": 2,
+   "gain": 1.43,
+   "name": "篝火噼啪"
+  },
+  "amb_furnace": {
+   "file": "amb_furnace.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 20.0,
+   "channels": 2,
+   "gain": 1.13,
+   "name": "炉火轰鸣"
+  },
+  "amb_cave": {
+   "file": "amb_cave.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 36.0,
+   "channels": 2,
+   "gain": 1.13,
+   "name": "洞穴"
+  },
+  "amb_village": {
+   "file": "amb_village.ogg",
+   "category": "ambience",
+   "loop": true,
+   "duration": 32.0,
+   "channels": 2,
+   "gain": 1.22,
+   "name": "村庄"
+  },
+  "thunder_1": {
+   "file": "thunder_1.ogg",
+   "category": "weather",
+   "loop": false,
+   "duration": 9.2362,
+   "channels": 1,
+   "gain": 0.66,
+   "name": "远雷",
+   "pitchVar": 0.05
+  },
+  "thunder_2": {
+   "file": "thunder_2.ogg",
+   "category": "weather",
+   "loop": false,
+   "duration": 8.9148,
+   "channels": 1,
+   "gain": 0.71,
+   "name": "近雷",
+   "pitchVar": 0.05
+  },
+  "thunder_3": {
+   "file": "thunder_3.ogg",
+   "category": "weather",
+   "loop": false,
+   "duration": 9.1896,
+   "channels": 1,
+   "gain": 0.91,
+   "name": "炸雷",
+   "pitchVar": 0.05
+  },
+  "step_grass_1": {
+   "file": "step_grass_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.51,
+   "group": "step_grass",
+   "name": "脚步·草地",
+   "pitchVar": 0.08
+  },
+  "step_grass_2": {
+   "file": "step_grass_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "step_grass",
+   "name": "脚步·草地",
+   "pitchVar": 0.08
+  },
+  "step_grass_3": {
+   "file": "step_grass_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.48,
+   "group": "step_grass",
+   "name": "脚步·草地",
+   "pitchVar": 0.08
+  },
+  "step_grass_4": {
+   "file": "step_grass_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "step_grass",
+   "name": "脚步·草地",
+   "pitchVar": 0.08
+  },
+  "step_dirt_1": {
+   "file": "step_dirt_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.73,
+   "group": "step_dirt",
+   "name": "脚步·泥土地",
+   "pitchVar": 0.08
+  },
+  "step_dirt_2": {
+   "file": "step_dirt_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4223,
+   "channels": 1,
+   "gain": 0.79,
+   "group": "step_dirt",
+   "name": "脚步·泥土地",
+   "pitchVar": 0.08
+  },
+  "step_dirt_3": {
+   "file": "step_dirt_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.67,
+   "group": "step_dirt",
+   "name": "脚步·泥土地",
+   "pitchVar": 0.08
+  },
+  "step_dirt_4": {
+   "file": "step_dirt_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.64,
+   "group": "step_dirt",
+   "name": "脚步·泥土地",
+   "pitchVar": 0.08
+  },
+  "step_gravel_1": {
+   "file": "step_gravel_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4471,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "step_gravel",
+   "name": "脚步·碎石",
+   "pitchVar": 0.08
+  },
+  "step_gravel_2": {
+   "file": "step_gravel_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4471,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "step_gravel",
+   "name": "脚步·碎石",
+   "pitchVar": 0.08
+  },
+  "step_gravel_3": {
+   "file": "step_gravel_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4471,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "step_gravel",
+   "name": "脚步·碎石",
+   "pitchVar": 0.08
+  },
+  "step_gravel_4": {
+   "file": "step_gravel_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4471,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "step_gravel",
+   "name": "脚步·碎石",
+   "pitchVar": 0.08
+  },
+  "step_wood_1": {
+   "file": "step_wood_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.51,
+   "group": "step_wood",
+   "name": "脚步·木板",
+   "pitchVar": 0.08
+  },
+  "step_wood_2": {
+   "file": "step_wood_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.52,
+   "group": "step_wood",
+   "name": "脚步·木板",
+   "pitchVar": 0.08
+  },
+  "step_wood_3": {
+   "file": "step_wood_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.46,
+   "group": "step_wood",
+   "name": "脚步·木板",
+   "pitchVar": 0.08
+  },
+  "step_wood_4": {
+   "file": "step_wood_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.48,
+   "group": "step_wood",
+   "name": "脚步·木板",
+   "pitchVar": 0.08
+  },
+  "step_stone_1": {
+   "file": "step_stone_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3571,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "step_stone",
+   "name": "脚步·石板",
+   "pitchVar": 0.08
+  },
+  "step_stone_2": {
+   "file": "step_stone_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3571,
+   "channels": 1,
+   "gain": 0.96,
+   "group": "step_stone",
+   "name": "脚步·石板",
+   "pitchVar": 0.08
+  },
+  "step_stone_3": {
+   "file": "step_stone_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3571,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "step_stone",
+   "name": "脚步·石板",
+   "pitchVar": 0.08
+  },
+  "step_stone_4": {
+   "file": "step_stone_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3571,
+   "channels": 1,
+   "gain": 0.98,
+   "group": "step_stone",
+   "name": "脚步·石板",
+   "pitchVar": 0.08
+  },
+  "step_sand_1": {
+   "file": "step_sand_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.52,
+   "group": "step_sand",
+   "name": "脚步·沙地",
+   "pitchVar": 0.08
+  },
+  "step_sand_2": {
+   "file": "step_sand_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.46,
+   "group": "step_sand",
+   "name": "脚步·沙地",
+   "pitchVar": 0.08
+  },
+  "step_sand_3": {
+   "file": "step_sand_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4426,
+   "channels": 1,
+   "gain": 0.69,
+   "group": "step_sand",
+   "name": "脚步·沙地",
+   "pitchVar": 0.08
+  },
+  "step_sand_4": {
+   "file": "step_sand_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.66,
+   "group": "step_sand",
+   "name": "脚步·沙地",
+   "pitchVar": 0.08
+  },
+  "step_snow_1": {
+   "file": "step_snow_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.61,
+   "group": "step_snow",
+   "name": "脚步·积雪",
+   "pitchVar": 0.08
+  },
+  "step_snow_2": {
+   "file": "step_snow_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.52,
+   "group": "step_snow",
+   "name": "脚步·积雪",
+   "pitchVar": 0.08
+  },
+  "step_snow_3": {
+   "file": "step_snow_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.58,
+   "group": "step_snow",
+   "name": "脚步·积雪",
+   "pitchVar": 0.08
+  },
+  "step_snow_4": {
+   "file": "step_snow_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "step_snow",
+   "name": "脚步·积雪",
+   "pitchVar": 0.08
+  },
+  "step_mud_1": {
+   "file": "step_mud_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4471,
+   "channels": 1,
+   "gain": 0.75,
+   "group": "step_mud",
+   "name": "脚步·泥泞",
+   "pitchVar": 0.08
+  },
+  "step_mud_2": {
+   "file": "step_mud_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4717,
+   "channels": 1,
+   "gain": 0.59,
+   "group": "step_mud",
+   "name": "脚步·泥泞",
+   "pitchVar": 0.08
+  },
+  "step_mud_3": {
+   "file": "step_mud_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4717,
+   "channels": 1,
+   "gain": 0.89,
+   "group": "step_mud",
+   "name": "脚步·泥泞",
+   "pitchVar": 0.08
+  },
+  "step_mud_4": {
+   "file": "step_mud_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4471,
+   "channels": 1,
+   "gain": 0.84,
+   "group": "step_mud",
+   "name": "脚步·泥泞",
+   "pitchVar": 0.08
+  },
+  "step_water_1": {
+   "file": "step_water_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6171,
+   "channels": 1,
+   "gain": 0.54,
+   "group": "step_water",
+   "name": "涉水",
+   "pitchVar": 0.08
+  },
+  "step_water_2": {
+   "file": "step_water_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6171,
+   "channels": 1,
+   "gain": 0.62,
+   "group": "step_water",
+   "name": "涉水",
+   "pitchVar": 0.08
+  },
+  "step_water_3": {
+   "file": "step_water_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6171,
+   "channels": 1,
+   "gain": 0.58,
+   "group": "step_water",
+   "name": "涉水",
+   "pitchVar": 0.08
+  },
+  "step_water_4": {
+   "file": "step_water_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6171,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "step_water",
+   "name": "涉水",
+   "pitchVar": 0.08
+  },
+  "land_1": {
+   "file": "land_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4971,
+   "channels": 1,
+   "gain": 0.56,
+   "group": "land",
+   "name": "落地",
+   "pitchVar": 0.08
+  },
+  "land_2": {
+   "file": "land_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.4971,
+   "channels": 1,
+   "gain": 0.58,
+   "group": "land",
+   "name": "落地",
+   "pitchVar": 0.08
+  },
+  "jump_1": {
+   "file": "jump_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.79,
+   "group": "jump",
+   "name": "起跳",
+   "pitchVar": 0.08
+  },
+  "jump_2": {
+   "file": "jump_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.79,
+   "group": "jump",
+   "name": "起跳",
+   "pitchVar": 0.08
+  },
+  "swim_1": {
+   "file": "swim_1.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6901,
+   "channels": 1,
+   "gain": 0.51,
+   "group": "swim",
+   "name": "划水",
+   "pitchVar": 0.08
+  },
+  "swim_2": {
+   "file": "swim_2.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6942,
+   "channels": 1,
+   "gain": 0.53,
+   "group": "swim",
+   "name": "划水",
+   "pitchVar": 0.08
+  },
+  "swim_3": {
+   "file": "swim_3.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.7312,
+   "channels": 1,
+   "gain": 0.52,
+   "group": "swim",
+   "name": "划水",
+   "pitchVar": 0.08
+  },
+  "swim_4": {
+   "file": "swim_4.ogg",
+   "category": "footstep",
+   "loop": false,
+   "duration": 0.6973,
+   "channels": 1,
+   "gain": 0.41,
+   "group": "swim",
+   "name": "划水",
+   "pitchVar": 0.08
+  },
+  "chop_wood_1": {
+   "file": "chop_wood_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.58,
+   "group": "chop_wood",
+   "name": "斧劈木头",
+   "pitchVar": 0.06
+  },
+  "chop_wood_2": {
+   "file": "chop_wood_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.83,
+   "group": "chop_wood",
+   "name": "斧劈木头",
+   "pitchVar": 0.06
+  },
+  "chop_wood_3": {
+   "file": "chop_wood_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.43,
+   "group": "chop_wood",
+   "name": "斧劈木头",
+   "pitchVar": 0.06
+  },
+  "tree_fall": {
+   "file": "tree_fall.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 3.613,
+   "channels": 1,
+   "gain": 0.85,
+   "name": "倒树",
+   "pitchVar": 0.06
+  },
+  "pick_stone_1": {
+   "file": "pick_stone_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.67,
+   "group": "pick_stone",
+   "name": "镐击岩石",
+   "pitchVar": 0.06
+  },
+  "pick_stone_2": {
+   "file": "pick_stone_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.76,
+   "group": "pick_stone",
+   "name": "镐击岩石",
+   "pitchVar": 0.06
+  },
+  "pick_stone_3": {
+   "file": "pick_stone_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.99,
+   "group": "pick_stone",
+   "name": "镐击岩石",
+   "pitchVar": 0.06
+  },
+  "pick_ore_1": {
+   "file": "pick_ore_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.7471,
+   "channels": 1,
+   "gain": 0.69,
+   "group": "pick_ore",
+   "name": "镐击矿石",
+   "pitchVar": 0.06
+  },
+  "pick_ore_2": {
+   "file": "pick_ore_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.7471,
+   "channels": 1,
+   "gain": 0.69,
+   "group": "pick_ore",
+   "name": "镐击矿石",
+   "pitchVar": 0.06
+  },
+  "pick_ore_3": {
+   "file": "pick_ore_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.7471,
+   "channels": 1,
+   "gain": 0.75,
+   "group": "pick_ore",
+   "name": "镐击矿石",
+   "pitchVar": 0.06
+  },
+  "dig_1": {
+   "file": "dig_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.76,
+   "group": "dig",
+   "name": "铲土",
+   "pitchVar": 0.06
+  },
+  "dig_2": {
+   "file": "dig_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.79,
+   "group": "dig",
+   "name": "铲土",
+   "pitchVar": 0.06
+  },
+  "dig_3": {
+   "file": "dig_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.78,
+   "group": "dig",
+   "name": "铲土",
+   "pitchVar": 0.06
+  },
+  "till_1": {
+   "file": "till_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.4955,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "till",
+   "name": "锄地",
+   "pitchVar": 0.06
+  },
+  "till_2": {
+   "file": "till_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.4947,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "till",
+   "name": "锄地",
+   "pitchVar": 0.06
+  },
+  "till_3": {
+   "file": "till_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.4933,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "till",
+   "name": "锄地",
+   "pitchVar": 0.06
+  },
+  "hammer_wood_1": {
+   "file": "hammer_wood_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.2178,
+   "channels": 1,
+   "gain": 0.83,
+   "group": "hammer_wood",
+   "name": "木槌敲木",
+   "pitchVar": 0.06
+  },
+  "hammer_wood_2": {
+   "file": "hammer_wood_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.3171,
+   "channels": 1,
+   "gain": 0.76,
+   "group": "hammer_wood",
+   "name": "木槌敲木",
+   "pitchVar": 0.06
+  },
+  "hammer_wood_3": {
+   "file": "hammer_wood_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.3171,
+   "channels": 1,
+   "gain": 0.81,
+   "group": "hammer_wood",
+   "name": "木槌敲木",
+   "pitchVar": 0.06
+  },
+  "hammer_anvil_1": {
+   "file": "hammer_anvil_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 1.35,
+   "channels": 1,
+   "gain": 0.73,
+   "group": "hammer_anvil",
+   "name": "打铁",
+   "pitchVar": 0.06
+  },
+  "hammer_anvil_2": {
+   "file": "hammer_anvil_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 1.35,
+   "channels": 1,
+   "gain": 0.68,
+   "group": "hammer_anvil",
+   "name": "打铁",
+   "pitchVar": 0.06
+  },
+  "hammer_anvil_3": {
+   "file": "hammer_anvil_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 1.35,
+   "channels": 1,
+   "gain": 0.57,
+   "group": "hammer_anvil",
+   "name": "打铁",
+   "pitchVar": 0.06
+  },
+  "sickle_1": {
+   "file": "sickle_1.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.2941,
+   "channels": 1,
+   "gain": 0.91,
+   "group": "sickle",
+   "name": "割草收割",
+   "pitchVar": 0.06
+  },
+  "sickle_2": {
+   "file": "sickle_2.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.2941,
+   "channels": 1,
+   "gain": 0.71,
+   "group": "sickle",
+   "name": "割草收割",
+   "pitchVar": 0.06
+  },
+  "sickle_3": {
+   "file": "sickle_3.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.2932,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "sickle",
+   "name": "割草收割",
+   "pitchVar": 0.06
+  },
+  "water_pour": {
+   "file": "water_pour.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 2.2,
+   "channels": 1,
+   "gain": 0.74,
+   "name": "浇水",
+   "pitchVar": 0.06
+  },
+  "wood_break": {
+   "file": "wood_break.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.7213,
+   "channels": 1,
+   "gain": 0.68,
+   "name": "木头断裂",
+   "pitchVar": 0.06
+  },
+  "stone_break": {
+   "file": "stone_break.ogg",
+   "category": "tool",
+   "loop": false,
+   "duration": 0.7971,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "石头碎裂",
+   "pitchVar": 0.06
+  },
+  "bow_draw": {
+   "file": "bow_draw.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.9264,
+   "channels": 1,
+   "gain": 0.88,
+   "name": "拉弓",
+   "pitchVar": 0.06
+  },
+  "bow_release": {
+   "file": "bow_release.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.4971,
+   "channels": 1,
+   "gain": 0.71,
+   "name": "放箭",
+   "pitchVar": 0.06
+  },
+  "arrow_fly": {
+   "file": "arrow_fly.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 1.1,
+   "channels": 1,
+   "gain": 0.83,
+   "name": "箭飞行",
+   "pitchVar": 0.06
+  },
+  "arrow_hit_flesh_1": {
+   "file": "arrow_hit_flesh_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.341,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "arrow_hit_flesh",
+   "name": "箭命中血肉",
+   "pitchVar": 0.06
+  },
+  "arrow_hit_flesh_2": {
+   "file": "arrow_hit_flesh_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.341,
+   "channels": 1,
+   "gain": 0.94,
+   "group": "arrow_hit_flesh",
+   "name": "箭命中血肉",
+   "pitchVar": 0.06
+  },
+  "arrow_hit_wood_1": {
+   "file": "arrow_hit_wood_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3771,
+   "channels": 1,
+   "gain": 0.81,
+   "group": "arrow_hit_wood",
+   "name": "箭命中木头",
+   "pitchVar": 0.06
+  },
+  "arrow_hit_wood_2": {
+   "file": "arrow_hit_wood_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3771,
+   "channels": 1,
+   "gain": 0.74,
+   "group": "arrow_hit_wood",
+   "name": "箭命中木头",
+   "pitchVar": 0.06
+  },
+  "swing_1": {
+   "file": "swing_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3468,
+   "channels": 1,
+   "gain": 0.66,
+   "group": "swing",
+   "name": "挥砍破风",
+   "pitchVar": 0.06
+  },
+  "swing_2": {
+   "file": "swing_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.4368,
+   "channels": 1,
+   "gain": 0.73,
+   "group": "swing",
+   "name": "挥砍破风",
+   "pitchVar": 0.06
+  },
+  "swing_3": {
+   "file": "swing_3.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.304,
+   "channels": 1,
+   "gain": 0.82,
+   "group": "swing",
+   "name": "挥砍破风",
+   "pitchVar": 0.06
+  },
+  "sword_hit_1": {
+   "file": "sword_hit_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.9,
+   "group": "sword_hit",
+   "name": "剑命中",
+   "pitchVar": 0.06
+  },
+  "sword_hit_2": {
+   "file": "sword_hit_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "sword_hit",
+   "name": "剑命中",
+   "pitchVar": 0.06
+  },
+  "clang_1": {
+   "file": "clang_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.9471,
+   "channels": 1,
+   "gain": 0.6,
+   "group": "clang",
+   "name": "金属碰撞",
+   "pitchVar": 0.06
+  },
+  "clang_2": {
+   "file": "clang_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.9471,
+   "channels": 1,
+   "gain": 0.86,
+   "group": "clang",
+   "name": "金属碰撞",
+   "pitchVar": 0.06
+  },
+  "shield_block_1": {
+   "file": "shield_block_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "shield_block",
+   "name": "盾牌格挡",
+   "pitchVar": 0.06
+  },
+  "shield_block_2": {
+   "file": "shield_block_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.73,
+   "group": "shield_block",
+   "name": "盾牌格挡",
+   "pitchVar": 0.06
+  },
+  "punch_1": {
+   "file": "punch_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.2771,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "punch",
+   "name": "拳击",
+   "pitchVar": 0.06
+  },
+  "punch_2": {
+   "file": "punch_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.2771,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "punch",
+   "name": "拳击",
+   "pitchVar": 0.06
+  },
+  "deer_roar_1": {
+   "file": "deer_roar_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.3778,
+   "channels": 1,
+   "gain": 0.41,
+   "group": "deer_roar",
+   "name": "雄鹿吼",
+   "pitchVar": 0.07
+  },
+  "deer_roar_2": {
+   "file": "deer_roar_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.2766,
+   "channels": 1,
+   "gain": 0.44,
+   "group": "deer_roar",
+   "name": "雄鹿吼",
+   "pitchVar": 0.07
+  },
+  "deer_bleat_1": {
+   "file": "deer_bleat_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.6593,
+   "channels": 1,
+   "gain": 0.31,
+   "group": "deer_bleat",
+   "name": "鹿鸣",
+   "pitchVar": 0.07
+  },
+  "deer_bleat_2": {
+   "file": "deer_bleat_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.7487,
+   "channels": 1,
+   "gain": 0.31,
+   "group": "deer_bleat",
+   "name": "鹿鸣",
+   "pitchVar": 0.07
+  },
+  "wolf_howl_1": {
+   "file": "wolf_howl_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 4.1902,
+   "channels": 1,
+   "gain": 0.35,
+   "group": "wolf_howl",
+   "name": "狼嚎",
+   "pitchVar": 0.07
+  },
+  "wolf_howl_2": {
+   "file": "wolf_howl_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 4.6568,
+   "channels": 1,
+   "gain": 0.35,
+   "group": "wolf_howl",
+   "name": "狼嚎",
+   "pitchVar": 0.07
+  },
+  "wolf_growl_1": {
+   "file": "wolf_growl_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.7752,
+   "channels": 1,
+   "gain": 0.53,
+   "group": "wolf_growl",
+   "name": "狼低吼",
+   "pitchVar": 0.07
+  },
+  "wolf_growl_2": {
+   "file": "wolf_growl_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.717,
+   "channels": 1,
+   "gain": 0.63,
+   "group": "wolf_growl",
+   "name": "狼低吼",
+   "pitchVar": 0.07
+  },
+  "bear_growl_1": {
+   "file": "bear_growl_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.8534,
+   "channels": 1,
+   "gain": 0.48,
+   "group": "bear_growl",
+   "name": "熊吼",
+   "pitchVar": 0.07
+  },
+  "bear_growl_2": {
+   "file": "bear_growl_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.8896,
+   "channels": 1,
+   "gain": 0.46,
+   "group": "bear_growl",
+   "name": "熊吼",
+   "pitchVar": 0.07
+  },
+  "boar_grunt_1": {
+   "file": "boar_grunt_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.2363,
+   "channels": 1,
+   "gain": 0.49,
+   "group": "boar_grunt",
+   "name": "野猪哼叫",
+   "pitchVar": 0.07
+  },
+  "boar_grunt_2": {
+   "file": "boar_grunt_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.2197,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "boar_grunt",
+   "name": "野猪哼叫",
+   "pitchVar": 0.07
+  },
+  "horse_neigh_1": {
+   "file": "horse_neigh_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.3771,
+   "channels": 1,
+   "gain": 0.49,
+   "group": "horse_neigh",
+   "name": "马嘶鸣",
+   "pitchVar": 0.07
+  },
+  "horse_neigh_2": {
+   "file": "horse_neigh_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.2786,
+   "channels": 1,
+   "gain": 0.48,
+   "group": "horse_neigh",
+   "name": "马嘶鸣",
+   "pitchVar": 0.07
+  },
+  "horse_snort_1": {
+   "file": "horse_snort_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.5291,
+   "channels": 1,
+   "gain": 0.68,
+   "group": "horse_snort",
+   "name": "马响鼻",
+   "pitchVar": 0.07
+  },
+  "horse_snort_2": {
+   "file": "horse_snort_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.4864,
+   "channels": 1,
+   "gain": 0.6,
+   "group": "horse_snort",
+   "name": "马响鼻",
+   "pitchVar": 0.07
+  },
+  "cow_moo_1": {
+   "file": "cow_moo_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.4818,
+   "channels": 1,
+   "gain": 0.31,
+   "group": "cow_moo",
+   "name": "牛哞",
+   "pitchVar": 0.07
+  },
+  "cow_moo_2": {
+   "file": "cow_moo_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.3314,
+   "channels": 1,
+   "gain": 0.31,
+   "group": "cow_moo",
+   "name": "牛哞",
+   "pitchVar": 0.07
+  },
+  "sheep_baa_1": {
+   "file": "sheep_baa_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.9506,
+   "channels": 1,
+   "gain": 0.35,
+   "group": "sheep_baa",
+   "name": "羊咩",
+   "pitchVar": 0.07
+  },
+  "sheep_baa_2": {
+   "file": "sheep_baa_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.0974,
+   "channels": 1,
+   "gain": 0.33,
+   "group": "sheep_baa",
+   "name": "羊咩",
+   "pitchVar": 0.07
+  },
+  "goat_bleat_1": {
+   "file": "goat_bleat_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.6411,
+   "channels": 1,
+   "gain": 0.42,
+   "group": "goat_bleat",
+   "name": "山羊叫",
+   "pitchVar": 0.07
+  },
+  "goat_bleat_2": {
+   "file": "goat_bleat_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.6463,
+   "channels": 1,
+   "gain": 0.42,
+   "group": "goat_bleat",
+   "name": "山羊叫",
+   "pitchVar": 0.07
+  },
+  "chicken_cluck_1": {
+   "file": "chicken_cluck_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.6252,
+   "channels": 1,
+   "gain": 0.57,
+   "group": "chicken_cluck",
+   "name": "鸡咯咯",
+   "pitchVar": 0.07
+  },
+  "chicken_cluck_2": {
+   "file": "chicken_cluck_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.7895,
+   "channels": 1,
+   "gain": 0.61,
+   "group": "chicken_cluck",
+   "name": "鸡咯咯",
+   "pitchVar": 0.07
+  },
+  "chicken_cluck_3": {
+   "file": "chicken_cluck_3.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.3855,
+   "channels": 1,
+   "gain": 0.49,
+   "group": "chicken_cluck",
+   "name": "鸡咯咯",
+   "pitchVar": 0.07
+  },
+  "duck_quack_1": {
+   "file": "duck_quack_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.1053,
+   "channels": 1,
+   "gain": 0.62,
+   "group": "duck_quack",
+   "name": "鸭叫",
+   "pitchVar": 0.07
+  },
+  "duck_quack_2": {
+   "file": "duck_quack_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.7212,
+   "channels": 1,
+   "gain": 0.68,
+   "group": "duck_quack",
+   "name": "鸭叫",
+   "pitchVar": 0.07
+  },
+  "duck_quack_3": {
+   "file": "duck_quack_3.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.2077,
+   "channels": 1,
+   "gain": 0.71,
+   "group": "duck_quack",
+   "name": "鸭叫",
+   "pitchVar": 0.07
+  },
+  "goose_honk_1": {
+   "file": "goose_honk_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.1953,
+   "channels": 1,
+   "gain": 0.47,
+   "group": "goose_honk",
+   "name": "鹅叫",
+   "pitchVar": 0.07
+  },
+  "goose_honk_2": {
+   "file": "goose_honk_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.4713,
+   "channels": 1,
+   "gain": 0.51,
+   "group": "goose_honk",
+   "name": "鹅叫",
+   "pitchVar": 0.07
+  },
+  "crow_caw_1": {
+   "file": "crow_caw_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.7034,
+   "channels": 1,
+   "gain": 0.58,
+   "group": "crow_caw",
+   "name": "乌鸦叫",
+   "pitchVar": 0.07
+  },
+  "crow_caw_2": {
+   "file": "crow_caw_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.7179,
+   "channels": 1,
+   "gain": 0.57,
+   "group": "crow_caw",
+   "name": "乌鸦叫",
+   "pitchVar": 0.07
+  },
+  "crow_caw_3": {
+   "file": "crow_caw_3.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.161,
+   "channels": 1,
+   "gain": 0.52,
+   "group": "crow_caw",
+   "name": "乌鸦叫",
+   "pitchVar": 0.07
+  },
+  "hawk_cry_1": {
+   "file": "hawk_cry_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.3518,
+   "channels": 1,
+   "gain": 0.42,
+   "group": "hawk_cry",
+   "name": "鹰啸",
+   "pitchVar": 0.07
+  },
+  "hawk_cry_2": {
+   "file": "hawk_cry_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 1.51,
+   "channels": 1,
+   "gain": 0.39,
+   "group": "hawk_cry",
+   "name": "鹰啸",
+   "pitchVar": 0.07
+  },
+  "frog_croak_1": {
+   "file": "frog_croak_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.3863,
+   "channels": 1,
+   "gain": 0.92,
+   "group": "frog_croak",
+   "name": "蛙鸣",
+   "pitchVar": 0.07
+  },
+  "frog_croak_2": {
+   "file": "frog_croak_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.3458,
+   "channels": 1,
+   "gain": 0.77,
+   "group": "frog_croak",
+   "name": "蛙鸣",
+   "pitchVar": 0.07
+  },
+  "frog_croak_3": {
+   "file": "frog_croak_3.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.5194,
+   "channels": 1,
+   "gain": 0.97,
+   "group": "frog_croak",
+   "name": "蛙鸣",
+   "pitchVar": 0.07
+  },
+  "fish_splash_1": {
+   "file": "fish_splash_1.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.9971,
+   "channels": 1,
+   "gain": 0.63,
+   "group": "fish_splash",
+   "name": "鱼跃水花",
+   "pitchVar": 0.07
+  },
+  "fish_splash_2": {
+   "file": "fish_splash_2.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.9971,
+   "channels": 1,
+   "gain": 0.67,
+   "group": "fish_splash",
+   "name": "鱼跃水花",
+   "pitchVar": 0.07
+  },
+  "fish_splash_3": {
+   "file": "fish_splash_3.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.9971,
+   "channels": 1,
+   "gain": 0.74,
+   "group": "fish_splash",
+   "name": "鱼跃水花",
+   "pitchVar": 0.07
+  },
+  "hoof_walk": {
+   "file": "hoof_walk.ogg",
+   "category": "animal",
+   "loop": true,
+   "duration": 4.4,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "马蹄慢步"
+  },
+  "hoof_gallop": {
+   "file": "hoof_gallop.ogg",
+   "category": "animal",
+   "loop": true,
+   "duration": 3.36,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "马蹄奔跑"
+  },
+  "rooster_crow": {
+   "file": "rooster_crow.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 2.5578,
+   "channels": 1,
+   "gain": 0.33,
+   "name": "公鸡打鸣",
+   "pitchVar": 0.07
+  },
+  "pheasant_call": {
+   "file": "pheasant_call.ogg",
+   "category": "animal",
+   "loop": false,
+   "duration": 0.7564,
+   "channels": 1,
+   "gain": 0.66,
+   "name": "雉鸡叫",
+   "pitchVar": 0.07
+  },
+  "hurt_1": {
+   "file": "hurt_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.4232,
+   "channels": 1,
+   "gain": 0.54,
+   "group": "hurt",
+   "name": "玩家受伤",
+   "pitchVar": 0.06
+  },
+  "hurt_2": {
+   "file": "hurt_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3643,
+   "channels": 1,
+   "gain": 0.45,
+   "group": "hurt",
+   "name": "玩家受伤",
+   "pitchVar": 0.06
+  },
+  "hurt_3": {
+   "file": "hurt_3.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.309,
+   "channels": 1,
+   "gain": 0.45,
+   "group": "hurt",
+   "name": "玩家受伤",
+   "pitchVar": 0.06
+  },
+  "death_1": {
+   "file": "death_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 1.5007,
+   "channels": 1,
+   "gain": 0.51,
+   "group": "death",
+   "name": "玩家死亡",
+   "pitchVar": 0.06
+  },
+  "death_2": {
+   "file": "death_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 1.6101,
+   "channels": 1,
+   "gain": 0.55,
+   "group": "death",
+   "name": "玩家死亡",
+   "pitchVar": 0.06
+  },
+  "bandit_shout_1": {
+   "file": "bandit_shout_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.8934,
+   "channels": 1,
+   "gain": 0.43,
+   "group": "bandit_shout",
+   "name": "强盗喊叫",
+   "pitchVar": 0.06
+  },
+  "bandit_shout_2": {
+   "file": "bandit_shout_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.881,
+   "channels": 1,
+   "gain": 0.42,
+   "group": "bandit_shout",
+   "name": "强盗喊叫",
+   "pitchVar": 0.06
+  },
+  "bandit_shout_3": {
+   "file": "bandit_shout_3.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.8385,
+   "channels": 1,
+   "gain": 0.41,
+   "group": "bandit_shout",
+   "name": "强盗喊叫",
+   "pitchVar": 0.06
+  },
+  "bandit_shout_4": {
+   "file": "bandit_shout_4.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.5935,
+   "channels": 1,
+   "gain": 0.42,
+   "group": "bandit_shout",
+   "name": "强盗喊叫",
+   "pitchVar": 0.06
+  },
+  "bandit_hurt_1": {
+   "file": "bandit_hurt_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3054,
+   "channels": 1,
+   "gain": 0.44,
+   "group": "bandit_hurt",
+   "name": "强盗受伤",
+   "pitchVar": 0.06
+  },
+  "bandit_hurt_2": {
+   "file": "bandit_hurt_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.3333,
+   "channels": 1,
+   "gain": 0.47,
+   "group": "bandit_hurt",
+   "name": "强盗受伤",
+   "pitchVar": 0.06
+  },
+  "bandit_hurt_3": {
+   "file": "bandit_hurt_3.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 0.4719,
+   "channels": 1,
+   "gain": 0.49,
+   "group": "bandit_hurt",
+   "name": "强盗受伤",
+   "pitchVar": 0.06
+  },
+  "bandit_death_1": {
+   "file": "bandit_death_1.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 1.2868,
+   "channels": 1,
+   "gain": 0.48,
+   "group": "bandit_death",
+   "name": "强盗死亡",
+   "pitchVar": 0.06
+  },
+  "bandit_death_2": {
+   "file": "bandit_death_2.ogg",
+   "category": "combat",
+   "loop": false,
+   "duration": 1.3638,
+   "channels": 1,
+   "gain": 0.45,
+   "group": "bandit_death",
+   "name": "强盗死亡",
+   "pitchVar": 0.06
+  },
+  "villager_talk_1": {
+   "file": "villager_talk_1.ogg",
+   "category": "voice",
+   "loop": false,
+   "duration": 3.9384,
+   "channels": 1,
+   "gain": 0.39,
+   "group": "villager_talk",
+   "name": "村民说话",
+   "pitchVar": 0.05
+  },
+  "villager_talk_2": {
+   "file": "villager_talk_2.ogg",
+   "category": "voice",
+   "loop": false,
+   "duration": 3.4718,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "villager_talk",
+   "name": "村民说话",
+   "pitchVar": 0.05
+  },
+  "villager_talk_3": {
+   "file": "villager_talk_3.ogg",
+   "category": "voice",
+   "loop": false,
+   "duration": 3.0502,
+   "channels": 1,
+   "gain": 0.44,
+   "group": "villager_talk",
+   "name": "村民说话",
+   "pitchVar": 0.05
+  },
+  "villager_talk_4": {
+   "file": "villager_talk_4.ogg",
+   "category": "voice",
+   "loop": false,
+   "duration": 3.9102,
+   "channels": 1,
+   "gain": 0.43,
+   "group": "villager_talk",
+   "name": "村民说话",
+   "pitchVar": 0.05
+  },
+  "villager_talk_5": {
+   "file": "villager_talk_5.ogg",
+   "category": "voice",
+   "loop": false,
+   "duration": 2.9074,
+   "channels": 1,
+   "gain": 0.5,
+   "group": "villager_talk",
+   "name": "村民说话",
+   "pitchVar": 0.05
+  },
+  "villager_talk_6": {
+   "file": "villager_talk_6.ogg",
+   "category": "voice",
+   "loop": false,
+   "duration": 3.63,
+   "channels": 1,
+   "gain": 0.48,
+   "group": "villager_talk",
+   "name": "村民说话",
+   "pitchVar": 0.05
+  },
+  "reel_cast": {
+   "file": "reel_cast.ogg",
+   "category": "fishing",
+   "loop": false,
+   "duration": 0.9471,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "甩竿",
+   "pitchVar": 0.05
+  },
+  "reel_click": {
+   "file": "reel_click.ogg",
+   "category": "fishing",
+   "loop": true,
+   "duration": 1.0909,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "收线咔哒"
+  },
+  "bobber_plop": {
+   "file": "bobber_plop.ogg",
+   "category": "fishing",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.66,
+   "name": "浮漂入水",
+   "pitchVar": 0.05
+  },
+  "fish_bite": {
+   "file": "fish_bite.ogg",
+   "category": "fishing",
+   "loop": false,
+   "duration": 0.3556,
+   "channels": 1,
+   "gain": 0.53,
+   "name": "咬钩",
+   "pitchVar": 0.05
+  },
+  "fish_catch": {
+   "file": "fish_catch.ogg",
+   "category": "fishing",
+   "loop": false,
+   "duration": 2.0,
+   "channels": 1,
+   "gain": 0.6,
+   "name": "鱼出水",
+   "pitchVar": 0.05
+  },
+  "build_place_1": {
+   "file": "build_place_1.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.46,
+   "group": "build_place",
+   "name": "放置建筑件",
+   "pitchVar": 0.05
+  },
+  "build_place_2": {
+   "file": "build_place_2.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.64,
+   "group": "build_place",
+   "name": "放置建筑件",
+   "pitchVar": 0.05
+  },
+  "build_place_3": {
+   "file": "build_place_3.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.4171,
+   "channels": 1,
+   "gain": 0.46,
+   "group": "build_place",
+   "name": "放置建筑件",
+   "pitchVar": 0.05
+  },
+  "build_break": {
+   "file": "build_break.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.95,
+   "channels": 1,
+   "gain": 0.76,
+   "name": "拆除",
+   "pitchVar": 0.05
+  },
+  "door_open": {
+   "file": "door_open.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.9538,
+   "channels": 1,
+   "gain": 0.56,
+   "name": "开门",
+   "pitchVar": 0.05
+  },
+  "door_close": {
+   "file": "door_close.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.55,
+   "channels": 1,
+   "gain": 0.65,
+   "name": "关门",
+   "pitchVar": 0.05
+  },
+  "chest_open": {
+   "file": "chest_open.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.7474,
+   "channels": 1,
+   "gain": 0.8,
+   "name": "开箱",
+   "pitchVar": 0.05
+  },
+  "chest_close": {
+   "file": "chest_close.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.5471,
+   "channels": 1,
+   "gain": 0.59,
+   "name": "关箱",
+   "pitchVar": 0.05
+  },
+  "fire_ignite": {
+   "file": "fire_ignite.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 1.4,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "点火",
+   "pitchVar": 0.05
+  },
+  "smelt_pour": {
+   "file": "smelt_pour.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 2.0,
+   "channels": 1,
+   "gain": 1.0,
+   "name": "淬火/浇铁水",
+   "pitchVar": 0.05
+  },
+  "forge_bellows": {
+   "file": "forge_bellows.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 1.5,
+   "channels": 1,
+   "gain": 0.63,
+   "name": "鼓风",
+   "pitchVar": 0.05
+  },
+  "pickup_1": {
+   "file": "pickup_1.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.1839,
+   "channels": 1,
+   "gain": 0.63,
+   "group": "pickup",
+   "name": "拾取",
+   "pitchVar": 0.05
+  },
+  "pickup_2": {
+   "file": "pickup_2.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.2053,
+   "channels": 1,
+   "gain": 0.61,
+   "group": "pickup",
+   "name": "拾取",
+   "pitchVar": 0.05
+  },
+  "eat_1": {
+   "file": "eat_1.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.8028,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "eat",
+   "name": "进食",
+   "pitchVar": 0.05
+  },
+  "eat_2": {
+   "file": "eat_2.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 1.4335,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "eat",
+   "name": "进食",
+   "pitchVar": 0.05
+  },
+  "eat_3": {
+   "file": "eat_3.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 1.6,
+   "channels": 1,
+   "gain": 1.0,
+   "group": "eat",
+   "name": "进食",
+   "pitchVar": 0.05
+  },
+  "drink_1": {
+   "file": "drink_1.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 1.7,
+   "channels": 1,
+   "gain": 0.55,
+   "group": "drink",
+   "name": "饮水",
+   "pitchVar": 0.05
+  },
+  "drink_2": {
+   "file": "drink_2.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 1.7,
+   "channels": 1,
+   "gain": 0.51,
+   "group": "drink",
+   "name": "饮水",
+   "pitchVar": 0.05
+  },
+  "page_flip_1": {
+   "file": "page_flip_1.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.3771,
+   "channels": 1,
+   "gain": 0.64,
+   "group": "page_flip",
+   "name": "翻页",
+   "pitchVar": 0.05
+  },
+  "page_flip_2": {
+   "file": "page_flip_2.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.3771,
+   "channels": 1,
+   "gain": 0.63,
+   "group": "page_flip",
+   "name": "翻页",
+   "pitchVar": 0.05
+  },
+  "page_flip_3": {
+   "file": "page_flip_3.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.3771,
+   "channels": 1,
+   "gain": 0.63,
+   "group": "page_flip",
+   "name": "翻页",
+   "pitchVar": 0.05
+  },
+  "book_open": {
+   "file": "book_open.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.6171,
+   "channels": 1,
+   "gain": 0.56,
+   "name": "翻开书",
+   "pitchVar": 0.05
+  },
+  "quest": {
+   "file": "quest.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 2.497,
+   "channels": 1,
+   "gain": 0.46,
+   "name": "任务/发现提示音"
+  },
+  "ui_click": {
+   "file": "ui_click.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.1271,
+   "channels": 1,
+   "gain": 0.83,
+   "name": "点击"
+  },
+  "ui_hover": {
+   "file": "ui_hover.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.1117,
+   "channels": 1,
+   "gain": 0.84,
+   "name": "悬停"
+  },
+  "ui_open": {
+   "file": "ui_open.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.5971,
+   "channels": 1,
+   "gain": 0.3,
+   "name": "打开面板"
+  },
+  "ui_close": {
+   "file": "ui_close.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.4058,
+   "channels": 1,
+   "gain": 0.3,
+   "name": "关闭面板"
+  },
+  "ui_error": {
+   "file": "ui_error.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.3971,
+   "channels": 1,
+   "gain": 0.38,
+   "name": "错误提示"
+  },
+  "ui_craft": {
+   "file": "ui_craft.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.7471,
+   "channels": 1,
+   "gain": 0.47,
+   "name": "制作完成"
+  },
+  "ui_equip": {
+   "file": "ui_equip.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.1938,
+   "channels": 1,
+   "gain": 0.68,
+   "name": "装备"
+  },
+  "ui_tab": {
+   "file": "ui_tab.ogg",
+   "category": "ui",
+   "loop": false,
+   "duration": 0.1049,
+   "channels": 1,
+   "gain": 0.34,
+   "name": "切换标签"
+  },
+  "bell": {
+   "file": "bell.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 2.3727,
+   "channels": 1,
+   "gain": 0.41,
+   "name": "门廊铜铃"
+  },
+  "boss_bell": {
+   "file": "boss_bell.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 3.7841,
+   "channels": 1,
+   "gain": 0.3,
+   "name": "巨鲶的钟声（水下）"
+  },
+  "whistle": {
+   "file": "whistle.ogg",
+   "category": "build",
+   "loop": false,
+   "duration": 0.5554,
+   "channels": 1,
+   "gain": 0.34,
+   "name": "吹哨",
+   "pitchVar": 0.05
+  }
+ },
+ "groups": {
+  "step_grass": [
+   "step_grass_1",
+   "step_grass_2",
+   "step_grass_3",
+   "step_grass_4"
+  ],
+  "step_dirt": [
+   "step_dirt_1",
+   "step_dirt_2",
+   "step_dirt_3",
+   "step_dirt_4"
+  ],
+  "step_gravel": [
+   "step_gravel_1",
+   "step_gravel_2",
+   "step_gravel_3",
+   "step_gravel_4"
+  ],
+  "step_wood": [
+   "step_wood_1",
+   "step_wood_2",
+   "step_wood_3",
+   "step_wood_4"
+  ],
+  "step_stone": [
+   "step_stone_1",
+   "step_stone_2",
+   "step_stone_3",
+   "step_stone_4"
+  ],
+  "step_sand": [
+   "step_sand_1",
+   "step_sand_2",
+   "step_sand_3",
+   "step_sand_4"
+  ],
+  "step_snow": [
+   "step_snow_1",
+   "step_snow_2",
+   "step_snow_3",
+   "step_snow_4"
+  ],
+  "step_mud": [
+   "step_mud_1",
+   "step_mud_2",
+   "step_mud_3",
+   "step_mud_4"
+  ],
+  "step_water": [
+   "step_water_1",
+   "step_water_2",
+   "step_water_3",
+   "step_water_4"
+  ],
+  "land": [
+   "land_1",
+   "land_2"
+  ],
+  "jump": [
+   "jump_1",
+   "jump_2"
+  ],
+  "swim": [
+   "swim_1",
+   "swim_2",
+   "swim_3",
+   "swim_4"
+  ],
+  "chop_wood": [
+   "chop_wood_1",
+   "chop_wood_2",
+   "chop_wood_3"
+  ],
+  "pick_stone": [
+   "pick_stone_1",
+   "pick_stone_2",
+   "pick_stone_3"
+  ],
+  "pick_ore": [
+   "pick_ore_1",
+   "pick_ore_2",
+   "pick_ore_3"
+  ],
+  "dig": [
+   "dig_1",
+   "dig_2",
+   "dig_3"
+  ],
+  "till": [
+   "till_1",
+   "till_2",
+   "till_3"
+  ],
+  "hammer_wood": [
+   "hammer_wood_1",
+   "hammer_wood_2",
+   "hammer_wood_3"
+  ],
+  "hammer_anvil": [
+   "hammer_anvil_1",
+   "hammer_anvil_2",
+   "hammer_anvil_3"
+  ],
+  "sickle": [
+   "sickle_1",
+   "sickle_2",
+   "sickle_3"
+  ],
+  "arrow_hit_flesh": [
+   "arrow_hit_flesh_1",
+   "arrow_hit_flesh_2"
+  ],
+  "arrow_hit_wood": [
+   "arrow_hit_wood_1",
+   "arrow_hit_wood_2"
+  ],
+  "swing": [
+   "swing_1",
+   "swing_2",
+   "swing_3"
+  ],
+  "sword_hit": [
+   "sword_hit_1",
+   "sword_hit_2"
+  ],
+  "clang": [
+   "clang_1",
+   "clang_2"
+  ],
+  "shield_block": [
+   "shield_block_1",
+   "shield_block_2"
+  ],
+  "punch": [
+   "punch_1",
+   "punch_2"
+  ],
+  "deer_roar": [
+   "deer_roar_1",
+   "deer_roar_2"
+  ],
+  "deer_bleat": [
+   "deer_bleat_1",
+   "deer_bleat_2"
+  ],
+  "wolf_howl": [
+   "wolf_howl_1",
+   "wolf_howl_2"
+  ],
+  "wolf_growl": [
+   "wolf_growl_1",
+   "wolf_growl_2"
+  ],
+  "bear_growl": [
+   "bear_growl_1",
+   "bear_growl_2"
+  ],
+  "boar_grunt": [
+   "boar_grunt_1",
+   "boar_grunt_2"
+  ],
+  "horse_neigh": [
+   "horse_neigh_1",
+   "horse_neigh_2"
+  ],
+  "horse_snort": [
+   "horse_snort_1",
+   "horse_snort_2"
+  ],
+  "cow_moo": [
+   "cow_moo_1",
+   "cow_moo_2"
+  ],
+  "sheep_baa": [
+   "sheep_baa_1",
+   "sheep_baa_2"
+  ],
+  "goat_bleat": [
+   "goat_bleat_1",
+   "goat_bleat_2"
+  ],
+  "chicken_cluck": [
+   "chicken_cluck_1",
+   "chicken_cluck_2",
+   "chicken_cluck_3"
+  ],
+  "duck_quack": [
+   "duck_quack_1",
+   "duck_quack_2",
+   "duck_quack_3"
+  ],
+  "goose_honk": [
+   "goose_honk_1",
+   "goose_honk_2"
+  ],
+  "crow_caw": [
+   "crow_caw_1",
+   "crow_caw_2",
+   "crow_caw_3"
+  ],
+  "hawk_cry": [
+   "hawk_cry_1",
+   "hawk_cry_2"
+  ],
+  "frog_croak": [
+   "frog_croak_1",
+   "frog_croak_2",
+   "frog_croak_3"
+  ],
+  "fish_splash": [
+   "fish_splash_1",
+   "fish_splash_2",
+   "fish_splash_3"
+  ],
+  "hurt": [
+   "hurt_1",
+   "hurt_2",
+   "hurt_3"
+  ],
+  "death": [
+   "death_1",
+   "death_2"
+  ],
+  "bandit_shout": [
+   "bandit_shout_1",
+   "bandit_shout_2",
+   "bandit_shout_3",
+   "bandit_shout_4"
+  ],
+  "bandit_hurt": [
+   "bandit_hurt_1",
+   "bandit_hurt_2",
+   "bandit_hurt_3"
+  ],
+  "bandit_death": [
+   "bandit_death_1",
+   "bandit_death_2"
+  ],
+  "villager_talk": [
+   "villager_talk_1",
+   "villager_talk_2",
+   "villager_talk_3",
+   "villager_talk_4",
+   "villager_talk_5",
+   "villager_talk_6"
+  ],
+  "build_place": [
+   "build_place_1",
+   "build_place_2",
+   "build_place_3"
+  ],
+  "pickup": [
+   "pickup_1",
+   "pickup_2"
+  ],
+  "eat": [
+   "eat_1",
+   "eat_2",
+   "eat_3"
+  ],
+  "drink": [
+   "drink_1",
+   "drink_2"
+  ],
+  "page_flip": [
+   "page_flip_1",
+   "page_flip_2",
+   "page_flip_3"
+  ]
+ }
+}

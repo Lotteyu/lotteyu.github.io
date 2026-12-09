@@ -1,0 +1,793 @@
+{
+  "version": 1,
+  "plants": [
+    {
+      "id": "flower_a",
+      "name": "蒲公英",
+      "kind": "flower",
+      "source": "polyhaven:dandelion_01",
+      "size": [
+        0.233,
+        0.168,
+        0.252
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_a_lod0.glb",
+      "lod1": "flower_a_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.7,
+      "tags": [
+        "meadow",
+        "sun",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_b",
+      "name": "白屈菜",
+      "kind": "flower",
+      "source": "polyhaven:celandine_01",
+      "size": [
+        0.204,
+        0.179,
+        0.241
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_b_lod0.glb",
+      "lod1": "flower_b_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.6,
+      "tags": [
+        "meadow",
+        "shade",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_c",
+      "name": "长春花",
+      "kind": "flower",
+      "source": "polyhaven:periwinkle_plant",
+      "size": [
+        0.297,
+        0.413,
+        0.316
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_c_lod0.glb",
+      "lod1": "flower_c_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.6,
+      "tags": [
+        "forest",
+        "shade",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_d",
+      "name": "熊耳草",
+      "kind": "flower",
+      "source": "polyhaven:flower_ursinia",
+      "size": [
+        0.47,
+        0.169,
+        0.377
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_d_lod0.glb",
+      "lod1": "flower_d_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.7,
+      "tags": [
+        "meadow",
+        "sun",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_e",
+      "name": "勋章菊",
+      "kind": "flower",
+      "source": "polyhaven:flower_gazania",
+      "size": [
+        0.287,
+        0.166,
+        0.326
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_e_lod0.glb",
+      "lod1": "flower_e_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.6,
+      "tags": [
+        "meadow",
+        "sun",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_f",
+      "name": "小黄花",
+      "kind": "flower",
+      "source": "polyhaven:flower_empodium",
+      "size": [
+        0.297,
+        0.275,
+        0.246
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_f_lod0.glb",
+      "lod1": "flower_f_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.6,
+      "tags": [
+        "meadow",
+        "sun",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_g",
+      "name": "喜林草",
+      "kind": "flower",
+      "source": "polyhaven:flower_heliophila",
+      "size": [
+        0.663,
+        0.385,
+        0.657
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_g_lod0.glb",
+      "lod1": "flower_g_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.7,
+      "tags": [
+        "meadow",
+        "sun",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "flower_h",
+      "name": "臭鼬草",
+      "kind": "flower",
+      "source": "polyhaven:flower_stinkkruid",
+      "size": [
+        0.313,
+        0.18,
+        0.324
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "flower_h_lod0.glb",
+      "lod1": "flower_h_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.6,
+      "tags": [
+        "meadow",
+        "sun",
+        "flower"
+      ],
+      "collider": null
+    },
+    {
+      "id": "weed_a",
+      "name": "荨麻",
+      "kind": "weed",
+      "source": "polyhaven:nettle_plant",
+      "size": [
+        0.365,
+        0.443,
+        0.328
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "weed_a_lod0.glb",
+      "lod1": "weed_a_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.6,
+      "tags": [
+        "forest",
+        "edge",
+        "weed"
+      ],
+      "collider": null
+    },
+    {
+      "id": "weed_b",
+      "name": "杂草",
+      "kind": "weed",
+      "source": "polyhaven:weed_plant_02",
+      "size": [
+        0.591,
+        0.117,
+        0.518
+      ],
+      "tris": [
+        6,
+        4
+      ],
+      "lod0": "weed_b_lod0.glb",
+      "lod1": "weed_b_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.4,
+      "tags": [
+        "meadow",
+        "field",
+        "weed"
+      ],
+      "collider": null
+    },
+    {
+      "id": "grass_tuft_a",
+      "name": "高草丛",
+      "kind": "grass",
+      "source": "polyhaven:grass_medium_01",
+      "size": [
+        0.495,
+        0.527,
+        0.495
+      ],
+      "tris": [
+        14,
+        12
+      ],
+      "lod0": "grass_tuft_a_lod0.glb",
+      "lod1": "grass_tuft_a_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.85,
+      "tags": [
+        "meadow",
+        "field",
+        "grass"
+      ],
+      "collider": null
+    },
+    {
+      "id": "grass_tuft_b",
+      "name": "矮草丛",
+      "kind": "grass",
+      "source": "polyhaven:grass_medium_02",
+      "size": [
+        0.504,
+        0.239,
+        0.504
+      ],
+      "tris": [
+        14,
+        12
+      ],
+      "lod0": "grass_tuft_b_lod0.glb",
+      "lod1": "grass_tuft_b_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.7,
+      "tags": [
+        "meadow",
+        "lawn",
+        "grass"
+      ],
+      "collider": null
+    },
+    {
+      "id": "grass_dry",
+      "name": "枯草丛",
+      "kind": "grass",
+      "source": "polyhaven:grass_bermuda_01",
+      "size": [
+        0.326,
+        0.305,
+        0.333
+      ],
+      "tris": [
+        14,
+        12
+      ],
+      "lod0": "grass_dry_lod0.glb",
+      "lod1": "grass_dry_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.5,
+      "tags": [
+        "meadow",
+        "dry",
+        "grass"
+      ],
+      "collider": null
+    },
+    {
+      "id": "fern_a",
+      "name": "蕨",
+      "kind": "fern",
+      "source": "polyhaven:fern_02",
+      "size": [
+        0.72,
+        0.365,
+        0.795
+      ],
+      "tris": [
+        748,
+        261
+      ],
+      "lod0": "fern_a_lod0.glb",
+      "lod1": "fern_a_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.5,
+      "tags": [
+        "forest",
+        "shade",
+        "fern"
+      ],
+      "collider": null
+    },
+    {
+      "id": "fern_b",
+      "name": "蕨（高）",
+      "kind": "fern",
+      "source": "polyhaven:fern_02",
+      "size": [
+        1.515,
+        0.538,
+        1.377
+      ],
+      "tris": [
+        1147,
+        298
+      ],
+      "lod0": "fern_b_lod0.glb",
+      "lod1": "fern_b_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.5,
+      "tags": [
+        "forest",
+        "shade",
+        "fern"
+      ],
+      "collider": null
+    },
+    {
+      "id": "shrub_a",
+      "name": "灌木",
+      "kind": "shrub",
+      "source": "polyhaven:shrub_02",
+      "size": [
+        1.183,
+        1.741,
+        0.917
+      ],
+      "tris": [
+        2391,
+        479
+      ],
+      "lod0": "shrub_a_lod0.glb",
+      "lod1": "shrub_a_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.35,
+      "tags": [
+        "forest",
+        "edge",
+        "shrub"
+      ],
+      "collider": {
+        "radius": 0.6,
+        "height": 1.75
+      }
+    },
+    {
+      "id": "shrub_b",
+      "name": "矮灌木丛",
+      "kind": "shrub",
+      "source": "polyhaven:shrub_01",
+      "size": [
+        0.603,
+        0.543,
+        0.33
+      ],
+      "tris": [
+        2393,
+        480
+      ],
+      "lod0": "shrub_b_lod0.glb",
+      "lod1": "shrub_b_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.4,
+      "tags": [
+        "forest",
+        "edge",
+        "shrub"
+      ],
+      "collider": null
+    },
+    {
+      "id": "shrub_c",
+      "name": "矮灌木",
+      "kind": "shrub",
+      "source": "polyhaven:shrub_03",
+      "size": [
+        0.243,
+        0.403,
+        0.193
+      ],
+      "tris": [
+        1511,
+        420
+      ],
+      "lod0": "shrub_c_lod0.glb",
+      "lod1": "shrub_c_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.4,
+      "tags": [
+        "meadow",
+        "edge",
+        "shrub"
+      ],
+      "collider": null
+    },
+    {
+      "id": "shrub_d",
+      "name": "小灌木",
+      "kind": "shrub",
+      "source": "polyhaven:shrub_04",
+      "size": [
+        0.591,
+        0.457,
+        0.186
+      ],
+      "tris": [
+        1999,
+        450
+      ],
+      "lod0": "shrub_d_lod0.glb",
+      "lod1": "shrub_d_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.4,
+      "tags": [
+        "meadow",
+        "edge",
+        "shrub"
+      ],
+      "collider": null
+    },
+    {
+      "id": "shrub_e",
+      "name": "灌木（细叶）",
+      "kind": "shrub",
+      "source": "polyhaven:wild_rooibos_bush",
+      "size": [
+        0.688,
+        0.536,
+        0.872
+      ],
+      "tris": [
+        2300,
+        459
+      ],
+      "lod0": "shrub_e_lod0.glb",
+      "lod1": "shrub_e_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.45,
+      "tags": [
+        "meadow",
+        "sun",
+        "shrub"
+      ],
+      "collider": null
+    },
+    {
+      "id": "moss_a",
+      "name": "苔藓",
+      "kind": "moss",
+      "source": "polyhaven:moss_01",
+      "size": [
+        0.509,
+        0.126,
+        0.409
+      ],
+      "tris": [
+        1342,
+        600
+      ],
+      "lod0": "moss_a_lod0.glb",
+      "lod1": "moss_a_lod1.glb",
+      "alphaTest": 0.5,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "shade",
+        "moss",
+        "ground"
+      ],
+      "collider": null
+    },
+    {
+      "id": "stump_a",
+      "name": "树桩",
+      "kind": "deadwood",
+      "source": "polyhaven:tree_stump_01",
+      "size": [
+        1.425,
+        0.571,
+        1.59
+      ],
+      "tris": [
+        2000,
+        400
+      ],
+      "lod0": "stump_a_lod0.glb",
+      "lod1": "stump_a_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "stump",
+        "deadwood"
+      ],
+      "collider": {
+        "radius": 0.75,
+        "height": 0.55
+      }
+    },
+    {
+      "id": "stump_b",
+      "name": "朽树桩",
+      "kind": "deadwood",
+      "source": "polyhaven:tree_stump_02",
+      "size": [
+        1.523,
+        0.521,
+        1.393
+      ],
+      "tris": [
+        2000,
+        400
+      ],
+      "lod0": "stump_b_lod0.glb",
+      "lod1": "stump_b_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "stump",
+        "deadwood"
+      ],
+      "collider": {
+        "radius": 0.72,
+        "height": 0.5
+      }
+    },
+    {
+      "id": "log_a",
+      "name": "倒木",
+      "kind": "deadwood",
+      "source": "polyhaven:dead_tree_trunk",
+      "size": [
+        3.048,
+        0.294,
+        0.273
+      ],
+      "tris": [
+        1500,
+        300
+      ],
+      "lod0": "log_a_lod0.glb",
+      "lod1": "log_a_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "log",
+        "deadwood"
+      ],
+      "collider": null
+    },
+    {
+      "id": "log_b",
+      "name": "粗倒木",
+      "kind": "deadwood",
+      "source": "polyhaven:dead_tree_trunk_02",
+      "size": [
+        4.051,
+        1.056,
+        1.047
+      ],
+      "tris": [
+        2599,
+        519
+      ],
+      "lod0": "log_b_lod0.glb",
+      "lod1": "log_b_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "log",
+        "deadwood"
+      ],
+      "collider": null
+    },
+    {
+      "id": "branches_a",
+      "name": "枯枝",
+      "kind": "deadwood",
+      "source": "polyhaven:dry_branches_medium_01",
+      "size": [
+        0.849,
+        0.337,
+        1.297
+      ],
+      "tris": [
+        1300,
+        280
+      ],
+      "lod0": "branches_a_lod0.glb",
+      "lod1": "branches_a_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "branch",
+        "deadwood"
+      ],
+      "collider": null
+    },
+    {
+      "id": "roots_a",
+      "name": "树根丛",
+      "kind": "deadwood",
+      "source": "polyhaven:root_cluster_01",
+      "size": [
+        4.124,
+        1.504,
+        2.674
+      ],
+      "tris": [
+        2600,
+        520
+      ],
+      "lod0": "roots_a_lod0.glb",
+      "lod1": "roots_a_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "roots",
+        "deadwood"
+      ],
+      "collider": {
+        "radius": 1.6,
+        "height": 1.3
+      }
+    },
+    {
+      "id": "roots_b",
+      "name": "树根",
+      "kind": "deadwood",
+      "source": "polyhaven:root_cluster_02",
+      "size": [
+        1.454,
+        0.192,
+        2.277
+      ],
+      "tris": [
+        1899,
+        380
+      ],
+      "lod0": "roots_b_lod0.glb",
+      "lod1": "roots_b_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "roots",
+        "deadwood"
+      ],
+      "collider": null
+    },
+    {
+      "id": "mushroom_a",
+      "name": "褐菇（可食）",
+      "kind": "mushroom",
+      "source": "procedural:blender",
+      "size": [
+        0.17,
+        0.122,
+        0.119
+      ],
+      "tris": [
+        195,
+        120
+      ],
+      "lod0": "mushroom_a_lod0.glb",
+      "lod1": "mushroom_a_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "edible",
+        "mushroom"
+      ],
+      "collider": null
+    },
+    {
+      "id": "mushroom_b",
+      "name": "毒蝇伞（有毒）",
+      "kind": "mushroom",
+      "source": "procedural:blender",
+      "size": [
+        0.16,
+        0.112,
+        0.127
+      ],
+      "tris": [
+        180,
+        120
+      ],
+      "lod0": "mushroom_b_lod0.glb",
+      "lod1": "mushroom_b_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.0,
+      "tags": [
+        "forest",
+        "poisonous",
+        "mushroom"
+      ],
+      "collider": null
+    },
+    {
+      "id": "reed_a",
+      "name": "芦苇丛",
+      "kind": "reed",
+      "source": "procedural:blender",
+      "size": [
+        1.112,
+        1.311,
+        0.613
+      ],
+      "tris": [
+        171,
+        82
+      ],
+      "lod0": "reed_a_lod0.glb",
+      "lod1": "reed_a_lod1.glb",
+      "alphaTest": 0.0,
+      "wind": 0.8,
+      "tags": [
+        "water",
+        "shore",
+        "reed"
+      ],
+      "collider": null
+    }
+  ]
+}

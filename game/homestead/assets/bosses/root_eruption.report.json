@@ -1,0 +1,40 @@
+{
+ "file": "root_eruption.glb",
+ "bytes": 31764,
+ "clips": [
+  {
+   "name": "rise",
+   "duration": 0.5,
+   "loop": false,
+   "bones": [
+    "seg_01",
+    "seg_02",
+    "seg_03",
+    "seg_04"
+   ]
+  },
+  {
+   "name": "idle",
+   "duration": 2.0,
+   "loop": true,
+   "bones": [
+    "seg_01",
+    "seg_02",
+    "seg_03",
+    "seg_04"
+   ],
+   "loop_ok": true
+  },
+  {
+   "name": "sink",
+   "duration": 0.6,
+   "loop": false,
+   "bones": [
+    "seg_01",
+    "seg_02",
+    "seg_03",
+    "seg_04"
+   ]
+  }
+ ]
+}

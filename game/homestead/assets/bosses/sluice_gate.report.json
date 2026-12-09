@@ -1,0 +1,26 @@
+{
+ "file": "sluice_gate.glb",
+ "bytes": 64056,
+ "clips": [
+  {
+   "name": "raise",
+   "duration": 2.0,
+   "loop": false
+  },
+  {
+   "name": "lower",
+   "duration": 2.0,
+   "loop": false
+  },
+  {
+   "name": "idle_open",
+   "duration": 2.0,
+   "loop": true
+  },
+  {
+   "name": "idle_closed",
+   "duration": 2.0,
+   "loop": true
+  }
+ ]
+}

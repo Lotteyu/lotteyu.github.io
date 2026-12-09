@@ -1,0 +1,464 @@
+{
+ "version": 1,
+ "trees": [
+  {
+   "id": "fir_a",
+   "name": "冷杉",
+   "kind": "conifer",
+   "source": "polyhaven:fir_tree_01",
+   "height": 18.93,
+   "trunkRadius": 0.505,
+   "crownCenter": [
+    0.1414,
+    13.0198,
+    -0.5909
+   ],
+   "crownRadius": 5.184,
+   "lod0": {
+    "file": "fir_a_lod0.glb",
+    "trunkTris": 5723,
+    "billboards": 120,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "fir_a_lod1.glb",
+    "trunkTris": 1067,
+    "billboards": 24,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "fir_a_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     10.067,
+     20.133
+    ],
+    "center": [
+     0.051,
+     9.463,
+     -0.398
+    ]
+   },
+   "stump": "fir_a_stump.glb",
+   "deciduous": false
+  },
+  {
+   "id": "pine_a",
+   "name": "松树",
+   "kind": "conifer",
+   "source": "polyhaven:pine_tree_01",
+   "height": 20.37,
+   "trunkRadius": 0.505,
+   "crownCenter": [
+    0.3369,
+    12.8211,
+    -0.4916
+   ],
+   "crownRadius": 5.606,
+   "lod0": {
+    "file": "pine_a_lod0.glb",
+    "trunkTris": 7566,
+    "billboards": 120,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "pine_a_lod1.glb",
+    "trunkTris": 1921,
+    "billboards": 24,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "pine_a_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     10.838,
+     21.675
+    ],
+    "center": [
+     0.313,
+     10.187,
+     -0.396
+    ]
+   },
+   "stump": "pine_a_stump.glb",
+   "deciduous": false
+  },
+  {
+   "id": "fir_b",
+   "name": "冷杉幼树",
+   "kind": "conifer",
+   "source": "polyhaven:fir_sapling_medium",
+   "height": 8.83,
+   "trunkRadius": 0.044,
+   "crownCenter": [
+    0.1269,
+    5.1323,
+    -0.0919
+   ],
+   "crownRadius": 3.422,
+   "lod0": {
+    "file": "fir_b_lod0.glb",
+    "trunkTris": 4073,
+    "billboards": 100,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "fir_b_lod1.glb",
+    "trunkTris": 1351,
+    "billboards": 24,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "fir_b_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     6.025,
+     12.05
+    ],
+    "center": [
+     -0.07,
+     4.413,
+     0.076
+    ]
+   },
+   "stump": "fir_b_stump.glb",
+   "deciduous": false
+  },
+  {
+   "id": "pine_b",
+   "name": "松树幼树",
+   "kind": "conifer",
+   "source": "polyhaven:pine_sapling_medium",
+   "height": 9.12,
+   "trunkRadius": 0.09,
+   "crownCenter": [
+    -0.1823,
+    4.5604,
+    0.1595
+   ],
+   "crownRadius": 3.514,
+   "lod0": {
+    "file": "pine_b_lod0.glb",
+    "trunkTris": 2640,
+    "billboards": 84,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "pine_b_lod1.glb",
+    "trunkTris": 483,
+    "billboards": 18,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "pine_b_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     5.754,
+     11.509
+    ],
+    "center": [
+     -0.035,
+     4.558,
+     0.136
+    ]
+   },
+   "stump": "pine_b_stump.glb",
+   "deciduous": false
+  },
+  {
+   "id": "oak_a",
+   "name": "橡树",
+   "kind": "broadleaf",
+   "source": "polyhaven:jacaranda_tree",
+   "height": 19.47,
+   "trunkRadius": 1.039,
+   "crownCenter": [
+    0.3811,
+    11.8678,
+    -0.3743
+   ],
+   "crownRadius": 10.298,
+   "lod0": {
+    "file": "oak_a_lod0.glb",
+    "trunkTris": 5450,
+    "billboards": 120,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "oak_a_lod1.glb",
+    "trunkTris": 4068,
+    "billboards": 24,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "oak_a_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     28.761,
+     57.523
+    ],
+    "center": [
+     -0.771,
+     9.734,
+     -0.178
+    ]
+   },
+   "stump": "oak_a_stump.glb",
+   "deciduous": true
+  },
+  {
+   "id": "oak_b",
+   "name": "矮橡树",
+   "kind": "broadleaf",
+   "source": "polyhaven:island_tree_01",
+   "height": 5.03,
+   "trunkRadius": 0.288,
+   "crownCenter": [
+    0.3746,
+    2.7514,
+    -0.0721
+   ],
+   "crownRadius": 2.028,
+   "lod0": {
+    "file": "oak_b_lod0.glb",
+    "trunkTris": 4087,
+    "billboards": 90,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "oak_b_lod1.glb",
+    "trunkTris": 2015,
+    "billboards": 22,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "oak_b_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     5.466,
+     10.932
+    ],
+    "center": [
+     0.086,
+     2.514,
+     0.045
+    ]
+   },
+   "stump": "oak_b_stump.glb",
+   "deciduous": true
+  },
+  {
+   "id": "birch_a",
+   "name": "桦树",
+   "kind": "broadleaf",
+   "source": "polyhaven:tree_small_02",
+   "height": 4.56,
+   "trunkRadius": 0.091,
+   "crownCenter": [
+    0.1793,
+    3.4475,
+    0.4634
+   ],
+   "crownRadius": 1.845,
+   "lod0": {
+    "file": "birch_a_lod0.glb",
+    "trunkTris": 4199,
+    "billboards": 90,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "birch_a_lod1.glb",
+    "trunkTris": 831,
+    "billboards": 22,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "birch_a_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     4.824,
+     9.648
+    ],
+    "center": [
+     0.126,
+     2.278,
+     0.778
+    ]
+   },
+   "stump": "birch_a_stump.glb",
+   "deciduous": true
+  },
+  {
+   "id": "shrub_a",
+   "name": "灌木",
+   "kind": "broadleaf",
+   "source": "polyhaven:searsia_lucida",
+   "height": 2.34,
+   "trunkRadius": 0.117,
+   "crownCenter": [
+    0.0351,
+    1.2691,
+    0.0494
+   ],
+   "crownRadius": 0.903,
+   "lod0": {
+    "file": "shrub_a_lod0.glb",
+    "trunkTris": 2327,
+    "billboards": 64,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "shrub_a_lod1.glb",
+    "trunkTris": 1773,
+    "billboards": 18,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "shrub_a_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     2.599,
+     5.198
+    ],
+    "center": [
+     -0.04,
+     1.169,
+     0.119
+    ]
+   },
+   "stump": "shrub_a_stump.glb",
+   "deciduous": true
+  },
+  {
+   "id": "shrub_b",
+   "name": "灌木树",
+   "kind": "broadleaf",
+   "source": "polyhaven:island_tree_02",
+   "height": 3.41,
+   "trunkRadius": 0.301,
+   "crownCenter": [
+    0.0351,
+    2.242,
+    1.2056
+   ],
+   "crownRadius": 1.826,
+   "lod0": {
+    "file": "shrub_b_lod0.glb",
+    "trunkTris": 2522,
+    "billboards": 64,
+    "atlasSize": [
+     2048,
+     2048
+    ]
+   },
+   "lod1": {
+    "file": "shrub_b_lod1.glb",
+    "trunkTris": 2031,
+    "billboards": 18,
+    "atlasSize": [
+     1024,
+     1024
+    ]
+   },
+   "impostor": {
+    "file": "shrub_b_imp.webp",
+    "views": 8,
+    "size": [
+     2048,
+     512
+    ],
+    "frameSize": [
+     5.571,
+     11.142
+    ],
+    "center": [
+     0.037,
+     1.703,
+     0.933
+    ]
+   },
+   "stump": "shrub_b_stump.glb",
+   "deciduous": true
+  }
+ ]
+}

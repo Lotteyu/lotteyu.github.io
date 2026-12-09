@@ -1,0 +1,860 @@
+{
+ "version": 1,
+ "rocks": [
+  {
+   "id": "rock_moss_a",
+   "name": "苔藓巨石",
+   "source": "polyhaven:rock_moss_set_01",
+   "tags": [
+    "forest",
+    "mossy",
+    "large"
+   ],
+   "size": [
+    2.24,
+    1.47,
+    3.37
+   ],
+   "tris": [
+    5000,
+    1000,
+    150
+   ],
+   "lod0": "rock_moss_a_lod0.glb",
+   "lod1": "rock_moss_a_lod1.glb",
+   "lod2": "rock_moss_a_lod2.glb",
+   "colliderRadius": 1.37,
+   "colliderHeight": 1.47,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_moss_b",
+   "name": "苔藓岩块",
+   "source": "polyhaven:rock_moss_set_01",
+   "tags": [
+    "forest",
+    "mossy",
+    "medium"
+   ],
+   "size": [
+    2.13,
+    1.77,
+    1.96
+   ],
+   "tris": [
+    2472,
+    499,
+    139
+   ],
+   "lod0": "rock_moss_b_lod0.glb",
+   "lod1": "rock_moss_b_lod1.glb",
+   "lod2": "rock_moss_b_lod2.glb",
+   "colliderRadius": 1.02,
+   "colliderHeight": 1.77,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_moss_c",
+   "name": "苔藓扁石",
+   "source": "polyhaven:rock_moss_set_01",
+   "tags": [
+    "forest",
+    "mossy",
+    "medium"
+   ],
+   "size": [
+    2.11,
+    1.1,
+    2.08
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_moss_c_lod0.glb",
+   "lod1": "rock_moss_c_lod1.glb",
+   "lod2": "rock_moss_c_lod2.glb",
+   "colliderRadius": 1.05,
+   "colliderHeight": 1.1,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_moss_d",
+   "name": "苔藓小石",
+   "source": "polyhaven:rock_moss_set_02",
+   "tags": [
+    "forest",
+    "mossy",
+    "medium"
+   ],
+   "size": [
+    1.21,
+    0.53,
+    0.98
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_moss_d_lod0.glb",
+   "lod1": "rock_moss_d_lod1.glb",
+   "lod2": "rock_moss_d_lod2.glb",
+   "colliderRadius": 0.54,
+   "colliderHeight": 0.53,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_moss_e",
+   "name": "苔藓长石",
+   "source": "polyhaven:rock_moss_set_02",
+   "tags": [
+    "forest",
+    "mossy",
+    "medium"
+   ],
+   "size": [
+    2.09,
+    1.26,
+    1.14
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_moss_e_lod0.glb",
+   "lod1": "rock_moss_e_lod1.glb",
+   "lod2": "rock_moss_e_lod2.glb",
+   "colliderRadius": 0.77,
+   "colliderHeight": 1.26,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_boulder_a",
+   "name": "地衣巨砾",
+   "source": "polyhaven:boulder_01",
+   "tags": [
+    "forest",
+    "lichen",
+    "boulder",
+    "medium"
+   ],
+   "size": [
+    1.27,
+    1.0,
+    1.83
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_boulder_a_lod0.glb",
+   "lod1": "rock_boulder_a_lod1.glb",
+   "lod2": "rock_boulder_a_lod2.glb",
+   "colliderRadius": 0.75,
+   "colliderHeight": 1.0,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_boulder_b",
+   "name": "干旱区岩块群",
+   "source": "polyhaven:namaqualand_boulder_02",
+   "tags": [
+    "arid",
+    "desert",
+    "boulder",
+    "medium"
+   ],
+   "size": [
+    2.53,
+    0.88,
+    1.23
+   ],
+   "tris": [
+    2484,
+    472,
+    126
+   ],
+   "lod0": "rock_boulder_b_lod0.glb",
+   "lod1": "rock_boulder_b_lod1.glb",
+   "lod2": "rock_boulder_b_lod2.glb",
+   "colliderRadius": 0.87,
+   "colliderHeight": 0.88,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_boulder_c",
+   "name": "干旱区巨砾",
+   "source": "polyhaven:namaqualand_boulder_03",
+   "tags": [
+    "arid",
+    "desert",
+    "boulder",
+    "large"
+   ],
+   "size": [
+    2.41,
+    1.47,
+    3.07
+   ],
+   "tris": [
+    5000,
+    1000,
+    150
+   ],
+   "lod0": "rock_boulder_c_lod0.glb",
+   "lod1": "rock_boulder_c_lod1.glb",
+   "lod2": "rock_boulder_c_lod2.glb",
+   "colliderRadius": 1.35,
+   "colliderHeight": 1.48,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_boulder_d",
+   "name": "橙地衣巨砾",
+   "source": "polyhaven:namaqualand_boulder_04",
+   "tags": [
+    "arid",
+    "desert",
+    "lichen",
+    "boulder",
+    "medium"
+   ],
+   "size": [
+    2.52,
+    1.9,
+    2.5
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_boulder_d_lod0.glb",
+   "lod1": "rock_boulder_d_lod1.glb",
+   "lod2": "rock_boulder_d_lod2.glb",
+   "colliderRadius": 1.25,
+   "colliderHeight": 1.9,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_boulder_e",
+   "name": "层理扁石",
+   "source": "polyhaven:namaqualand_boulder_05",
+   "tags": [
+    "arid",
+    "desert",
+    "layered",
+    "boulder",
+    "medium"
+   ],
+   "size": [
+    1.36,
+    0.54,
+    0.75
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_boulder_e_lod0.glb",
+   "lod1": "rock_boulder_e_lod1.glb",
+   "lod2": "rock_boulder_e_lod2.glb",
+   "colliderRadius": 0.5,
+   "colliderHeight": 0.54,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_boulder_f",
+   "name": "风化巨砾",
+   "source": "polyhaven:namaqualand_boulder_06",
+   "tags": [
+    "arid",
+    "desert",
+    "weathered",
+    "boulder",
+    "medium"
+   ],
+   "size": [
+    0.67,
+    0.65,
+    1.21
+   ],
+   "tris": [
+    2500,
+    500,
+    140
+   ],
+   "lod0": "rock_boulder_f_lod0.glb",
+   "lod1": "rock_boulder_f_lod1.glb",
+   "lod2": "rock_boulder_f_lod2.glb",
+   "colliderRadius": 0.45,
+   "colliderHeight": 0.65,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_stone_a",
+   "name": "碎石块",
+   "source": "polyhaven:namaqualand_boulders_01",
+   "tags": [
+    "arid",
+    "stone",
+    "small"
+   ],
+   "size": [
+    0.36,
+    0.25,
+    0.55
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_stone_a_lod0.glb",
+   "lod1": "rock_stone_a_lod1.glb",
+   "lod2": "rock_stone_a_lod2.glb",
+   "colliderRadius": 0.22,
+   "colliderHeight": 0.25,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_stone_b",
+   "name": "碎石块",
+   "source": "polyhaven:namaqualand_boulders_01",
+   "tags": [
+    "arid",
+    "stone",
+    "small"
+   ],
+   "size": [
+    0.34,
+    0.21,
+    0.59
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_stone_b_lod0.glb",
+   "lod1": "rock_stone_b_lod1.glb",
+   "lod2": "rock_stone_b_lod2.glb",
+   "colliderRadius": 0.22,
+   "colliderHeight": 0.21,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_stone_c",
+   "name": "小石块",
+   "source": "polyhaven:namaqualand_rocks_01",
+   "tags": [
+    "arid",
+    "stone",
+    "small"
+   ],
+   "size": [
+    0.23,
+    0.15,
+    0.22
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_stone_c_lod0.glb",
+   "lod1": "rock_stone_c_lod1.glb",
+   "lod2": "rock_stone_c_lod2.glb",
+   "colliderRadius": 0.11,
+   "colliderHeight": 0.15,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_stone_d",
+   "name": "小石块",
+   "source": "polyhaven:namaqualand_rocks_01",
+   "tags": [
+    "arid",
+    "stone",
+    "small"
+   ],
+   "size": [
+    0.2,
+    0.12,
+    0.16
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_stone_d_lod0.glb",
+   "lod1": "rock_stone_d_lod1.glb",
+   "lod2": "rock_stone_d_lod2.glb",
+   "colliderRadius": 0.09,
+   "colliderHeight": 0.12,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_river_a",
+   "name": "河滩卵石",
+   "source": "polyhaven:rock_07",
+   "tags": [
+    "river",
+    "pebble",
+    "rounded",
+    "small"
+   ],
+   "size": [
+    0.17,
+    0.14,
+    0.32
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_river_a_lod0.glb",
+   "lod1": "rock_river_a_lod1.glb",
+   "lod2": "rock_river_a_lod2.glb",
+   "colliderRadius": 0.11,
+   "colliderHeight": 0.14,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_river_b",
+   "name": "河滩小卵石",
+   "source": "polyhaven:stone_01",
+   "tags": [
+    "river",
+    "pebble",
+    "small"
+   ],
+   "size": [
+    0.15,
+    0.07,
+    0.09
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_river_b_lod0.glb",
+   "lod1": "rock_river_b_lod1.glb",
+   "lod2": "rock_river_b_lod2.glb",
+   "colliderRadius": 0.06,
+   "colliderHeight": 0.07,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_river_c",
+   "name": "河滩扁卵石",
+   "source": "polyhaven:namaqualand_stones_01",
+   "tags": [
+    "river",
+    "pebble",
+    "flat",
+    "small"
+   ],
+   "size": [
+    0.15,
+    0.08,
+    0.08
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_river_c_lod0.glb",
+   "lod1": "rock_river_c_lod1.glb",
+   "lod2": "rock_river_c_lod2.glb",
+   "colliderRadius": 0.05,
+   "colliderHeight": 0.08,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_river_d",
+   "name": "河滩卵石",
+   "source": "polyhaven:namaqualand_rocks_01",
+   "tags": [
+    "river",
+    "pebble",
+    "small"
+   ],
+   "size": [
+    0.21,
+    0.09,
+    0.17
+   ],
+   "tris": [
+    600,
+    120,
+    60
+   ],
+   "lod0": "rock_river_d_lod0.glb",
+   "lod1": "rock_river_d_lod1.glb",
+   "lod2": "rock_river_d_lod2.glb",
+   "colliderRadius": 0.09,
+   "colliderHeight": 0.08,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_cliff_a",
+   "name": "层状岩壁",
+   "source": "polyhaven:rock_face_01",
+   "tags": [
+    "cliff",
+    "rockwall",
+    "layered",
+    "large"
+   ],
+   "size": [
+    4.95,
+    3.56,
+    3.83
+   ],
+   "tris": [
+    4991,
+    999,
+    150
+   ],
+   "lod0": "rock_cliff_a_lod0.glb",
+   "lod1": "rock_cliff_a_lod1.glb",
+   "lod2": "rock_cliff_a_lod2.glb",
+   "colliderRadius": 1.92,
+   "colliderHeight": 3.57,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": true
+  },
+  {
+   "id": "rock_cliff_b",
+   "name": "阶梯岩壁",
+   "source": "polyhaven:rock_face_02",
+   "tags": [
+    "cliff",
+    "rockwall",
+    "layered",
+    "medium"
+   ],
+   "size": [
+    2.71,
+    2.47,
+    2.13
+   ],
+   "tris": [
+    2490,
+    500,
+    140
+   ],
+   "lod0": "rock_cliff_b_lod0.glb",
+   "lod1": "rock_cliff_b_lod1.glb",
+   "lod2": "rock_cliff_b_lod2.glb",
+   "colliderRadius": 1.1,
+   "colliderHeight": 2.48,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": true
+  },
+  {
+   "id": "rock_cliff_c",
+   "name": "山体岩壁",
+   "source": "polyhaven:mountainside",
+   "tags": [
+    "cliff",
+    "rockwall",
+    "mountain",
+    "large"
+   ],
+   "size": [
+    10.21,
+    10.52,
+    5.25
+   ],
+   "tris": [
+    11998,
+    2000,
+    149
+   ],
+   "lod0": "rock_cliff_c_lod0.glb",
+   "lod1": "rock_cliff_c_lod1.glb",
+   "lod2": "rock_cliff_c_lod2.glb",
+   "colliderRadius": 3.29,
+   "colliderHeight": 10.52,
+   "texSize": [
+    2048,
+    1024,
+    512
+   ],
+   "openShell": true
+  },
+  {
+   "id": "rock_cliff_d",
+   "name": "干旱区悬崖",
+   "source": "polyhaven:namaqualand_cliff_01",
+   "tags": [
+    "arid",
+    "cliff",
+    "rockwall",
+    "large"
+   ],
+   "size": [
+    8.28,
+    4.96,
+    4.39
+   ],
+   "tris": [
+    11994,
+    1999,
+    150
+   ],
+   "lod0": "rock_cliff_d_lod0.glb",
+   "lod1": "rock_cliff_d_lod1.glb",
+   "lod2": "rock_cliff_d_lod2.glb",
+   "colliderRadius": 2.99,
+   "colliderHeight": 4.96,
+   "texSize": [
+    2048,
+    1024,
+    512
+   ],
+   "openShell": true
+  },
+  {
+   "id": "rock_cliff_e",
+   "name": "干旱区长崖",
+   "source": "polyhaven:namaqualand_cliff_02",
+   "tags": [
+    "arid",
+    "cliff",
+    "rockwall",
+    "large"
+   ],
+   "size": [
+    18.2,
+    6.47,
+    5.93
+   ],
+   "tris": [
+    11640,
+    2000,
+    150
+   ],
+   "lod0": "rock_cliff_e_lod0.glb",
+   "lod1": "rock_cliff_e_lod1.glb",
+   "lod2": "rock_cliff_e_lod2.glb",
+   "colliderRadius": 4.66,
+   "colliderHeight": 6.47,
+   "texSize": [
+    2048,
+    1024,
+    512
+   ],
+   "openShell": true
+  },
+  {
+   "id": "rock_cliff_f",
+   "name": "海岸悬崖",
+   "source": "polyhaven:coastal_cliff_02",
+   "tags": [
+    "coast",
+    "cliff",
+    "rockwall",
+    "large"
+   ],
+   "size": [
+    20.0,
+    8.64,
+    5.34
+   ],
+   "tris": [
+    12000,
+    1999,
+    149
+   ],
+   "lod0": "rock_cliff_f_lod0.glb",
+   "lod1": "rock_cliff_f_lod1.glb",
+   "lod2": "rock_cliff_f_lod2.glb",
+   "colliderRadius": 4.83,
+   "colliderHeight": 8.64,
+   "texSize": [
+    2048,
+    1024,
+    512
+   ],
+   "openShell": true
+  },
+  {
+   "id": "rock_coast_a",
+   "name": "海岸礁石",
+   "source": "polyhaven:coast_rocks_05",
+   "tags": [
+    "coast",
+    "reef",
+    "large"
+   ],
+   "size": [
+    4.04,
+    1.33,
+    3.75
+   ],
+   "tris": [
+    4988,
+    988,
+    136
+   ],
+   "lod0": "rock_coast_a_lod0.glb",
+   "lod1": "rock_coast_a_lod1.glb",
+   "lod2": "rock_coast_a_lod2.glb",
+   "colliderRadius": 1.92,
+   "colliderHeight": 1.33,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  },
+  {
+   "id": "rock_coast_b",
+   "name": "沙滩礁石",
+   "source": "polyhaven:coast_land_rocks_03",
+   "tags": [
+    "coast",
+    "reef",
+    "beach",
+    "medium"
+   ],
+   "size": [
+    6.0,
+    1.02,
+    5.06
+   ],
+   "tris": [
+    4770,
+    817,
+    117
+   ],
+   "lod0": "rock_coast_b_lod0.glb",
+   "lod1": "rock_coast_b_lod1.glb",
+   "lod2": "rock_coast_b_lod2.glb",
+   "colliderRadius": 2.65,
+   "colliderHeight": 1.02,
+   "texSize": [
+    1024,
+    512,
+    256
+   ],
+   "openShell": false
+  }
+ ]
+}

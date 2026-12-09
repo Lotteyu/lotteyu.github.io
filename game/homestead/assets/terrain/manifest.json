@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "size": 1024,
+ "layers": [
+  {
+   "id": "grass",
+   "name": "草地",
+   "source": "polyhaven:grass_ground",
+   "tileMeters": 2.51,
+   "a": "grass_a.webp",
+   "n": "grass_n.webp",
+   "meanLinear": [
+    0.1582,
+    0.119,
+    0.0492
+   ],
+   "meanRough": 0.937,
+   "meanAO": 0.798
+  },
+  {
+   "id": "forest",
+   "name": "林地",
+   "source": "polyhaven:forrest_ground_01",
+   "tileMeters": 2.0,
+   "a": "forest_a.webp",
+   "n": "forest_n.webp",
+   "meanLinear": [
+    0.292,
+    0.2486,
+    0.1198
+   ],
+   "meanRough": 0.936,
+   "meanAO": 0.477
+  },
+  {
+   "id": "rock",
+   "name": "岩壁",
+   "source": "polyhaven:rock_face_03",
+   "tileMeters": 2.7,
+   "a": "rock_a.webp",
+   "n": "rock_n.webp",
+   "meanLinear": [
+    0.2326,
+    0.1455,
+    0.0839
+   ],
+   "meanRough": 0.818,
+   "meanAO": 0.915
+  },
+  {
+   "id": "road",
+   "name": "土路",
+   "source": "polyhaven:stony_dirt_path",
+   "tileMeters": 2.17,
+   "a": "road_a.webp",
+   "n": "road_n.webp",
+   "meanLinear": [
+    0.0797,
+    0.0484,
+    0.027
+   ],
+   "meanRough": 0.874,
+   "meanAO": 0.889
+  },
+  {
+   "id": "gravel",
+   "name": "砾石",
+   "source": "polyhaven:ganges_river_pebbles",
+   "tileMeters": 2.16,
+   "a": "gravel_a.webp",
+   "n": "gravel_n.webp",
+   "meanLinear": [
+    0.2325,
+    0.1955,
+    0.1554
+   ],
+   "meanRough": 0.808,
+   "meanAO": 0.749
+  },
+  {
+   "id": "sand",
+   "name": "沙地",
+   "source": "polyhaven:sand_01",
+   "tileMeters": 1.5,
+   "a": "sand_a.webp",
+   "n": "sand_n.webp",
+   "meanLinear": [
+    0.3818,
+    0.3063,
+    0.1623
+   ],
+   "meanRough": 0.988,
+   "meanAO": 0.859
+  },
+  {
+   "id": "snow",
+   "name": "积雪",
+   "source": "polyhaven:snow_01",
+   "tileMeters": 2.0,
+   "a": "snow_a.webp",
+   "n": "snow_n.webp",
+   "meanLinear": [
+    0.4883,
+    0.4741,
+    0.4667
+   ],
+   "meanRough": 0.937,
+   "meanAO": 0.85
+  },
+  {
+   "id": "tilled",
+   "name": "翻耕土",
+   "source": "polyhaven:farm_soil",
+   "tileMeters": 2.0,
+   "a": "tilled_a.webp",
+   "n": "tilled_n.webp",
+   "meanLinear": [
+    0.0986,
+    0.0514,
+    0.0217
+   ],
+   "meanRough": 0.975,
+   "meanAO": 0.766
+  }
+ ],
+ "waterNormal": "water_normal.webp"
+}

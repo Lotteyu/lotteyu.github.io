@@ -1,0 +1,1023 @@
+{
+ "version": 1,
+ "animals": [
+  {
+   "id": "deer_red_stag",
+   "name": "雄赤鹿",
+   "kind": "deer",
+   "file": "deer_red_stag.glb",
+   "shoulderHeight": 1.286,
+   "bodyLength": 1.969,
+   "radius": 0.624,
+   "height": 2.215,
+   "tris": 5960,
+   "bones": 31,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.8333,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3333,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "id": "dark",
+     "tint": [
+      0.72,
+      0.7,
+      0.7
+     ],
+     "note": "深色型（冬季毛色）"
+    }
+   ],
+   "speed": {
+    "walk": 1.3,
+    "run": 9.35
+   },
+   "temperament": "skittish"
+  },
+  {
+   "id": "deer_red_doe",
+   "name": "雌赤鹿",
+   "kind": "deer",
+   "file": "deer_red_doe.glb",
+   "shoulderHeight": 1.159,
+   "bodyLength": 1.794,
+   "radius": 0.434,
+   "height": 1.604,
+   "tris": 5960,
+   "bones": 31,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.8,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3333,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 1.25,
+    "run": 8.6
+   },
+   "temperament": "skittish"
+  },
+  {
+   "id": "deer_red_fawn",
+   "name": "小鹿",
+   "kind": "deer",
+   "file": "deer_red_fawn.glb",
+   "shoulderHeight": 0.756,
+   "bodyLength": 1.119,
+   "radius": 0.264,
+   "height": 1.065,
+   "tris": 5960,
+   "bones": 31,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.6,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.0,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 0.92,
+    "run": 5.3
+   },
+   "temperament": "skittish"
+  },
+  {
+   "id": "deer_roe_buck",
+   "name": "雄狍",
+   "kind": "deer",
+   "file": "deer_roe_buck.glb",
+   "shoulderHeight": 0.756,
+   "bodyLength": 1.151,
+   "radius": 0.284,
+   "height": 1.155,
+   "tris": 5960,
+   "bones": 31,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.6667,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.3,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.0,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 0.98,
+    "run": 6.23
+   },
+   "temperament": "skittish"
+  },
+  {
+   "id": "deer_fallow_buck",
+   "name": "雄黇鹿",
+   "kind": "deer",
+   "file": "deer_fallow_buck.glb",
+   "shoulderHeight": 0.958,
+   "bodyLength": 1.5,
+   "radius": 0.579,
+   "height": 1.63,
+   "tris": 5960,
+   "bones": 31,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.7333,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 1.13,
+    "run": 7.9
+   },
+   "temperament": "skittish"
+  },
+  {
+   "id": "elk_bull",
+   "name": "雄驼鹿",
+   "kind": "deer",
+   "file": "elk_bull.glb",
+   "shoulderHeight": 2.04,
+   "bodyLength": 2.948,
+   "radius": 1.085,
+   "height": 3.061,
+   "tris": 5958,
+   "bones": 30,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 1.1,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.5,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 1.58,
+    "run": 10.0
+   },
+   "temperament": "neutral"
+  },
+  {
+   "id": "horse",
+   "name": "马",
+   "kind": "horse",
+   "file": "horse.glb",
+   "shoulderHeight": 1.6,
+   "bodyLength": 2.414,
+   "radius": 0.636,
+   "height": 2.213,
+   "tris": 5960,
+   "bones": 32,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.8,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3333,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "trot": {
+     "duration": 0.4667,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "bay",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "枣红（默认）"
+    },
+    {
+     "id": "chestnut",
+     "tint": [
+      1.22,
+      1.12,
+      1.05
+     ],
+     "note": "栗色",
+     "baseColor": "horse_chestnut.webp"
+    },
+    {
+     "id": "black",
+     "tint": [
+      0.2,
+      0.2,
+      0.22
+     ],
+     "note": "黑色"
+    },
+    {
+     "id": "grey",
+     "tint": [
+      1.9,
+      2.4,
+      3.2
+     ],
+     "note": "青灰（近似）"
+    }
+   ],
+   "speed": {
+    "walk": 1.71,
+    "run": 11.8,
+    "trot": 4.06
+   },
+   "temperament": "neutral"
+  },
+  {
+   "id": "cow",
+   "name": "牛",
+   "kind": "cattle",
+   "file": "cow.glb",
+   "shoulderHeight": 1.44,
+   "bodyLength": 2.42,
+   "radius": 0.642,
+   "height": 1.608,
+   "tris": 5960,
+   "bones": 32,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 1.1,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.6333,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.8,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "holstein",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "黑白花（默认）"
+    },
+    {
+     "id": "brown_white",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "黄白花",
+     "baseColor": "cow_brown_white.webp"
+    },
+    {
+     "id": "jersey",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "娟姗（纯黄褐）",
+     "baseColor": "cow_jersey.webp"
+    },
+    {
+     "id": "angus",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "安格斯（纯黑）",
+     "baseColor": "cow_angus.webp"
+    }
+   ],
+   "speed": {
+    "walk": 1.1,
+    "run": 5.47
+   },
+   "temperament": "neutral"
+  },
+  {
+   "id": "sheep",
+   "name": "绵羊",
+   "kind": "sheep",
+   "file": "sheep.glb",
+   "shoulderHeight": 0.75,
+   "bodyLength": 1.332,
+   "radius": 0.402,
+   "height": 0.91,
+   "tris": 3959,
+   "bones": 30,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.7,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3667,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "id": "suffolk",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "黑面羊",
+     "baseColor": "sheep_suffolk.webp"
+    }
+   ],
+   "speed": {
+    "walk": 0.88,
+    "run": 4.82
+   },
+   "temperament": "skittish"
+  },
+  {
+   "id": "goat",
+   "name": "山羊",
+   "kind": "goat",
+   "file": "goat.glb",
+   "shoulderHeight": 0.77,
+   "bodyLength": 1.269,
+   "radius": 0.358,
+   "height": 1.214,
+   "tris": 3960,
+   "bones": 30,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.6333,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "white",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "note": "白色（默认）"
+    },
+    {
+     "id": "brown",
+     "tint": [
+      0.62,
+      0.45,
+      0.32
+     ],
+     "note": "褐色"
+    },
+    {
+     "id": "black",
+     "tint": [
+      0.16,
+      0.15,
+      0.15
+     ],
+     "note": "黑色"
+    }
+   ],
+   "speed": {
+    "walk": 1.01,
+    "run": 6.11
+   },
+   "temperament": "neutral"
+  },
+  {
+   "id": "boar",
+   "name": "野猪",
+   "kind": "boar",
+   "file": "boar.glb",
+   "shoulderHeight": 0.9,
+   "bodyLength": 1.55,
+   "radius": 0.432,
+   "height": 0.976,
+   "tris": 3958,
+   "bones": 31,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.6667,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 1.01,
+    "run": 4.5
+   },
+   "temperament": "aggressive"
+  },
+  {
+   "id": "wolf",
+   "name": "狼",
+   "kind": "wolf",
+   "file": "wolf.glb",
+   "shoulderHeight": 0.8,
+   "bodyLength": 1.446,
+   "radius": 0.402,
+   "height": 1.064,
+   "tris": 3960,
+   "bones": 32,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.5667,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.6,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 1.19,
+    "run": 7.73
+   },
+   "temperament": "aggressive"
+  },
+  {
+   "id": "fox",
+   "name": "狐",
+   "kind": "wolf",
+   "file": "fox.glb",
+   "shoulderHeight": 0.4,
+   "bodyLength": 0.728,
+   "radius": 0.202,
+   "height": 0.59,
+   "tris": 3960,
+   "bones": 32,
+   "clips": {
+    "idle": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.3667,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.0,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 0.92,
+    "run": 3.87
+   },
+   "temperament": "aggressive"
+  },
+  {
+   "id": "bear",
+   "name": "棕熊",
+   "kind": "bear",
+   "file": "bear.glb",
+   "shoulderHeight": 1.1,
+   "bodyLength": 1.958,
+   "radius": 0.597,
+   "height": 1.19,
+   "tris": 5960,
+   "bones": 30,
+   "clips": {
+    "idle": {
+     "duration": 5.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.9667,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 4.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "die": {
+     "duration": 1.9,
+     "loop": false
+    },
+    "attack": {
+     "duration": 1.2,
+     "loop": false
+    },
+    "drink": {
+     "duration": 3.0,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 0.9,
+    "run": 6.25
+   },
+   "temperament": "aggressive"
+  },
+  {
+   "id": "rabbit",
+   "name": "野兔",
+   "kind": "rabbit",
+   "file": "rabbit.glb",
+   "shoulderHeight": 0.235,
+   "bodyLength": 0.432,
+   "radius": 0.132,
+   "height": 0.332,
+   "tris": 2460,
+   "bones": 30,
+   "clips": {
+    "idle": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "walk": {
+     "duration": 0.5333,
+     "loop": true
+    },
+    "run": {
+     "duration": 0.3,
+     "loop": true
+    },
+    "graze": {
+     "duration": 3.0,
+     "loop": true
+    },
+    "alert": {
+     "duration": 2.4,
+     "loop": true
+    },
+    "die": {
+     "duration": 0.9,
+     "loop": false
+    },
+    "attack": {
+     "duration": 0.7,
+     "loop": false
+    },
+    "drink": {
+     "duration": 2.4,
+     "loop": true
+    }
+   },
+   "variants": [
+    {
+     "id": "default",
+     "tint": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "speed": {
+    "walk": 0.5,
+    "run": 2.63
+   },
+   "temperament": "skittish"
+  }
+ ]
+}

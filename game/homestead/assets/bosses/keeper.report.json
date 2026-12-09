@@ -1,0 +1,76 @@
+{
+ "file": "keeper.glb",
+ "bytes": 821548,
+ "clips": [
+  {
+   "name": "idle",
+   "duration": 4.0,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "duration": 2.0,
+   "loop": true
+  },
+  {
+   "name": "fast_walk",
+   "duration": 1.2,
+   "loop": true
+  },
+  {
+   "name": "step_wind",
+   "duration": 0.6,
+   "loop": false
+  },
+  {
+   "name": "step",
+   "duration": 1.0,
+   "loop": false
+  },
+  {
+   "name": "sweep_wind",
+   "duration": 0.8,
+   "loop": false
+  },
+  {
+   "name": "sweep",
+   "duration": 1.0,
+   "loop": false
+  },
+  {
+   "name": "slam_wind",
+   "duration": 1.0,
+   "loop": false
+  },
+  {
+   "name": "slam",
+   "duration": 1.2,
+   "loop": false
+  },
+  {
+   "name": "stagger",
+   "duration": 1.5,
+   "loop": false
+  },
+  {
+   "name": "phase3",
+   "duration": 2.0,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "duration": 0.5,
+   "loop": false
+  },
+  {
+   "name": "core_exposed",
+   "duration": 3.0,
+   "loop": true
+  },
+  {
+   "name": "defeat",
+   "duration": 4.5,
+   "loop": false
+  }
+ ]
+}
